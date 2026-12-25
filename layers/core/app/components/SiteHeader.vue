@@ -13,9 +13,7 @@ const settings = await useBlogSettings()
         v-if="settings.headerImage"
         :src="settings.headerImage"
         :alt="settings.title"
-        width="960"
-        height="420"
-        class="block aspect-[16/7] w-full object-cover"
+        class="block h-auto w-full"
       >
       <span
         v-else
