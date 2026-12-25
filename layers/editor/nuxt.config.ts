@@ -74,5 +74,15 @@ export default defineNuxtConfig({
     '/admin/**': { ssr: false }
   },
 
+  // The administration renders the blog pages when they are asked for.
+  // Writing them all in advance, as the static build of the public site
+  // does, would take a large site many minutes and put a second copy of the
+  // whole blog into this instance.
+  hooks: {
+    'nitro:config'(config) {
+      config.prerender = { ...config.prerender, crawlLinks: false, routes: [] }
+    }
+  },
+
   compatibilityDate: '2026-01-01'
 })

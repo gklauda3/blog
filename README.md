@@ -234,6 +234,8 @@ One site produces two separate deployments:
 | Contains | blog | editor, media library, sign-in; plus the blog for viewing |
 | Address | the domain of the blog | a separate address that is linked nowhere |
 
+The admin instance writes no pages in advance: it renders a blog page when it is asked for, so its build takes minutes even for a large site. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
+
 The public site contains no editor code, no `/admin` and no reference to the admin instance. Separating them by address is intentional: a script that someone managed to inject into a blog page cannot reach the session of the admin instance. The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
 
 At the host these are two sites from the same repository with different build commands. Saving in the editor is a commit; the host then rebuilds the public site.
@@ -260,6 +262,7 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/adm
 | `NUXT_PUBLIC_EDITOR_PUBLIC_PATH` | Folder of the served files in the repository of the blog. Default `public`. The media library stores images below it. |
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID of the GitHub App. |
 | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client secret of the GitHub App. |
+| `NUXT_SESSION_PASSWORD` | Key of the session cookie, at least 32 random characters. Required outside development, where one is generated. |
 | `NUXT_APP_SECRET` | Secret for the session cookie, at least 32 characters (`openssl rand -base64 32`). In development Nuxt generates it itself, a build does not. |
 | `NUXT_EDITOR_ALLOWED_USERS` | Optional: allowed GitHub accounts, separated by commas. |
 
