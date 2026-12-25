@@ -13,14 +13,14 @@ useSeoMeta({ ogUrl: () => canonical.value })
 </script>
 
 <template>
-  <div class="min-h-screen bg-page bg-pattern-page font-body text-body text-ink">
+  <div class="min-h-screen bg-page bg-pattern-page font-body text-body text-ink lg:py-8">
     <!-- First stop for the keyboard: past header and menu straight to the text. -->
     <a
       href="#content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bar focus:px-3 focus:py-2 focus:text-bar-ink"
     >{{ t('nav.skipToContent') }}</a>
 
-    <div class="mx-auto max-w-frame shadow-frame lg:my-8">
+    <div class="mx-auto max-w-frame shadow-frame">
       <SiteHeader />
       <SiteNav />
 
