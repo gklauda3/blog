@@ -71,6 +71,7 @@ function onKeydown(event: KeyboardEvent) {
         size="sm"
         :active="active"
         :disabled="disabled"
+        :aria-label="t('editor.toolbar.link')"
       />
     </UTooltip>
 
@@ -82,6 +83,7 @@ function onKeydown(event: KeyboardEvent) {
         type="url"
         variant="none"
         :placeholder="t('editor.toolbar.linkPlaceholder')"
+        :aria-label="t('editor.toolbar.linkAddress')"
         @keydown="onKeydown"
       >
         <div class="mr-0.5 flex items-center">
@@ -91,6 +93,7 @@ function onKeydown(event: KeyboardEvent) {
             size="sm"
             :disabled="!url"
             :title="t('editor.toolbar.setLink')"
+            :aria-label="t('editor.toolbar.setLink')"
             @click="setLink"
           />
           <UButton
@@ -100,6 +103,7 @@ function onKeydown(event: KeyboardEvent) {
             size="sm"
             :disabled="!active"
             :title="t('editor.toolbar.removeLink')"
+            :aria-label="t('editor.toolbar.removeLink')"
             @click="removeLink"
           />
         </div>

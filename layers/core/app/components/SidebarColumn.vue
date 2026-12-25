@@ -1,10 +1,16 @@
 <script setup lang="ts">
+import type { SidebarCollectionItem } from '@nuxt/content'
+
 // The sidebar shows this many boxes on narrow screens before
 // "Show more" unfolds the rest.
 const MOBILE_VISIBLE_BOXES = 3
 
-const { data: boxes } = await useAsyncData('sidebar', () =>
-  queryCollection('sidebar').where('visible', '=', true).order('order', 'ASC').all()
+// Fields the boxes need. The raw text (`rawbody`) is left out on purpose: it
+// exists only for the editor.
+const PUBLIC_FIELDS = ['id', 'stem', 'kind', 'order', 'visible', 'heading', 'url', 'body'] as const
+
+const { data: boxes } = await useAsyncData('sidebar', async () =>
+  await queryCollection('sidebar').where('visible', '=', true).order('order', 'ASC').select(...PUBLIC_FIELDS).all() as SidebarCollectionItem[]
 )
 
 const expanded = ref(false)

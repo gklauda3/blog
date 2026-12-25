@@ -1,0 +1,401 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Berichten",
+      "newPost": "Nieuw bericht",
+      "mediaLibrary": "Mediabibliotheek",
+      "pages": "Pagina's",
+      "sidebar": "Zijbalk",
+      "settings": "Instellingen",
+      "actions": "Acties",
+      "edit": "Bewerken",
+      "preview": "Voorbeeld",
+      "save": "Opslaan",
+      "delete": "Verwijderen",
+      "cancel": "Annuleren",
+      "unknownError": "Onbekende fout"
+    },
+    "menu": {
+      "title": "Beheer",
+      "label": "Beheermenu",
+      "description": "De onderdelen van het beheer, het blog en het account.",
+      "linksLabel": "Blog",
+      "viewBlog": "Blog bekijken",
+      "viewBlogNewTab": "Blog bekijken (opent in een nieuw tabblad)"
+    },
+    "account": {
+      "readOnly": "Alleen bekijken",
+      "readOnlyHint": "Geen repository ingesteld (NUXT_PUBLIC_EDITOR_REPOSITORY): wijzigingen kunnen niet worden opgeslagen.",
+      "signOut": "Uitloggen",
+      "signOutAs": "{name} uitloggen"
+    },
+    "login": {
+      "title": "Inloggen",
+      "intro": "De editor slaat berichten en afbeeldingen op in de GitHub-repository {repository}. Wie daar mag schrijven, mag inloggen.",
+      "signIn": "Inloggen met GitHub",
+      "note": "De aanmelding blijft op de server van deze editor; de browser krijgt nooit een toegangstoken.",
+      "errors": {
+        "account": "Dit GitHub-account heeft geen toegang tot de editor.",
+        "permission": "Dit GitHub-account mag niet schrijven naar {repository}, of de GitHub App is niet geïnstalleerd voor de repository.",
+        "setup": "Inloggen is nog niet ingericht: de client-ID en het secret van de GitHub App ontbreken op de server.",
+        "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw."
+      }
+    },
+    "errors": {
+      "sessionExpired": "De sessie is verlopen. Log opnieuw in; tot die tijd blijven je wijzigingen in dit venster staan.",
+      "conflict": "Het bestand is intussen elders gewijzigd. Laad opnieuw om de actuele versie te zien.",
+      "forbidden": "Dit GitHub-account mag niet naar de repository schrijven.",
+      "github": "GitHub meldt een fout ({status}): {message}"
+    },
+    "rows": {
+      "edit": "“{name}” bewerken",
+      "view": "“{name}” op het blog bekijken (opent in een nieuw tabblad)",
+      "viewHint": "Op het blog bekijken (nieuw tabblad)",
+      "delete": "“{name}” verwijderen"
+    },
+    "flags": {
+      "featuredLabel": "Uitgelicht: “{title}”",
+      "pinnedLabel": "Vastgezet: “{title}”",
+      "feature": "Uitlichten: het bericht verschijnt in de slider bovenaan de startpagina",
+      "unfeature": "Uitgelicht: het bericht staat in de slider op de startpagina. Klik om het eruit te halen.",
+      "pin": "Vastzetten: het bericht blijft bovenaan de lijst staan",
+      "unpin": "Vastgezet: het bericht blijft bovenaan de lijst staan. Klik om het los te maken.",
+      "featuredOn": "“{title}” is nu uitgelicht",
+      "featuredOff": "“{title}” is niet meer uitgelicht",
+      "pinnedOn": "“{title}” is nu vastgezet",
+      "pinnedOff": "“{title}” is niet meer vastgezet",
+      "noSliderImage": "Geen afbeelding voor de slider",
+      "noSliderImageHint": "Het bericht is uitgelicht, maar heeft geen afbeelding voor de slider. Kies er een onder “Berichtgegevens”."
+    },
+    "posts": {
+      "caption": "Alle berichten, nieuwste eerst",
+      "search": "Berichten zoeken",
+      "columns": {
+        "flags": "Uitgelicht en vastgezet"
+      },
+      "loadFailed": "De berichten konden niet worden geladen",
+      "empty": "Nog geen berichten.",
+      "noMatch": "Geen bericht komt overeen met de zoekopdracht.",
+      "noCategories": "Geen categorieën",
+      "confirmDeleteTitle": "Bericht verwijderen?",
+      "confirmDelete": "“{title}” wordt uit de repository en van het blog verwijderd. Dit kan hier niet ongedaan worden gemaakt.",
+      "deleted": "Bericht “{title}” verwijderd",
+      "deleteFailed": "Het bericht kon niet worden verwijderd"
+    },
+    "post": {
+      "notLoadable": "Bericht kon niet worden geladen",
+      "notFound": "Bericht niet gevonden",
+      "unsaved": "niet opgeslagen",
+      "saved": "Opgeslagen",
+      "savedDescription": "De site wordt nu opnieuw gebouwd.",
+      "notSaved": "Niet opgeslagen",
+      "confirmLeave": "Er zijn niet-opgeslagen wijzigingen. Toch verlaten?",
+      "saveHints": {
+        "noRepository": "Geen repository ingesteld: de editor is alleen om te bekijken.",
+        "clean": "Geen niet-opgeslagen wijzigingen",
+        "commit": "Als commit naar de repository schrijven"
+      },
+      "problems": {
+        "title": "De titel ontbreekt.",
+        "date": "De datum ontbreekt.",
+        "slug": "De slug mag alleen kleine letters, cijfers en koppeltekens bevatten.",
+        "postId": "Het berichtnummer ontbreekt."
+      },
+      "errors": {
+        "exists": "Er bestaat al een bericht met deze datum en slug.",
+        "oldFileNotRemoved": "Het bericht is opgeslagen, maar het oude bestand {file} kon niet worden verwijderd. Het staat nu dubbel in de repository."
+      },
+      "fields": {
+        "section": "Berichtgegevens",
+        "title": "Titel",
+        "date": "Datum",
+        "slug": "Slug",
+        "description": "Korte beschrijving",
+        "categories": "Categorieën",
+        "tags": "Tags",
+        "termsPlaceholder": "Typ en druk op Enter",
+        "image": "Voorbeeldafbeelding",
+        "pickFromLibrary": "Kiezen uit de mediabibliotheek",
+        "featuredImage": "Afbeelding voor de slider",
+        "featuredImageHelp": "Verschijnt in de slider op de startpagina zolang het bericht is uitgelicht."
+      },
+      "text": {
+        "label": "Tekst",
+        "visual": "Visueel",
+        "source": "Broncode",
+        "sourceLabel": "Markdown-broncode",
+        "placeholder": "Tekst schrijven …"
+      }
+    },
+    "pages": {
+      "new": "Nieuwe pagina",
+      "caption": "Alle pagina's, op titel",
+      "address": "Adres",
+      "loadFailed": "De pagina's konden niet worden geladen",
+      "empty": "Nog geen pagina's.",
+      "confirmDeleteTitle": "Pagina verwijderen?",
+      "confirmDelete": "“{title}” wordt uit de repository en van het blog verwijderd. Links ernaartoe, ook in het menu, lopen dan dood. Dit kan hier niet ongedaan worden gemaakt.",
+      "deleted": "Pagina “{title}” verwijderd",
+      "deleteFailed": "De pagina kon niet worden verwijderd"
+    },
+    "page": {
+      "notLoadable": "Pagina kon niet worden geladen",
+      "notFound": "Pagina niet gevonden",
+      "slugHelp": "Een andere slug verandert het adres van de pagina. Links naar het oude adres, ook in het menu, worden niet aangepast.",
+      "problems": {
+        "slug": "De slug mag alleen kleine letters, cijfers en koppeltekens bevatten.",
+        "reserved": "“{slug}” is een adres dat de site zelf gebruikt. Kies een andere slug.",
+        "taken": "Een andere pagina heeft deze slug al."
+      },
+      "errors": {
+        "exists": "Er bestaat al een pagina met deze slug.",
+        "oldFileNotRemoved": "De pagina is opgeslagen, maar het oude bestand {file} kon niet worden verwijderd. Ze staat nu dubbel in de repository."
+      }
+    },
+    "sidebar": {
+      "area": "Zijbalk",
+      "areaHelp": "De widgets in de volgorde waarin ze op het blog staan. Versleep een widget aan de greep of gebruik de pijlen om hem te verplaatsen; de nieuwe volgorde geldt pas nadat ze is opgeslagen.",
+      "available": "Beschikbare widgets",
+      "availableHelp": "Een nieuwe widget komt onderaan de zijbalk en wordt geopend om te bewerken.",
+      "add": "Toevoegen",
+      "addLabel": "Widget “{name}” toevoegen",
+      "addHint": "Onderaan de zijbalk toevoegen",
+      "added": "Widget “{name}” toegevoegd op positie {position}. Hij is nog niet opgeslagen.",
+      "empty": "De zijbalk heeft nog geen widgets. Voeg er een toe uit de beschikbare widgets.",
+      "loadFailed": "De widgets konden niet worden geladen",
+      "hidden": "Verborgen",
+      "notSavedYet": "nog niet opgeslagen",
+      "dragHint": "Sleep om te verplaatsen",
+      "moveUp": "Omhoog",
+      "moveDown": "Omlaag",
+      "moveUpLabel": "“{name}” omhoog verplaatsen",
+      "moveDownLabel": "“{name}” omlaag verplaatsen",
+      "moved": "“{name}” verplaatst naar positie {position} van {total}. De volgorde is nog niet opgeslagen.",
+      "orderUnsaved": "Volgorde niet opgeslagen",
+      "saveOrder": "Volgorde opslaan",
+      "resetOrder": "Volgorde herstellen",
+      "orderClean": "De volgorde is niet gewijzigd",
+      "orderCommit": "De nieuwe volgorde als één commit naar de repository schrijven",
+      "orderSaved": "Volgorde opgeslagen",
+      "orderNotSaved": "Volgorde niet opgeslagen",
+      "orderReset": "De volgorde is weer zoals opgeslagen.",
+      "saved": "Widget “{name}” opgeslagen",
+      "done": "Klaar",
+      "discard": "Negeren",
+      "discardHint": "Deze widget weer verwijderen; hij is nog niet opgeslagen",
+      "discarded": "Widget “{name}” genegeerd.",
+      "deleteHint": "De widget uit de zijbalk verwijderen",
+      "confirmDeleteTitle": "Widget verwijderen?",
+      "confirmDelete": "“{name}” wordt uit de repository en uit de zijbalk van het blog verwijderd. Dit kan hier niet ongedaan worden gemaakt.",
+      "deleted": "Widget “{name}” verwijderd",
+      "deleteFailed": "De widget kon niet worden verwijderd",
+      "fields": {
+        "heading": "Koptekst",
+        "headingHelp": "Titelbalk van de widget. Leeg: de widget heeft er geen.",
+        "url": "Adres van de video of opname",
+        "urlPlayer": "Verschijnt als speler van {provider}, die pas na een klik laadt.",
+        "urlLinkOnly": "{provider} kan niet worden ingesloten; de widget linkt naar het adres.",
+        "visible": "Zichtbaar",
+        "visibleDescription": "Uitgeschakeld blijft de widget in de repository staan, maar verschijnt hij niet op het blog."
+      },
+      "problems": {
+        "url": "Het adres moet beginnen met http:// of https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Vrije inhoud",
+          "description": "Eigen tekst, afbeeldingen en links."
+        },
+        "embed": {
+          "label": "Video of audio",
+          "description": "Een speler voor een video of opname, met tekst eronder."
+        },
+        "channels": {
+          "label": "Kanalen",
+          "description": "De pictogrammen van de kanalen uit de instellingen."
+        },
+        "search": {
+          "label": "Zoeken",
+          "description": "Een zoekveld voor de berichten."
+        },
+        "recent": {
+          "label": "Recente berichten",
+          "description": "Links naar de nieuwste berichten."
+        },
+        "categories": {
+          "label": "Categorieën",
+          "description": "Alle categorieën met hun aantal berichten."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Instellingen konden niet worden geladen",
+      "general": "Algemeen",
+      "fields": {
+        "title": "Titel van het blog",
+        "tagline": "Ondertitel",
+        "taglineHelp": "Een korte regel die bij de titel hoort.",
+        "headerImage": "Headerafbeelding",
+        "postsPerPage": "Berichten per pagina",
+        "postsPerPageHelp": "Zoveel berichten tonen de startpagina en elke volgende pagina van de lijst.",
+        "footer": "Footer",
+        "footerHelp": "Tekst onderaan elke pagina.",
+        "label": "Label",
+        "icon": "Pictogram",
+        "target": "Doel"
+      },
+      "menu": {
+        "title": "Menu",
+        "help": "De items van het hoofdmenu in hun volgorde. Een doel is een adres op het blog, zoals /about, of een volledig adres.",
+        "add": "Menu-item toevoegen",
+        "empty": "Het menu heeft geen items.",
+        "row": "Menu-item {position}",
+        "rowNamed": "Menu-item {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanalen",
+        "help": "Waar het blog verder nog te vinden is. De zijbalkwidget “Kanalen” toont ze als pictogrammen.",
+        "add": "Kanaal toevoegen",
+        "empty": "Nog geen kanalen.",
+        "row": "Kanaal {position}",
+        "rowNamed": "Kanaal {position}: {label}",
+        "iconHelp": "Een pictogram is een Iconify-naam zoals i-simple-icons-mastodon of i-lucide-rss. Het veld toont het pictogram zodra de naam bekend is."
+      },
+      "problems": {
+        "required": "Dit veld is verplicht.",
+        "postsPerPage": "Vul een geheel getal vanaf 1 in.",
+        "icon": "Een pictogramnaam ziet eruit als i-simple-icons-mastodon.",
+        "summary": "Eén veld vraagt nog aandacht. | {count} velden vragen nog aandacht."
+      }
+    },
+    "rowList": {
+      "moveUp": "Omhoog",
+      "moveDown": "Omlaag",
+      "remove": "Verwijderen",
+      "moveUpLabel": "{name} omhoog verplaatsen",
+      "moveDownLabel": "{name} omlaag verplaatsen",
+      "removeLabel": "{name} verwijderen",
+      "added": "Item toegevoegd op positie {position}.",
+      "removed": "{name} verwijderd.",
+      "moved": "{name} verplaatst naar positie {position} van {total}."
+    },
+    "toolbar": {
+      "undo": "Ongedaan maken",
+      "redo": "Opnieuw uitvoeren",
+      "blockFormat": "Alinea-opmaak",
+      "paragraph": "Paragraaf",
+      "heading": "Kop",
+      "subheading": "Tussenkop",
+      "bold": "Vet",
+      "italic": "Cursief",
+      "strike": "Doorhalen",
+      "bulletList": "Opsommingslijst",
+      "orderedList": "Genummerde lijst",
+      "blockquote": "Citaat",
+      "horizontalRule": "Scheidingslijn",
+      "image": "Afbeelding uit de mediabibliotheek",
+      "readMore": "Grens van de samenvatting: de startpagina toont het bericht tot hier",
+      "link": "Link",
+      "linkAddress": "Adres van de link",
+      "linkPlaceholder": "Adres plakken …",
+      "setLink": "Link instellen",
+      "removeLink": "Link verwijderen"
+    },
+    "readMore": {
+      "marker": "Lees verder vanaf hier"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Berichtpagina",
+      "inList": "In de lijst",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Voorbeeld van het bericht",
+      "pageFrameTitle": "Voorbeeld van de pagina",
+      "untitled": "Zonder titel",
+      "waiting": "Het voorbeeld wacht op de editor.",
+      "devices": {
+        "phone": "Telefoon",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      }
+    },
+    "media": {
+      "allMonths": "Alle maanden",
+      "search": "Zoeken …",
+      "searchLabel": "Afbeeldingen zoeken",
+      "month": "Maand",
+      "reload": "Opnieuw laden",
+      "upload": "Uploaden",
+      "uploading": "Bezig met uploaden ({current} van {total})",
+      "uploaded": "Afbeelding geüpload | {count} afbeeldingen geüpload",
+      "uploadFailed": "Uploaden mislukt",
+      "dropHere": "Laat hier los om te uploaden",
+      "needsRepository": "De mediabibliotheek heeft een repository nodig",
+      "needsRepositoryDescription": "Zonder ingestelde repository (NUXT_PUBLIC_EDITOR_REPOSITORY) en aanmelding is er niets waaruit ze kan lezen of waarnaar ze kan schrijven.",
+      "loadFailed": "De afbeeldingen konden niet worden geladen",
+      "noMatch": "Geen afbeelding komt overeen met de zoekopdracht.",
+      "empty": "Nog geen afbeeldingen. Sleep bestanden hierheen om ze te uploaden.",
+      "details": "Afbeeldingsgegevens",
+      "url": "Adres",
+      "copyUrl": "Adres kopiëren",
+      "urlCopied": "Adres gekopieerd",
+      "select": "Gebruiken",
+      "whereUsed": "Waar gebruikt?",
+      "usedIn": "Gebruikt in",
+      "unused": "Nergens gebruikt",
+      "usageFailed": "Gebruik kon niet worden bepaald",
+      "askDelete": "Verwijderen …",
+      "confirmDelete": "De afbeelding definitief verwijderen?",
+      "confirmDeleteUsed": "De afbeelding wordt nog op één plek gebruikt. Daar ontbreekt ze na het verwijderen. | De afbeelding wordt nog op {count} plekken gebruikt. Daar ontbreekt ze na het verwijderen.",
+      "deleted": "Afbeelding verwijderd",
+      "deleteFailed": "Verwijderen mislukt",
+      "picker": {
+        "title": "Afbeelding kiezen",
+        "description": "Klik op een afbeelding en gebruik die, of upload een nieuwe."
+      },
+      "errors": {
+        "format": "{name}: De mediabibliotheek accepteert dit formaat niet.",
+        "tooLarge": "{name}: Het bestand is met {size} te groot (maximaal {max}).",
+        "convert": "De afbeelding kan in deze browser niet worden omgezet."
+      }
+    },
+    "imageAlt": {
+      "title": "Afbeelding beschrijven",
+      "description": "De beschrijving wordt voorgelezen door schermlezers en verschijnt als de afbeelding niet laadt.",
+      "label": "Beschrijving",
+      "help": "Laat alleen leeg als de afbeelding puur decoratief is.",
+      "insert": "Afbeelding invoegen"
+    },
+    "github": {
+      "unreachable": "GitHub is niet bereikbaar.",
+      "queryFailed": "Opvragen mislukt"
+    },
+    "commit": {
+      "postCreated": "Bericht “{title}” aangemaakt",
+      "postChanged": "Bericht “{title}” gewijzigd",
+      "postDeleted": "Bericht “{title}” verwijderd",
+      "postFeatured": "Bericht “{title}” uitgelicht",
+      "postUnfeatured": "Bericht “{title}” niet meer uitgelicht",
+      "postPinned": "Bericht “{title}” vastgezet",
+      "postUnpinned": "Bericht “{title}” niet meer vastgezet",
+      "pageCreated": "Pagina “{title}” aangemaakt",
+      "pageChanged": "Pagina “{title}” gewijzigd",
+      "pageDeleted": "Pagina “{title}” verwijderd",
+      "boxCreated": "Zijbalkwidget “{name}” aangemaakt",
+      "boxChanged": "Zijbalkwidget “{name}” gewijzigd",
+      "boxDeleted": "Zijbalkwidget “{name}” verwijderd",
+      "sidebarReordered": "Volgorde van de zijbalkwidgets gewijzigd",
+      "settingsChanged": "Instellingen gewijzigd",
+      "oldFileRemoved": "Oud bestand van “{title}” verwijderd",
+      "imageUploaded": "Afbeelding {name} geüpload",
+      "imageDeleted": "Afbeelding {name} verwijderd"
+    }
+  }
+}

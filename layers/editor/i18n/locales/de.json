@@ -5,19 +5,30 @@
       "posts": "Beiträge",
       "newPost": "Neuer Beitrag",
       "mediaLibrary": "Mediathek",
+      "pages": "Seiten",
+      "sidebar": "Seitenleiste",
+      "settings": "Einstellungen",
+      "actions": "Aktionen",
       "edit": "Bearbeiten",
       "preview": "Vorschau",
       "save": "Speichern",
       "delete": "Löschen",
       "cancel": "Abbrechen",
-      "pinned": "Angeheftet",
-      "featured": "Hervorgehoben",
       "unknownError": "Unbekannter Fehler"
+    },
+    "menu": {
+      "title": "Verwaltung",
+      "label": "Menü der Verwaltung",
+      "description": "Die Bereiche der Verwaltung, der Blog und das Konto.",
+      "linksLabel": "Blog",
+      "viewBlog": "Blog ansehen",
+      "viewBlogNewTab": "Blog ansehen (öffnet in neuem Tab)"
     },
     "account": {
       "readOnly": "Nur Ansicht",
       "readOnlyHint": "Kein Repository eingestellt (NUXT_PUBLIC_EDITOR_REPOSITORY): Änderungen lassen sich nicht speichern.",
-      "signOut": "Abmelden"
+      "signOut": "Abmelden",
+      "signOutAs": "{name} abmelden"
     },
     "login": {
       "title": "Anmelden",
@@ -31,10 +42,46 @@
         "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen."
       }
     },
+    "errors": {
+      "sessionExpired": "Die Anmeldung ist abgelaufen. Bitte neu anmelden; die Änderungen bleiben bis dahin in diesem Fenster stehen.",
+      "conflict": "Die Datei wurde inzwischen an anderer Stelle geändert. Neu laden, um die aktuelle Fassung zu sehen.",
+      "forbidden": "Dieses GitHub-Konto darf in das Repository nicht schreiben.",
+      "github": "GitHub meldet einen Fehler ({status}): {message}"
+    },
+    "rows": {
+      "edit": "„{name}“ bearbeiten",
+      "view": "„{name}“ im Blog ansehen (öffnet in neuem Tab)",
+      "viewHint": "Im Blog ansehen (neuer Tab)",
+      "delete": "„{name}“ löschen"
+    },
+    "flags": {
+      "featuredLabel": "Hervorgehoben: „{title}“",
+      "pinnedLabel": "Angeheftet: „{title}“",
+      "feature": "Hervorheben: Der Beitrag erscheint im Schieberegler oben auf der Startseite",
+      "unfeature": "Hervorgehoben: Der Beitrag steht im Schieberegler der Startseite. Klicken, um ihn herauszunehmen.",
+      "pin": "Anheften: Der Beitrag bleibt oben in der Liste stehen",
+      "unpin": "Angeheftet: Der Beitrag bleibt oben in der Liste stehen. Klicken, um ihn zu lösen.",
+      "featuredOn": "„{title}“ ist jetzt hervorgehoben",
+      "featuredOff": "„{title}“ ist nicht mehr hervorgehoben",
+      "pinnedOn": "„{title}“ ist jetzt angeheftet",
+      "pinnedOff": "„{title}“ ist nicht mehr angeheftet",
+      "noSliderImage": "Kein Bild für den Schieberegler",
+      "noSliderImageHint": "Der Beitrag ist hervorgehoben, hat aber kein Bild für den Schieberegler. Es lässt sich unter „Angaben zum Beitrag“ wählen."
+    },
     "posts": {
-      "viewBlog": "Blog ansehen",
+      "caption": "Alle Beiträge, die neuesten zuerst",
+      "search": "Beiträge durchsuchen",
+      "columns": {
+        "flags": "Hervorgehoben und angeheftet"
+      },
       "loadFailed": "Die Beiträge ließen sich nicht laden",
-      "empty": "Noch keine Beiträge."
+      "empty": "Noch keine Beiträge.",
+      "noMatch": "Kein Beitrag passt zur Suche.",
+      "noCategories": "Keine Kategorien",
+      "confirmDeleteTitle": "Beitrag löschen?",
+      "confirmDelete": "„{title}“ wird aus dem Repository und aus dem Blog entfernt. Das lässt sich hier nicht rückgängig machen.",
+      "deleted": "Beitrag „{title}“ gelöscht",
+      "deleteFailed": "Der Beitrag ließ sich nicht löschen"
     },
     "post": {
       "notLoadable": "Beitrag nicht ladbar",
@@ -57,11 +104,7 @@
       },
       "errors": {
         "exists": "Unter diesem Datum und Adress-Teil gibt es schon einen Beitrag.",
-        "oldFileNotRemoved": "Der Beitrag ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Er steht jetzt doppelt im Repository.",
-        "sessionExpired": "Die Anmeldung ist abgelaufen. Bitte neu anmelden; der Text bleibt bis dahin in diesem Fenster stehen.",
-        "conflict": "Der Beitrag wurde inzwischen an anderer Stelle geändert. Neu laden, um die aktuelle Fassung zu sehen.",
-        "forbidden": "Dieses GitHub-Konto darf in das Repository nicht schreiben.",
-        "github": "GitHub meldet einen Fehler ({status}): {message}"
+        "oldFileNotRemoved": "Der Beitrag ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Er steht jetzt doppelt im Repository."
       },
       "fields": {
         "section": "Angaben zum Beitrag",
@@ -74,9 +117,8 @@
         "termsPlaceholder": "Eingabe, dann Enter",
         "image": "Vorschaubild",
         "pickFromLibrary": "Aus der Mediathek wählen",
-        "pinnedDescription": "Steht oben in der Liste",
-        "featuredDescription": "Erscheint im Schieberegler",
-        "featuredImage": "Bild für den Schieberegler"
+        "featuredImage": "Bild für den Schieberegler",
+        "featuredImageHelp": "Erscheint im Schieberegler der Startseite, solange der Beitrag hervorgehoben ist."
       },
       "text": {
         "label": "Text",
@@ -85,6 +127,158 @@
         "sourceLabel": "Markdown-Quelltext",
         "placeholder": "Text schreiben …"
       }
+    },
+    "pages": {
+      "new": "Neue Seite",
+      "caption": "Alle Seiten, nach Titel",
+      "address": "Adresse",
+      "loadFailed": "Die Seiten ließen sich nicht laden",
+      "empty": "Noch keine Seiten.",
+      "confirmDeleteTitle": "Seite löschen?",
+      "confirmDelete": "„{title}“ wird aus dem Repository und aus dem Blog entfernt. Links darauf, auch im Menü, führen dann ins Leere. Das lässt sich hier nicht rückgängig machen.",
+      "deleted": "Seite „{title}“ gelöscht",
+      "deleteFailed": "Die Seite ließ sich nicht löschen"
+    },
+    "page": {
+      "notLoadable": "Seite nicht ladbar",
+      "notFound": "Seite nicht gefunden",
+      "slugHelp": "Ein anderer Adress-Teil ändert die Adresse der Seite. Links auf die alte Adresse, auch im Menü, werden nicht angepasst.",
+      "problems": {
+        "slug": "Der Adress-Teil darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.",
+        "reserved": "„{slug}“ ist eine Adresse, die der Blog selbst belegt. Bitte einen anderen Adress-Teil wählen.",
+        "taken": "Diesen Adress-Teil hat schon eine andere Seite."
+      },
+      "errors": {
+        "exists": "Unter diesem Adress-Teil gibt es schon eine Seite.",
+        "oldFileNotRemoved": "Die Seite ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Sie steht jetzt doppelt im Repository."
+      }
+    },
+    "sidebar": {
+      "area": "Seitenleiste",
+      "areaHelp": "Die Kacheln in der Reihenfolge, in der sie im Blog stehen. Zum Verschieben eine Kachel am Griff ziehen oder die Pfeile benutzen; die neue Reihenfolge gilt erst, wenn sie gespeichert ist.",
+      "available": "Verfügbare Kacheln",
+      "availableHelp": "Eine neue Kachel kommt ans Ende der Seitenleiste und öffnet sich zum Bearbeiten.",
+      "add": "Hinzufügen",
+      "addLabel": "Kachel „{name}“ hinzufügen",
+      "addHint": "Am Ende der Seitenleiste hinzufügen",
+      "added": "Kachel „{name}“ an Stelle {position} hinzugefügt. Sie ist noch nicht gespeichert.",
+      "empty": "Die Seitenleiste hat noch keine Kacheln. Unter den verfügbaren Kacheln lässt sich eine hinzufügen.",
+      "loadFailed": "Die Kacheln ließen sich nicht laden",
+      "hidden": "Ausgeblendet",
+      "notSavedYet": "noch nicht gespeichert",
+      "dragHint": "Zum Verschieben ziehen",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "moveUpLabel": "„{name}“ nach oben verschieben",
+      "moveDownLabel": "„{name}“ nach unten verschieben",
+      "moved": "„{name}“ steht jetzt an Stelle {position} von {total}. Die Reihenfolge ist noch nicht gespeichert.",
+      "orderUnsaved": "Reihenfolge nicht gespeichert",
+      "saveOrder": "Reihenfolge speichern",
+      "resetOrder": "Reihenfolge zurücksetzen",
+      "orderClean": "Die Reihenfolge ist unverändert",
+      "orderCommit": "Die neue Reihenfolge als einen Commit ins Repository schreiben",
+      "orderSaved": "Reihenfolge gespeichert",
+      "orderNotSaved": "Reihenfolge nicht gespeichert",
+      "orderReset": "Die Reihenfolge ist wieder wie gespeichert.",
+      "saved": "Kachel „{name}“ gespeichert",
+      "done": "Fertig",
+      "discard": "Verwerfen",
+      "discardHint": "Diese Kachel wieder entfernen; sie ist noch nicht gespeichert",
+      "discarded": "Kachel „{name}“ verworfen.",
+      "deleteHint": "Die Kachel aus der Seitenleiste entfernen",
+      "confirmDeleteTitle": "Kachel löschen?",
+      "confirmDelete": "„{name}“ wird aus dem Repository und aus der Seitenleiste des Blogs entfernt. Das lässt sich hier nicht rückgängig machen.",
+      "deleted": "Kachel „{name}“ gelöscht",
+      "deleteFailed": "Die Kachel ließ sich nicht löschen",
+      "fields": {
+        "heading": "Überschrift",
+        "headingHelp": "Titelzeile der Kachel. Leer: Die Kachel hat keine.",
+        "url": "Adresse des Videos oder der Aufnahme",
+        "urlPlayer": "Erscheint als Player von {provider}, der erst nach einem Klick lädt.",
+        "urlLinkOnly": "{provider} lässt sich nicht einbetten; die Kachel verlinkt die Adresse.",
+        "visible": "Sichtbar",
+        "visibleDescription": "Ausgeschaltet bleibt die Kachel im Repository, erscheint aber nicht im Blog."
+      },
+      "problems": {
+        "url": "Die Adresse muss mit http:// oder https:// beginnen."
+      },
+      "kinds": {
+        "content": {
+          "label": "Freier Inhalt",
+          "description": "Eigener Text mit Bildern und Links."
+        },
+        "embed": {
+          "label": "Video oder Audio",
+          "description": "Ein Player für ein Video oder eine Aufnahme, darunter Text."
+        },
+        "channels": {
+          "label": "Kanäle",
+          "description": "Die Symbole der Kanäle aus den Einstellungen."
+        },
+        "search": {
+          "label": "Suche",
+          "description": "Ein Suchfeld für die Beiträge."
+        },
+        "recent": {
+          "label": "Neueste Beiträge",
+          "description": "Links zu den neuesten Beiträgen."
+        },
+        "categories": {
+          "label": "Kategorien",
+          "description": "Alle Kategorien mit der Zahl ihrer Beiträge."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Einstellungen nicht ladbar",
+      "general": "Allgemein",
+      "fields": {
+        "title": "Titel des Blogs",
+        "tagline": "Untertitel",
+        "taglineHelp": "Eine kurze Zeile, die zum Titel gehört.",
+        "headerImage": "Kopfbild",
+        "postsPerPage": "Beiträge pro Seite",
+        "postsPerPageHelp": "So viele Beiträge zeigen die Startseite und jede weitere Seite der Liste.",
+        "footer": "Fußzeile",
+        "footerHelp": "Text am Ende jeder Seite.",
+        "label": "Beschriftung",
+        "icon": "Symbol",
+        "target": "Ziel"
+      },
+      "menu": {
+        "title": "Menü",
+        "help": "Die Einträge des Hauptmenüs in ihrer Reihenfolge. Ein Ziel ist eine Adresse im Blog, etwa /about, oder eine vollständige Adresse.",
+        "add": "Menüeintrag hinzufügen",
+        "empty": "Das Menü hat keine Einträge.",
+        "row": "Menüeintrag {position}",
+        "rowNamed": "Menüeintrag {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanäle",
+        "help": "Wo der Blog sonst noch zu finden ist. Die Kachel „Kanäle“ der Seitenleiste zeigt sie als Symbole.",
+        "add": "Kanal hinzufügen",
+        "empty": "Noch keine Kanäle.",
+        "row": "Kanal {position}",
+        "rowNamed": "Kanal {position}: {label}",
+        "iconHelp": "Ein Symbol ist ein Iconify-Name wie i-simple-icons-mastodon oder i-lucide-rss. Das Feld zeigt das Symbol, sobald der Name bekannt ist."
+      },
+      "problems": {
+        "required": "Dieses Feld ist erforderlich.",
+        "postsPerPage": "Bitte eine ganze Zahl ab 1 eingeben.",
+        "icon": "Ein Symbolname sieht aus wie i-simple-icons-mastodon.",
+        "summary": "Ein Feld ist noch nicht in Ordnung. | {count} Felder sind noch nicht in Ordnung."
+      }
+    },
+    "rowList": {
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "remove": "Entfernen",
+      "moveUpLabel": "{name} nach oben verschieben",
+      "moveDownLabel": "{name} nach unten verschieben",
+      "removeLabel": "{name} entfernen",
+      "added": "Eintrag an Stelle {position} hinzugefügt.",
+      "removed": "{name} entfernt.",
+      "moved": "{name} steht jetzt an Stelle {position} von {total}."
     },
     "toolbar": {
       "undo": "Rückgängig",
@@ -103,6 +297,7 @@
       "image": "Bild aus der Mediathek",
       "readMore": "Anriss-Grenze: Die Startseite zeigt den Beitrag bis hier",
       "link": "Link",
+      "linkAddress": "Adresse des Links",
       "linkPlaceholder": "Adresse einfügen …",
       "setLink": "Link setzen",
       "removeLink": "Link entfernen"
@@ -122,6 +317,7 @@
       "inList": "In der Liste",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Vorschau des Beitrags",
+      "pageFrameTitle": "Vorschau der Seite",
       "untitled": "Ohne Titel",
       "waiting": "Die Vorschau wartet auf den Editor.",
       "devices": {
@@ -133,6 +329,7 @@
     "media": {
       "allMonths": "Alle Monate",
       "search": "Suchen …",
+      "searchLabel": "Bilder durchsuchen",
       "month": "Monat",
       "reload": "Neu laden",
       "upload": "Hochladen",
@@ -169,6 +366,13 @@
         "convert": "Das Bild lässt sich in diesem Browser nicht umwandeln."
       }
     },
+    "imageAlt": {
+      "title": "Bild beschreiben",
+      "description": "Die Beschreibung wird von Screenreadern vorgelesen und erscheint, wenn das Bild nicht lädt.",
+      "label": "Beschreibung",
+      "help": "Nur leer lassen, wenn das Bild reiner Schmuck ist.",
+      "insert": "Bild einfügen"
+    },
     "github": {
       "unreachable": "GitHub ist nicht erreichbar.",
       "queryFailed": "Abfrage fehlgeschlagen"
@@ -176,7 +380,20 @@
     "commit": {
       "postCreated": "Beitrag „{title}“ angelegt",
       "postChanged": "Beitrag „{title}“ geändert",
-      "oldFileRemoved": "[intern] Alte Datei von „{title}“ entfernt",
+      "postDeleted": "Beitrag „{title}“ gelöscht",
+      "postFeatured": "Beitrag „{title}“ hervorgehoben",
+      "postUnfeatured": "Beitrag „{title}“ nicht mehr hervorgehoben",
+      "postPinned": "Beitrag „{title}“ angeheftet",
+      "postUnpinned": "Beitrag „{title}“ nicht mehr angeheftet",
+      "pageCreated": "Seite „{title}“ angelegt",
+      "pageChanged": "Seite „{title}“ geändert",
+      "pageDeleted": "Seite „{title}“ gelöscht",
+      "boxCreated": "Kachel „{name}“ der Seitenleiste angelegt",
+      "boxChanged": "Kachel „{name}“ der Seitenleiste geändert",
+      "boxDeleted": "Kachel „{name}“ der Seitenleiste gelöscht",
+      "sidebarReordered": "Reihenfolge der Kacheln in der Seitenleiste geändert",
+      "settingsChanged": "Einstellungen geändert",
+      "oldFileRemoved": "Alte Datei von „{title}“ entfernt",
       "imageUploaded": "Bild {name} hochgeladen",
       "imageDeleted": "Bild {name} gelöscht"
     }

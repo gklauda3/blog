@@ -1,11 +1,25 @@
+<script setup lang="ts">
+const { t } = useI18n()
+</script>
+
 <template>
   <div class="min-h-screen bg-page bg-pattern-page font-body text-body text-ink">
+    <!-- First stop for the keyboard: past header and menu straight to the text. -->
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bar focus:px-3 focus:py-2 focus:text-bar-ink"
+    >{{ t('nav.skipToContent') }}</a>
+
     <div class="mx-auto max-w-frame shadow-frame lg:my-8">
       <SiteHeader />
       <SiteNav />
 
       <div class="grid gap-5 bg-canvas bg-pattern-canvas p-2.5 md:grid-cols-[minmax(0,1fr)_16rem] md:pt-5">
-        <main class="min-w-0">
+        <main
+          id="content"
+          tabindex="-1"
+          class="min-w-0 outline-none"
+        >
           <slot />
         </main>
         <SidebarColumn />

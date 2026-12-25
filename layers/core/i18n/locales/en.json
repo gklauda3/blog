@@ -15,7 +15,8 @@
   },
   "nav": {
     "label": "Main menu",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skipToContent": "Skip to content"
   },
   "pager": {
     "label": "Adjacent posts"
@@ -34,6 +35,11 @@
   "sidebar": {
     "label": "Sidebar",
     "showMore": "Show more"
+  },
+  "slider": {
+    "label": "Featured posts",
+    "pause": "Pause the slides",
+    "play": "Play the slides"
   },
   "term": {
     "category": "Category",

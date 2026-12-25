@@ -22,20 +22,36 @@ export interface PostDraft {
   markdown: string
 }
 
-export interface PreviewUpdateMessage {
-  type: typeof PREVIEW_UPDATE
-  view: PreviewView
-  draft: PostDraft
+/** What the editor knows about a static page before it is saved. */
+export interface PageDraft {
+  // File name without extension and public address: `/about`
+  slug: string
+  title: string
+  description: string
+  markdown: string
 }
 
+/** What the preview is to show: a post (as its page or as a list entry) or a static page. */
+export type PreviewContent
+  = | { kind: 'post', view: PreviewView, draft: PostDraft }
+    | { kind: 'page', draft: PageDraft }
+
+export type PreviewUpdateMessage = { type: typeof PREVIEW_UPDATE } & PreviewContent
+
 export function isPreviewUpdate(data: unknown): data is PreviewUpdateMessage {
-  return typeof data === 'object' && data !== null && (data as { type?: unknown }).type === PREVIEW_UPDATE
+  if (typeof data !== 'object' || data === null) return false
+  const message = data as { type?: unknown, kind?: unknown }
+  return message.type === PREVIEW_UPDATE && (message.kind === 'post' || message.kind === 'page')
 }
 
 /** Separates the front matter (between two `---` lines) from the text of a Markdown file. */
 export function stripFrontmatter(raw: string): string {
   const match = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/.exec(raw)
   return (match ? raw.slice(match[0].length) : raw).replace(/^(?:\r?\n)+/, '')
+}
+
+export function emptyPageDraft(): PageDraft {
+  return { slug: '', title: '', description: '', markdown: '' }
 }
 
 export function emptyDraft(postId: number, date: string): PostDraft {

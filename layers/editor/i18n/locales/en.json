@@ -5,19 +5,30 @@
       "posts": "Posts",
       "newPost": "New post",
       "mediaLibrary": "Media library",
+      "pages": "Pages",
+      "sidebar": "Sidebar",
+      "settings": "Settings",
+      "actions": "Actions",
       "edit": "Edit",
       "preview": "Preview",
       "save": "Save",
       "delete": "Delete",
       "cancel": "Cancel",
-      "pinned": "Pinned",
-      "featured": "Featured",
       "unknownError": "Unknown error"
+    },
+    "menu": {
+      "title": "Administration",
+      "label": "Administration menu",
+      "description": "The areas of the administration, the blog and the account.",
+      "linksLabel": "Blog",
+      "viewBlog": "View blog",
+      "viewBlogNewTab": "View blog (opens in a new tab)"
     },
     "account": {
       "readOnly": "View only",
       "readOnlyHint": "No repository configured (NUXT_PUBLIC_EDITOR_REPOSITORY): changes cannot be saved.",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "signOutAs": "Sign out {name}"
     },
     "login": {
       "title": "Sign in",
@@ -31,10 +42,46 @@
         "login": "Signing in with GitHub failed. Please try again."
       }
     },
+    "errors": {
+      "sessionExpired": "The session has expired. Please sign in again; until then your changes stay in this window.",
+      "conflict": "The file has been changed elsewhere in the meantime. Reload to see the current version.",
+      "forbidden": "This GitHub account may not write to the repository.",
+      "github": "GitHub reports an error ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Edit “{name}”",
+      "view": "View “{name}” on the blog (opens in a new tab)",
+      "viewHint": "View on the blog (new tab)",
+      "delete": "Delete “{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Featured: “{title}”",
+      "pinnedLabel": "Pinned: “{title}”",
+      "feature": "Feature: show the post in the slider at the top of the home page",
+      "unfeature": "Featured: the post is in the slider on the home page. Click to take it out.",
+      "pin": "Pin: keep the post at the top of the list",
+      "unpin": "Pinned: the post stays at the top of the list. Click to release it.",
+      "featuredOn": "“{title}” is now featured",
+      "featuredOff": "“{title}” is no longer featured",
+      "pinnedOn": "“{title}” is now pinned",
+      "pinnedOff": "“{title}” is no longer pinned",
+      "noSliderImage": "No slider image",
+      "noSliderImageHint": "The post is featured but has no image for the slider. Set one under “Post details”."
+    },
     "posts": {
-      "viewBlog": "View blog",
+      "caption": "All posts, newest first",
+      "search": "Search posts",
+      "columns": {
+        "flags": "Featured and pinned"
+      },
       "loadFailed": "The posts could not be loaded",
-      "empty": "No posts yet."
+      "empty": "No posts yet.",
+      "noMatch": "No post matches the search.",
+      "noCategories": "No categories",
+      "confirmDeleteTitle": "Delete post?",
+      "confirmDelete": "“{title}” is removed from the repository and from the blog. This cannot be undone here.",
+      "deleted": "Post “{title}” deleted",
+      "deleteFailed": "The post could not be deleted"
     },
     "post": {
       "notLoadable": "Post could not be loaded",
@@ -57,11 +104,7 @@
       },
       "errors": {
         "exists": "A post with this date and slug already exists.",
-        "oldFileNotRemoved": "The post is saved, but the old file {file} could not be removed. It is now in the repository twice.",
-        "sessionExpired": "The session has expired. Please sign in again; until then the text stays in this window.",
-        "conflict": "The post has been changed elsewhere in the meantime. Reload to see the current version.",
-        "forbidden": "This GitHub account may not write to the repository.",
-        "github": "GitHub reports an error ({status}): {message}"
+        "oldFileNotRemoved": "The post is saved, but the old file {file} could not be removed. It is now in the repository twice."
       },
       "fields": {
         "section": "Post details",
@@ -74,9 +117,8 @@
         "termsPlaceholder": "Type, then press Enter",
         "image": "Preview image",
         "pickFromLibrary": "Choose from the media library",
-        "pinnedDescription": "Stays at the top of the list",
-        "featuredDescription": "Appears in the slider",
-        "featuredImage": "Image for the slider"
+        "featuredImage": "Image for the slider",
+        "featuredImageHelp": "Shown in the slider on the home page while the post is featured."
       },
       "text": {
         "label": "Text",
@@ -85,6 +127,158 @@
         "sourceLabel": "Markdown source",
         "placeholder": "Write text …"
       }
+    },
+    "pages": {
+      "new": "New page",
+      "caption": "All pages, by title",
+      "address": "Address",
+      "loadFailed": "The pages could not be loaded",
+      "empty": "No pages yet.",
+      "confirmDeleteTitle": "Delete page?",
+      "confirmDelete": "“{title}” is removed from the repository and from the blog. Links to it, also in the menu, will lead nowhere. This cannot be undone here.",
+      "deleted": "Page “{title}” deleted",
+      "deleteFailed": "The page could not be deleted"
+    },
+    "page": {
+      "notLoadable": "Page could not be loaded",
+      "notFound": "Page not found",
+      "slugHelp": "Changing the slug changes the address of the page. Links to the old address, also in the menu, are not adjusted.",
+      "problems": {
+        "slug": "The slug may only contain lowercase letters, digits and hyphens.",
+        "reserved": "“{slug}” is an address the site uses itself. Choose another slug.",
+        "taken": "Another page already has this slug."
+      },
+      "errors": {
+        "exists": "A page with this slug already exists.",
+        "oldFileNotRemoved": "The page is saved, but the old file {file} could not be removed. It is now in the repository twice."
+      }
+    },
+    "sidebar": {
+      "area": "Sidebar",
+      "areaHelp": "The boxes as they follow one another on the blog. Drag a box by its handle or use the arrows to move it; the new order applies once it is saved.",
+      "available": "Available boxes",
+      "availableHelp": "A new box is placed at the end of the sidebar and opens for editing.",
+      "add": "Add",
+      "addLabel": "Add box “{name}”",
+      "addHint": "Add at the end of the sidebar",
+      "added": "Box “{name}” added at position {position}. It is not saved yet.",
+      "empty": "The sidebar has no boxes yet. Add one from the available boxes.",
+      "loadFailed": "The boxes could not be loaded",
+      "hidden": "Hidden",
+      "notSavedYet": "not saved yet",
+      "dragHint": "Drag to move",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "moveUpLabel": "Move “{name}” up",
+      "moveDownLabel": "Move “{name}” down",
+      "moved": "“{name}” moved to position {position} of {total}. The order is not saved yet.",
+      "orderUnsaved": "Order not saved",
+      "saveOrder": "Save order",
+      "resetOrder": "Reset order",
+      "orderClean": "The order has not changed",
+      "orderCommit": "Write the new order to the repository as one commit",
+      "orderSaved": "Order saved",
+      "orderNotSaved": "Order not saved",
+      "orderReset": "The order is as saved again.",
+      "saved": "Box “{name}” saved",
+      "done": "Done",
+      "discard": "Discard",
+      "discardHint": "Remove this box again; it has not been saved yet",
+      "discarded": "Box “{name}” discarded.",
+      "deleteHint": "Remove the box from the sidebar",
+      "confirmDeleteTitle": "Delete box?",
+      "confirmDelete": "“{name}” is removed from the repository and from the sidebar of the blog. This cannot be undone here.",
+      "deleted": "Box “{name}” deleted",
+      "deleteFailed": "The box could not be deleted",
+      "fields": {
+        "heading": "Heading",
+        "headingHelp": "Title bar of the box. Empty: the box has none.",
+        "url": "Address of the video or recording",
+        "urlPlayer": "Shown as a {provider} player that loads after a click.",
+        "urlLinkOnly": "{provider} cannot be embedded; the box will link to the address.",
+        "visible": "Visible",
+        "visibleDescription": "Switched off, the box stays in the repository but is not shown on the blog."
+      },
+      "problems": {
+        "url": "The address must start with http:// or https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Free content",
+          "description": "Text, images and links of your own."
+        },
+        "embed": {
+          "label": "Video or audio",
+          "description": "A player for a video or a recording, with text below it."
+        },
+        "channels": {
+          "label": "Channels",
+          "description": "The icons of the channels from the settings."
+        },
+        "search": {
+          "label": "Search",
+          "description": "A search field for the posts."
+        },
+        "recent": {
+          "label": "Recent posts",
+          "description": "Links to the most recent posts."
+        },
+        "categories": {
+          "label": "Categories",
+          "description": "All categories with their number of posts."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Settings could not be loaded",
+      "general": "General",
+      "fields": {
+        "title": "Title of the blog",
+        "tagline": "Tagline",
+        "taglineHelp": "A short line that goes with the title.",
+        "headerImage": "Header image",
+        "postsPerPage": "Posts per page",
+        "postsPerPageHelp": "How many posts the home page and every further list page show.",
+        "footer": "Footer",
+        "footerHelp": "Text at the bottom of every page.",
+        "label": "Label",
+        "icon": "Icon",
+        "target": "Target"
+      },
+      "menu": {
+        "title": "Menu",
+        "help": "The entries of the main menu in their order. A target is an address on the blog, such as /about, or a full address.",
+        "add": "Add menu entry",
+        "empty": "The menu has no entries.",
+        "row": "Menu entry {position}",
+        "rowNamed": "Menu entry {position}: {label}"
+      },
+      "channels": {
+        "title": "Channels",
+        "help": "Where else the blog can be found. The sidebar box “Channels” shows them as icons.",
+        "add": "Add channel",
+        "empty": "No channels yet.",
+        "row": "Channel {position}",
+        "rowNamed": "Channel {position}: {label}",
+        "iconHelp": "An icon is an Iconify name such as i-simple-icons-mastodon or i-lucide-rss. The field shows the icon as soon as the name is known."
+      },
+      "problems": {
+        "required": "This field is required.",
+        "postsPerPage": "Enter a whole number from 1.",
+        "icon": "An icon name looks like i-simple-icons-mastodon.",
+        "summary": "One field still needs attention. | {count} fields still need attention."
+      }
+    },
+    "rowList": {
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove",
+      "moveUpLabel": "Move {name} up",
+      "moveDownLabel": "Move {name} down",
+      "removeLabel": "Remove {name}",
+      "added": "Entry added at position {position}.",
+      "removed": "{name} removed.",
+      "moved": "{name} moved to position {position} of {total}."
     },
     "toolbar": {
       "undo": "Undo",
@@ -103,6 +297,7 @@
       "image": "Image from the media library",
       "readMore": "Excerpt boundary: the home page shows the post up to here",
       "link": "Link",
+      "linkAddress": "Address of the link",
       "linkPlaceholder": "Paste address …",
       "setLink": "Set link",
       "removeLink": "Remove link"
@@ -122,6 +317,7 @@
       "inList": "In the list",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Preview of the post",
+      "pageFrameTitle": "Preview of the page",
       "untitled": "Untitled",
       "waiting": "The preview is waiting for the editor.",
       "devices": {
@@ -133,6 +329,7 @@
     "media": {
       "allMonths": "All months",
       "search": "Search …",
+      "searchLabel": "Search images",
       "month": "Month",
       "reload": "Reload",
       "upload": "Upload",
@@ -169,6 +366,13 @@
         "convert": "The image cannot be converted in this browser."
       }
     },
+    "imageAlt": {
+      "title": "Describe the image",
+      "description": "The description is read aloud by screen readers and shown when the image does not load.",
+      "label": "Description",
+      "help": "Leave empty only if the image is pure decoration.",
+      "insert": "Insert image"
+    },
     "github": {
       "unreachable": "GitHub cannot be reached.",
       "queryFailed": "Query failed"
@@ -176,7 +380,20 @@
     "commit": {
       "postCreated": "Created post “{title}”",
       "postChanged": "Changed post “{title}”",
-      "oldFileRemoved": "[internal] Removed old file of “{title}”",
+      "postDeleted": "Deleted post “{title}”",
+      "postFeatured": "Featured post “{title}”",
+      "postUnfeatured": "Post “{title}” no longer featured",
+      "postPinned": "Pinned post “{title}”",
+      "postUnpinned": "Post “{title}” no longer pinned",
+      "pageCreated": "Created page “{title}”",
+      "pageChanged": "Changed page “{title}”",
+      "pageDeleted": "Deleted page “{title}”",
+      "boxCreated": "Created sidebar box “{name}”",
+      "boxChanged": "Changed sidebar box “{name}”",
+      "boxDeleted": "Deleted sidebar box “{name}”",
+      "sidebarReordered": "Changed order of the sidebar boxes",
+      "settingsChanged": "Changed settings",
+      "oldFileRemoved": "Removed old file of “{title}”",
       "imageUploaded": "Uploaded image {name}",
       "imageDeleted": "Deleted image {name}"
     }

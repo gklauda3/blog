@@ -1,21 +1,24 @@
+import type { StoredFile } from './useContentFiles'
+
 export interface PostSummary {
   // File name without extension: `2026-08-19-my-post`
   stem: string
   postId: number
   title: string
   date: string
+  categories: string[]
   pinned: boolean
   featured: boolean
+  // The file behind the entry, so that the list can switch a flag or delete
+  // the post without loading it again.
+  stored: StoredFile
 }
 
 /** A loaded post together with what saving needs to know about the file. */
-export interface StoredPost {
-  stem: string
-  // Version of the file the draft is based on. Empty without a repository.
-  raw: string
-  // Checksum of this version at GitHub: saving replaces only exactly that one.
-  sha: string
-}
+export type StoredPost = StoredFile
+
+/** The two switches of a post that the list changes directly. */
+export type PostFlag = 'featured' | 'pinned'
 
 /**
  * Where the editor reads posts from and where it writes them to.
@@ -26,37 +29,47 @@ export interface StoredPost {
  * editor reads the posts from the build and cannot save.
  */
 export function usePostStore() {
-  const { config, configured, target, client, signOut } = useEditorSession()
+  const files = useContentFiles(POSTS_DIR)
   const { t } = useNuxtApp().$i18n
   const blogText = useBlogText()
 
-  const postsDir = `${config.contentPath.replace(/\/+$/, '')}/${POSTS_DIR}`
-  const repoPath = (stem: string) => `${postsDir}/${stem}.md`
+  function summary(stored: StoredFile, draft: PostDraft): PostSummary {
+    return {
+      stem: stored.stem,
+      postId: draft.postId,
+      title: draft.title,
+      date: draft.date,
+      categories: draft.categories,
+      pinned: draft.pinned,
+      featured: draft.featured,
+      stored
+    }
+  }
 
   async function listPosts(): Promise<PostSummary[]> {
-    if (!configured.value) {
-      const posts = await queryCollection('posts').select('stem', 'postId', 'title', 'date', 'pinned', 'featured').all()
-      return posts.map(post => ({
-        stem: post.stem.replace(`${POSTS_DIR}/`, ''),
-        postId: post.postId,
-        title: post.title ?? '',
-        date: post.date,
-        pinned: post.pinned,
-        featured: post.featured
-      }))
+    if (!files.canSave.value) {
+      const posts = await queryCollection('posts').select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured').all()
+      return posts.map((post) => {
+        const stem = post.stem.replace(`${POSTS_DIR}/`, '')
+        return {
+          stem,
+          postId: post.postId,
+          title: post.title ?? '',
+          date: post.date,
+          categories: [...post.categories],
+          pinned: post.pinned,
+          featured: post.featured,
+          stored: { stem, raw: '', sha: '' }
+        }
+      })
     }
 
-    const files = await client().listFiles(target.value, postsDir)
-    return files.filter(file => file.name.endsWith('.md')).map((file) => {
-      const stem = file.name.slice(0, -3)
-      const draft = draftFromFile(stem, file.text)
-      return { stem, postId: draft.postId, title: draft.title, date: draft.date, pinned: draft.pinned, featured: draft.featured }
-    })
+    return (await files.list()).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
   }
 
   /** `null` if the post does not exist. */
   async function loadPost(stem: string): Promise<{ draft: PostDraft, stored: StoredPost } | null> {
-    if (!configured.value) {
+    if (!files.canSave.value) {
       const post = await queryCollection('posts').where('stem', '=', `${POSTS_DIR}/${stem}`).first()
       if (!post) return null
       const draft: PostDraft = {
@@ -76,9 +89,8 @@ export function usePostStore() {
       return { draft, stored: { stem, raw: '', sha: '' } }
     }
 
-    const file = await client().getFile(target.value, repoPath(stem))
-    if (!file) return null
-    return { draft: draftFromFile(stem, file.text), stored: { stem, raw: file.text, sha: file.sha } }
+    const stored = await files.load(stem)
+    return stored && { draft: draftFromFile(stem, stored.raw), stored }
   }
 
   /**
@@ -87,48 +99,37 @@ export function usePostStore() {
    * file is created, after that the old one disappears.
    */
   async function savePost(draft: PostDraft, stored: StoredPost | null): Promise<StoredPost> {
-    const api = client()
-    const stem = postFileStem(draft)
-    const moved = stored !== null && stored.stem !== stem
-    const raw = serializePostFile(draft, stored?.raw)
-
-    try {
-      if ((!stored || moved) && await api.getFile(target.value, repoPath(stem))) {
-        throw new Error(t('editor.post.errors.exists'))
-      }
-
-      const sha = await api.putFile(
-        target.value,
-        repoPath(stem),
-        raw,
-        stored ? blogText('editor.commit.postChanged', { title: draft.title }) : blogText('editor.commit.postCreated', { title: draft.title }),
-        stored && !moved ? stored.sha : undefined
-      )
-
-      if (stored && moved) {
-        try {
-          await api.deleteFile(target.value, repoPath(stored.stem), blogText('editor.commit.oldFileRemoved', { title: draft.title }), stored.sha)
-        } catch {
-          throw new Error(t('editor.post.errors.oldFileNotRemoved', { file: `${stored.stem}.md` }))
-        }
-      }
-
-      return { stem, raw, sha }
-    } catch (error) {
-      if (!(error instanceof GithubError)) throw error
-      if (error.status === 401) {
-        signOut()
-        throw new Error(t('editor.post.errors.sessionExpired'))
-      }
-      if (error.status === 409 || error.status === 422) {
-        throw new Error(t('editor.post.errors.conflict'))
-      }
-      if (error.status === 403 || error.status === 404) {
-        throw new Error(t('editor.post.errors.forbidden'))
-      }
-      throw new Error(error.status ? t('editor.post.errors.github', { status: error.status, message: error.message }) : error.message)
-    }
+    return await files.write(postFileStem(draft), serializePostFile(draft, stored?.raw), stored, {
+      created: blogText('editor.commit.postCreated', { title: draft.title }),
+      changed: blogText('editor.commit.postChanged', { title: draft.title }),
+      oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: draft.title }),
+      exists: t('editor.post.errors.exists'),
+      oldFileNotRemoved: file => t('editor.post.errors.oldFileNotRemoved', { file })
+    })
   }
 
-  return { canSave: configured, listPosts, loadPost, savePost }
+  /**
+   * Switches "featured" or "pinned" of a post as one commit, without touching
+   * anything else in the file. Returns the entry as it is afterwards.
+   */
+  async function setFlag(post: PostSummary, flag: PostFlag, value: boolean): Promise<PostSummary> {
+    const draft = { ...draftFromFile(post.stem, post.stored.raw), [flag]: value }
+    const messages: Record<PostFlag, string> = {
+      featured: value
+        ? blogText('editor.commit.postFeatured', { title: draft.title })
+        : blogText('editor.commit.postUnfeatured', { title: draft.title }),
+      pinned: value
+        ? blogText('editor.commit.postPinned', { title: draft.title })
+        : blogText('editor.commit.postUnpinned', { title: draft.title })
+    }
+    const stored = await files.update(post.stored, serializePostFile(draft, post.stored.raw), messages[flag])
+    return summary(stored, draft)
+  }
+
+  /** Removes the file of the post as a commit. */
+  async function deletePost(stored: StoredPost, title: string): Promise<void> {
+    await files.remove(stored, blogText('editor.commit.postDeleted', { title }))
+  }
+
+  return { canSave: files.canSave, listPosts, loadPost, savePost, setFlag, deletePost }
 }

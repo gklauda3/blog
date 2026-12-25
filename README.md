@@ -51,7 +51,8 @@ The editor of an admin instance writes only to the repository of the blog; it ca
 
 The interface texts (labels, "Read more", search, date format and so on) come from `@nuxtjs/i18n`.
 
-- A blog has one language. Set it with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default; German ships with the software.
+- A blog has one language. Set it with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default.
+- Shipped languages: English (`en`), German (`de`), French (`fr`), Italian (`it`), Spanish (`es`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), Swedish (`sv`) and Czech (`cs`). English and German are maintained by the author. The others are machine translations that no native speaker has reviewed yet; corrections are welcome. A text missing in a language falls back to English.
 - The public pages are built in that language, regardless of the language of the browser. Addresses carry no language prefix.
 - The editor follows the language of the browser.
 - Each layer keeps its texts in `i18n/locales/<code>.json`. A site or a theme can add a language or override single texts by shipping its own files there.
@@ -100,12 +101,70 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 
 ## Editor
 
-`/admin` lists the posts, `/admin/post/<file name>` opens one (for example `2026-08-19-my-post`), `/admin/post/new` starts a new one.
+The editor is an administration in the manner of the WordPress admin: a side menu on every screen, and one area per kind of content.
+
+| Address | Area |
+|---|---|
+| `/admin` | Posts: table of all posts |
+| `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
+| `/admin/media` | media library |
+| `/admin/pages` | Pages: table of the static pages |
+| `/admin/page/<slug>` | one page; `/admin/page/new` starts a new one |
+| `/admin/sidebar` | the boxes of the sidebar |
+| `/admin/settings` | form for `settings.yml` |
+| `/admin/preview` | the preview that the post and page screens show in an iframe |
+| `/admin/login` | sign-in |
+
+- **Menu:** Posts, Media library, Pages, Sidebar, Settings; at the bottom "View blog" (new tab) and the account. It collapses to icons, and the browser remembers that. On the screens for a post or a page it starts collapsed every time, because the two columns need the width. Below a window width of 1024 pixels it is a slide-over that the button in the header opens.
+- **Every save is a commit**, and the host rebuilds the public site after it. The editor therefore writes only on an explicit action (Save, a toggle in the post list, a confirmed deletion), never while typing or navigating.
+- **View only:** without a configured repository all areas show what is in the build, and every writing action is switched off with a note saying why.
+
+### Posts
+
+`/admin` shows the posts as a table (title, categories, date), newest first, with a search over titles and categories.
+
+- **Star and pin:** two toggle buttons per row. The star marks a post as featured (it appears in the slider at the top of the home page), the pin keeps it at the top of the list. A click saves at once as one commit; the row shows the new state immediately and falls back if the save fails.
+- **Row actions:** Edit, View (the public address in a new tab), Delete. Deleting asks first and is a commit; there is no trash.
+
+The screen for a post has two columns:
 
 - **On the left** are the details of the post and the text, either visually or as Markdown source. Both views share the same text.
 - **On the right** is the preview: an iframe on `/admin/preview` that receives the current state as a message and shows it in the layout of the site, as a post page or as an entry of the list. The iframe always has the chosen width (phone 375, tablet 768, desktop 1100 pixels) and is scaled down as a whole when space is short. Only this way do the breakpoints of the theme apply as on the real device.
 - The border between the columns can be dragged (minimum width 420 pixels per column); the browser remembers the split. Below a window width of 1024 pixels there is only one column with a switch.
+- **In the header**, next to Save, are the star and the pin again. Here they change the draft and are written with the next Save. The field for the slider image is in the details and only shown while the post is featured; a featured post without one gets a note in the header but can be saved.
 - The scissors in the toolbar set the excerpt marker. In the file this is `<!--more-->`.
+
+### Pages
+
+`/admin/pages` lists the static pages (title, address) with Edit, View and Delete. The screen for a page is the one for a post with fewer fields: title, slug, short description and the text, with the preview rendering the page as the public site does (both use the component `PageArticle` of the core).
+
+- The slug is the file name and the address (`/about`). Changing it on an existing page moves the file: the new one is created, then the old one is removed (two commits). Links to the old address are not adjusted.
+- A slug cannot be one of the first path segments the site uses itself (`admin`, `search`, `category`, `tag`, `page`, `auth`, `api`; also `new`, which the editor needs for `/admin/page/new`), and not the slug of another page.
+
+### Sidebar boxes
+
+`/admin/sidebar` follows the widgets screen of WordPress. On one side are the available kinds of boxes, each with "Add"; on the other the sidebar with its boxes in order, as cards. On narrow screens the two stack, the sidebar first.
+
+- **Adding:** "Add" puts a new box of that kind at the end and opens it. It becomes a file with its first Save, named with the next free number and the heading, or the kind for a box without one (`09-notice.md`, `10-search.md`).
+- **Editing:** a card opens in place, one at a time, and shows only the fields of its kind: the heading and "Visible" for all, the address for `embed`, the text for `content` and `embed`. "Save" writes this one file as one commit, "Delete" removes it after a confirmation, "Done" closes the card and keeps what was typed.
+- **Order:** drag a card by its handle, or move it with the arrow buttons. The new order is collected and marked as unsaved; "Save order" writes the `order` field of all files whose place changed as one commit (Git data API: blobs, tree, commit, then the branch moves forward). The file names keep their numbers; `order` decides.
+
+### Settings
+
+`/admin/settings` is a form for `content/settings.yml`: title, tagline, header image (from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+
+- Saving writes the file as one commit. Keys the form does not know stay in the file, and so do comments and the layout of everything that has not changed (`shared/utils/settingsFile.ts`).
+- The form applies the rules of the `settings` collection (title and every field of a row required, posts per page a number) and on top of them wants a whole number from 1 and an icon name of the form `i-<set>-<name>`.
+
+### Accessibility
+
+The administration aims at WCAG 2.1 AA. Nuxt UI brings focus handling and ARIA for its components; on top of that every icon button has a name that says what it acts on, the star and the pin expose their state, tables have a caption, form errors are tied to their fields, moves in the sidebar and in the settings rows have buttons besides dragging and are announced (`useAnnouncer` of Nuxt), and after a deletion the focus goes to the neighbouring row. The texts Nuxt UI brings itself follow the language of the editor.
+
+When an image from the media library goes into a text, the editor asks for its description (the alt text); it may stay empty for an image that is pure decoration.
+
+The public pages start with a "Skip to content" link, the slider of featured posts has a pause button and does not move on its own for people who asked their system for less motion, and the colours of the default theme keep a contrast of 4.5:1 for text. A theme of its own is responsible for its own colours.
+
+None of this has been tested with a screen reader yet.
 
 ### Two instances
 
@@ -129,10 +188,10 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/adm
 - **Who gets in:** whoever can write to the configured repository; the server checks this at sign-in. `NUXT_EDITOR_ALLOWED_USERS` additionally restricts access to individual GitHub accounts.
 - **The proxy** allows only the configured repository, `/user` and `/graphql`. It accepts writing requests only from its own address.
 - **Token expiry:** tokens of a GitHub App are valid for eight hours; the server renews them on its own. If that fails, the session ends and the editor asks for a new sign-in.
-- **Reading:** with a repository configured, the editor reads the list and the posts from GitHub, not from the build. The build lags one deploy behind every save.
-- **Writing:** the front matter of the file is preserved as far as it has not changed, including fields the editor does not know (`shared/utils/postFile.ts`). If the date or the slug changes, the file name changes: the new file is created, then the old one is removed (two commits).
-- **Conflict:** if the file was changed elsewhere since it was loaded, GitHub rejects the save. The editor reports this and overwrites nothing.
-- Ctrl+S saves. Unsaved changes are marked in the header, and the editor asks before you leave them.
+- **Reading:** with a repository configured, the editor reads posts, pages, sidebar boxes and settings from GitHub, not from the build. The build lags one deploy behind every save.
+- **Writing:** the front matter of a file is preserved as far as it has not changed, including fields the editor does not know (`shared/utils/contentFile.ts`, used for posts, pages and sidebar boxes). If the date or the slug of a post changes, or the slug of a page, the file name changes: the new file is created, then the old one is removed (two commits).
+- **Conflict:** if the file was changed elsewhere since it was loaded, GitHub rejects the save. The editor reports this and overwrites nothing. The same holds for the order of the sidebar boxes: every file is compared with the version that was loaded before the commit is built, and the branch only moves forward.
+- Ctrl+S saves on the screens for a post, a page and the settings. Unsaved changes are marked in the header, and the editor asks before you leave them.
 
 
 | Environment variable | Meaning |
@@ -160,7 +219,9 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 
 So far the flow has only been tested against a local mock of the GitHub API, not against GitHub itself.
 
-Not built yet: drafts (every save publishes), deleting posts.
+The areas added with the side menu (post list with its toggles, pages, sidebar boxes, settings) have not been saved against a real repository yet either.
+
+Not built yet: drafts (every save publishes), a trash for deleted posts and pages.
 
 Taken over from the wiki project are the list rule (`tiptap-extensions/orderedList.ts`: only digits open a numbered list, otherwise an abbreviation such as "e.g." at the start of a paragraph would become a list) and the link dialog.
 

@@ -1,0 +1,401 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Edytor",
+    "common": {
+      "posts": "Wpisy",
+      "newPost": "Nowy wpis",
+      "mediaLibrary": "Biblioteka mediów",
+      "pages": "Strony",
+      "sidebar": "Panel boczny",
+      "settings": "Ustawienia",
+      "actions": "Akcje",
+      "edit": "Edytuj",
+      "preview": "Podgląd",
+      "save": "Zapisz",
+      "delete": "Usuń",
+      "cancel": "Anuluj",
+      "unknownError": "Nieznany błąd"
+    },
+    "menu": {
+      "title": "Administracja",
+      "label": "Menu administracji",
+      "description": "Obszary administracji, blog i konto.",
+      "linksLabel": "Blog",
+      "viewBlog": "Zobacz blog",
+      "viewBlogNewTab": "Zobacz blog (otwiera się w nowej karcie)"
+    },
+    "account": {
+      "readOnly": "Tylko podgląd",
+      "readOnlyHint": "Nie skonfigurowano repozytorium (NUXT_PUBLIC_EDITOR_REPOSITORY): zmian nie można zapisać.",
+      "signOut": "Wyloguj się",
+      "signOutAs": "Wyloguj: {name}"
+    },
+    "login": {
+      "title": "Logowanie",
+      "intro": "Edytor zapisuje wpisy i obrazki w repozytorium GitHub {repository}. Zalogować może się każdy, kto ma tam prawo zapisu.",
+      "signIn": "Zaloguj się przez GitHub",
+      "note": "Logowanie pozostaje na serwerze tego edytora; przeglądarka nigdy nie otrzymuje tokenu dostępu.",
+      "errors": {
+        "account": "To konto GitHub nie ma dostępu do edytora.",
+        "permission": "To konto GitHub nie ma prawa zapisu w repozytorium {repository} albo aplikacja GitHub App nie jest zainstalowana dla tego repozytorium.",
+        "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta i sekretu aplikacji GitHub App.",
+        "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Sesja wygasła. Zaloguj się ponownie; do tego czasu zmiany pozostaną w tym oknie.",
+      "conflict": "Plik został w międzyczasie zmieniony w innym miejscu. Wczytaj go ponownie, aby zobaczyć aktualną wersję.",
+      "forbidden": "To konto GitHub nie ma prawa zapisu w repozytorium.",
+      "github": "GitHub zgłasza błąd ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Edytuj: „{name}”",
+      "view": "Zobacz na blogu: „{name}” (otwiera się w nowej karcie)",
+      "viewHint": "Zobacz na blogu (nowa karta)",
+      "delete": "Usuń: „{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Wyróżniony: „{title}”",
+      "pinnedLabel": "Przypięty: „{title}”",
+      "feature": "Wyróżnij: wpis pojawi się w sliderze u góry strony głównej",
+      "unfeature": "Wyróżniony: wpis jest w sliderze na stronie głównej. Kliknij, aby go stamtąd usunąć.",
+      "pin": "Przypnij: wpis pozostanie na górze listy",
+      "unpin": "Przypięty: wpis pozostaje na górze listy. Kliknij, aby go odpiąć.",
+      "featuredOn": "Wpis „{title}” jest teraz wyróżniony",
+      "featuredOff": "Wpis „{title}” nie jest już wyróżniony",
+      "pinnedOn": "Wpis „{title}” jest teraz przypięty",
+      "pinnedOff": "Wpis „{title}” nie jest już przypięty",
+      "noSliderImage": "Brak obrazka do slidera",
+      "noSliderImageHint": "Wpis jest wyróżniony, ale nie ma obrazka do slidera. Ustaw go w sekcji „Szczegóły wpisu”."
+    },
+    "posts": {
+      "caption": "Wszystkie wpisy, od najnowszych",
+      "search": "Szukaj wpisów",
+      "columns": {
+        "flags": "Wyróżnione i przypięte"
+      },
+      "loadFailed": "Nie udało się wczytać wpisów",
+      "empty": "Nie ma jeszcze wpisów.",
+      "noMatch": "Żaden wpis nie pasuje do wyszukiwania.",
+      "noCategories": "Brak kategorii",
+      "confirmDeleteTitle": "Usunąć wpis?",
+      "confirmDelete": "Wpis „{title}” zostanie usunięty z repozytorium i z bloga. Tutaj nie da się tego cofnąć.",
+      "deleted": "Usunięto wpis „{title}”",
+      "deleteFailed": "Nie udało się usunąć wpisu"
+    },
+    "post": {
+      "notLoadable": "Nie udało się wczytać wpisu",
+      "notFound": "Nie znaleziono wpisu",
+      "unsaved": "niezapisane",
+      "saved": "Zapisano",
+      "savedDescription": "Witryna jest teraz budowana od nowa.",
+      "notSaved": "Nie zapisano",
+      "confirmLeave": "Są niezapisane zmiany. Opuścić stronę mimo to?",
+      "saveHints": {
+        "noRepository": "Nie skonfigurowano repozytorium: edytor działa tylko w trybie podglądu.",
+        "clean": "Brak niezapisanych zmian",
+        "commit": "Zapisz w repozytorium jako commit"
+      },
+      "problems": {
+        "title": "Brakuje tytułu.",
+        "date": "Brakuje daty.",
+        "slug": "Uproszczona nazwa może zawierać tylko małe litery, cyfry i łączniki.",
+        "postId": "Brakuje numeru wpisu."
+      },
+      "errors": {
+        "exists": "Wpis z tą datą i uproszczoną nazwą już istnieje.",
+        "oldFileNotRemoved": "Wpis został zapisany, ale nie udało się usunąć starego pliku {file}. Wpis znajduje się teraz w repozytorium dwukrotnie."
+      },
+      "fields": {
+        "section": "Szczegóły wpisu",
+        "title": "Tytuł",
+        "date": "Data",
+        "slug": "Uproszczona nazwa",
+        "description": "Krótki opis",
+        "categories": "Kategorie",
+        "tags": "Tagi",
+        "termsPlaceholder": "Wpisz i naciśnij Enter",
+        "image": "Obrazek podglądu",
+        "pickFromLibrary": "Wybierz z biblioteki mediów",
+        "featuredImage": "Obrazek do slidera",
+        "featuredImageHelp": "Wyświetlany w sliderze na stronie głównej, dopóki wpis jest wyróżniony."
+      },
+      "text": {
+        "label": "Tekst",
+        "visual": "Wizualny",
+        "source": "Źródło",
+        "sourceLabel": "Źródło w formacie Markdown",
+        "placeholder": "Napisz tekst …"
+      }
+    },
+    "pages": {
+      "new": "Nowa strona",
+      "caption": "Wszystkie strony, według tytułu",
+      "address": "Adres",
+      "loadFailed": "Nie udało się wczytać stron",
+      "empty": "Nie ma jeszcze stron.",
+      "confirmDeleteTitle": "Usunąć stronę?",
+      "confirmDelete": "Strona „{title}” zostanie usunięta z repozytorium i z bloga. Odnośniki do niej, także w menu, będą prowadzić donikąd. Tutaj nie da się tego cofnąć.",
+      "deleted": "Usunięto stronę „{title}”",
+      "deleteFailed": "Nie udało się usunąć strony"
+    },
+    "page": {
+      "notLoadable": "Nie udało się wczytać strony",
+      "notFound": "Nie znaleziono strony",
+      "slugHelp": "Zmiana uproszczonej nazwy zmienia adres strony. Odnośniki do starego adresu, także w menu, nie zostaną dostosowane.",
+      "problems": {
+        "slug": "Uproszczona nazwa może zawierać tylko małe litery, cyfry i łączniki.",
+        "reserved": "„{slug}” to adres, którego witryna używa sama. Wybierz inną uproszczoną nazwę.",
+        "taken": "Inna strona ma już tę uproszczoną nazwę."
+      },
+      "errors": {
+        "exists": "Strona z tą uproszczoną nazwą już istnieje.",
+        "oldFileNotRemoved": "Strona została zapisana, ale nie udało się usunąć starego pliku {file}. Strona znajduje się teraz w repozytorium dwukrotnie."
+      }
+    },
+    "sidebar": {
+      "area": "Panel boczny",
+      "areaHelp": "Widgety w kolejności, w jakiej pojawiają się na blogu. Aby przenieść widget, przeciągnij go za uchwyt albo użyj strzałek; nowa kolejność obowiązuje dopiero po zapisaniu.",
+      "available": "Dostępne widgety",
+      "availableHelp": "Nowy widget trafia na koniec panelu bocznego i otwiera się do edycji.",
+      "add": "Dodaj",
+      "addLabel": "Dodaj widget „{name}”",
+      "addHint": "Dodaj na końcu panelu bocznego",
+      "added": "Dodano widget „{name}” na pozycji {position}. Nie został jeszcze zapisany.",
+      "empty": "Panel boczny nie ma jeszcze widgetów. Dodaj jeden z dostępnych widgetów.",
+      "loadFailed": "Nie udało się wczytać widgetów",
+      "hidden": "Ukryty",
+      "notSavedYet": "jeszcze niezapisany",
+      "dragHint": "Przeciągnij, aby przenieść",
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół",
+      "moveUpLabel": "Przenieś widget „{name}” w górę",
+      "moveDownLabel": "Przenieś widget „{name}” w dół",
+      "moved": "Widget „{name}” jest teraz na pozycji {position} z {total}. Kolejność nie została jeszcze zapisana.",
+      "orderUnsaved": "Kolejność niezapisana",
+      "saveOrder": "Zapisz kolejność",
+      "resetOrder": "Przywróć kolejność",
+      "orderClean": "Kolejność się nie zmieniła",
+      "orderCommit": "Zapisz nową kolejność w repozytorium jako jeden commit",
+      "orderSaved": "Zapisano kolejność",
+      "orderNotSaved": "Nie zapisano kolejności",
+      "orderReset": "Kolejność jest znów taka jak zapisana.",
+      "saved": "Zapisano widget „{name}”",
+      "done": "Gotowe",
+      "discard": "Odrzuć",
+      "discardHint": "Usuń ten widget; nie został jeszcze zapisany",
+      "discarded": "Odrzucono widget „{name}”.",
+      "deleteHint": "Usuń widget z panelu bocznego",
+      "confirmDeleteTitle": "Usunąć widget?",
+      "confirmDelete": "Widget „{name}” zostanie usunięty z repozytorium i z panelu bocznego bloga. Tutaj nie da się tego cofnąć.",
+      "deleted": "Usunięto widget „{name}”",
+      "deleteFailed": "Nie udało się usunąć widgetu",
+      "fields": {
+        "heading": "Nagłówek",
+        "headingHelp": "Pasek tytułu widgetu. Puste pole: widget nie ma nagłówka.",
+        "url": "Adres filmu lub nagrania",
+        "urlPlayer": "Wyświetlany jako odtwarzacz {provider}, który wczytuje się dopiero po kliknięciu.",
+        "urlLinkOnly": "{provider} nie pozwala na osadzanie; widget będzie zawierał odnośnik do tego adresu.",
+        "visible": "Widoczny",
+        "visibleDescription": "Po wyłączeniu widget pozostaje w repozytorium, ale nie jest wyświetlany na blogu."
+      },
+      "problems": {
+        "url": "Adres musi zaczynać się od http:// lub https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Dowolna treść",
+          "description": "Własny tekst, obrazki i odnośniki."
+        },
+        "embed": {
+          "label": "Wideo lub audio",
+          "description": "Odtwarzacz filmu lub nagrania, a pod nim tekst."
+        },
+        "channels": {
+          "label": "Kanały",
+          "description": "Ikony kanałów z ustawień."
+        },
+        "search": {
+          "label": "Szukaj",
+          "description": "Pole wyszukiwania wpisów."
+        },
+        "recent": {
+          "label": "Ostatnie wpisy",
+          "description": "Odnośniki do najnowszych wpisów."
+        },
+        "categories": {
+          "label": "Kategorie",
+          "description": "Wszystkie kategorie wraz z liczbą wpisów."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Nie udało się wczytać ustawień",
+      "general": "Ogólne",
+      "fields": {
+        "title": "Tytuł bloga",
+        "tagline": "Podtytuł",
+        "taglineHelp": "Krótki wiersz towarzyszący tytułowi.",
+        "headerImage": "Obrazek nagłówka",
+        "postsPerPage": "Wpisy na stronę",
+        "postsPerPageHelp": "Tyle wpisów pokazuje strona główna i każda kolejna strona listy.",
+        "footer": "Stopka",
+        "footerHelp": "Tekst na dole każdej strony.",
+        "label": "Etykieta",
+        "icon": "Ikona",
+        "target": "Cel"
+      },
+      "menu": {
+        "title": "Menu",
+        "help": "Elementy menu głównego w ich kolejności. Cel to adres na blogu, na przykład /about, albo pełny adres.",
+        "add": "Dodaj element menu",
+        "empty": "Menu nie ma żadnych elementów.",
+        "row": "Element menu {position}",
+        "rowNamed": "Element menu {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanały",
+        "help": "Gdzie jeszcze można znaleźć blog. Widget „Kanały” w panelu bocznym pokazuje je jako ikony.",
+        "add": "Dodaj kanał",
+        "empty": "Nie ma jeszcze kanałów.",
+        "row": "Kanał {position}",
+        "rowNamed": "Kanał {position}: {label}",
+        "iconHelp": "Ikona to nazwa Iconify, na przykład i-simple-icons-mastodon lub i-lucide-rss. Pole pokazuje ikonę, gdy tylko nazwa zostanie rozpoznana."
+      },
+      "problems": {
+        "required": "To pole jest wymagane.",
+        "postsPerPage": "Wpisz liczbę całkowitą nie mniejszą niż 1.",
+        "icon": "Nazwa ikony wygląda tak: i-simple-icons-mastodon.",
+        "summary": "Jedno pole wymaga jeszcze uwagi. | Pola, które wymagają jeszcze uwagi: {count}."
+      }
+    },
+    "rowList": {
+      "moveUp": "Przenieś w górę",
+      "moveDown": "Przenieś w dół",
+      "remove": "Usuń",
+      "moveUpLabel": "Przenieś w górę: {name}",
+      "moveDownLabel": "Przenieś w dół: {name}",
+      "removeLabel": "Usuń: {name}",
+      "added": "Dodano element na pozycji {position}.",
+      "removed": "Usunięto: {name}.",
+      "moved": "{name}: teraz na pozycji {position} z {total}."
+    },
+    "toolbar": {
+      "undo": "Cofnij",
+      "redo": "Ponów",
+      "blockFormat": "Format akapitu",
+      "paragraph": "Akapit",
+      "heading": "Nagłówek",
+      "subheading": "Podtytuł sekcji",
+      "bold": "Pogrubienie",
+      "italic": "Kursywa",
+      "strike": "Przekreślenie",
+      "bulletList": "Lista punktowana",
+      "orderedList": "Lista numerowana",
+      "blockquote": "Cytat",
+      "horizontalRule": "Linia pozioma",
+      "image": "Obrazek z biblioteki mediów",
+      "readMore": "Granica zajawki: strona główna pokazuje wpis do tego miejsca",
+      "link": "Odnośnik",
+      "linkAddress": "Adres odnośnika",
+      "linkPlaceholder": "Wklej adres …",
+      "setLink": "Wstaw odnośnik",
+      "removeLink": "Usuń odnośnik"
+    },
+    "readMore": {
+      "marker": "Czytaj dalej od tego miejsca"
+    },
+    "typography": {
+      "openDoubleQuote": "„",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‚",
+      "closeSingleQuote": "’",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Strona wpisu",
+      "inList": "Na liście",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Podgląd wpisu",
+      "pageFrameTitle": "Podgląd strony",
+      "untitled": "Bez tytułu",
+      "waiting": "Podgląd czeka na edytor.",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Tablet",
+        "desktop": "Komputer"
+      }
+    },
+    "media": {
+      "allMonths": "Wszystkie miesiące",
+      "search": "Szukaj …",
+      "searchLabel": "Szukaj obrazków",
+      "month": "Miesiąc",
+      "reload": "Wczytaj ponownie",
+      "upload": "Prześlij",
+      "uploading": "Przesyłanie ({current} z {total})",
+      "uploaded": "Przesłano obrazek | Przesłane obrazki: {count}",
+      "uploadFailed": "Przesyłanie nie powiodło się",
+      "dropHere": "Upuść tutaj, aby przesłać",
+      "needsRepository": "Biblioteka mediów wymaga repozytorium",
+      "needsRepositoryDescription": "Bez skonfigurowanego repozytorium (NUXT_PUBLIC_EDITOR_REPOSITORY) i zalogowania nie ma skąd czytać ani dokąd zapisywać.",
+      "loadFailed": "Nie udało się wczytać obrazków",
+      "noMatch": "Żaden obrazek nie pasuje do wyszukiwania.",
+      "empty": "Nie ma jeszcze obrazków. Przeciągnij tutaj pliki, aby je przesłać.",
+      "details": "Szczegóły obrazka",
+      "url": "Adres",
+      "copyUrl": "Kopiuj adres",
+      "urlCopied": "Skopiowano adres",
+      "select": "Użyj",
+      "whereUsed": "Gdzie jest używany?",
+      "usedIn": "Używany w",
+      "unused": "Nigdzie nieużywany",
+      "usageFailed": "Nie udało się ustalić użycia",
+      "askDelete": "Usuń …",
+      "confirmDelete": "Usunąć obrazek na stałe?",
+      "confirmDeleteUsed": "Obrazek jest jeszcze używany w jednym miejscu. Po usunięciu będzie go tam brakować. | Obrazek jest jeszcze używany (liczba miejsc: {count}). Po usunięciu będzie go tam brakować.",
+      "deleted": "Usunięto obrazek",
+      "deleteFailed": "Usuwanie nie powiodło się",
+      "picker": {
+        "title": "Wybierz obrazek",
+        "description": "Kliknij obrazek i użyj go albo prześlij nowy."
+      },
+      "errors": {
+        "format": "{name}: biblioteka mediów nie przyjmuje tego formatu.",
+        "tooLarge": "{name}: plik jest za duży ({size}, maksymalnie {max}).",
+        "convert": "W tej przeglądarce nie można przekonwertować obrazka."
+      }
+    },
+    "imageAlt": {
+      "title": "Opisz obrazek",
+      "description": "Opis odczytują czytniki ekranu; jest też widoczny, gdy obrazek się nie wczyta.",
+      "label": "Opis",
+      "help": "Zostaw puste tylko wtedy, gdy obrazek jest wyłącznie ozdobą.",
+      "insert": "Wstaw obrazek"
+    },
+    "github": {
+      "unreachable": "GitHub jest nieosiągalny.",
+      "queryFailed": "Zapytanie nie powiodło się"
+    },
+    "commit": {
+      "postCreated": "Utworzono wpis „{title}”",
+      "postChanged": "Zmieniono wpis „{title}”",
+      "postDeleted": "Usunięto wpis „{title}”",
+      "postFeatured": "Wyróżniono wpis „{title}”",
+      "postUnfeatured": "Wpis „{title}” nie jest już wyróżniony",
+      "postPinned": "Przypięto wpis „{title}”",
+      "postUnpinned": "Wpis „{title}” nie jest już przypięty",
+      "pageCreated": "Utworzono stronę „{title}”",
+      "pageChanged": "Zmieniono stronę „{title}”",
+      "pageDeleted": "Usunięto stronę „{title}”",
+      "boxCreated": "Utworzono widget „{name}” w panelu bocznym",
+      "boxChanged": "Zmieniono widget „{name}” w panelu bocznym",
+      "boxDeleted": "Usunięto widget „{name}” z panelu bocznego",
+      "sidebarReordered": "Zmieniono kolejność widgetów w panelu bocznym",
+      "settingsChanged": "Zmieniono ustawienia",
+      "oldFileRemoved": "Usunięto stary plik: „{title}”",
+      "imageUploaded": "Przesłano obrazek {name}",
+      "imageDeleted": "Usunięto obrazek {name}"
+    }
+  }
+}

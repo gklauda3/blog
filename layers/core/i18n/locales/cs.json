@@ -1,0 +1,48 @@
+{
+  "embed": {
+    "playerTitle": "Přehrávač {provider}",
+    "load": "Načíst {provider}",
+    "privacyNote": "Teprve poté se data odešlou službě {provider}.",
+    "openAt": "Otevřít na {provider}"
+  },
+  "error": {
+    "pageNotFound": "Stránka nenalezena",
+    "postNotFound": "Příspěvek nenalezen"
+  },
+  "list": {
+    "empty": "Nebyly nalezeny žádné příspěvky.",
+    "pageTitle": "Strana {page}"
+  },
+  "nav": {
+    "label": "Hlavní nabídka",
+    "menu": "Nabídka",
+    "skipToContent": "Přejít k obsahu"
+  },
+  "pager": {
+    "label": "Sousední příspěvky"
+  },
+  "post": {
+    "readMore": "Číst dál »",
+    "categories": "Rubriky:",
+    "tags": "Štítky:"
+  },
+  "search": {
+    "title": "Hledání",
+    "label": "Hledaný výraz",
+    "placeholder": "Hledat",
+    "submit": "Hledat"
+  },
+  "sidebar": {
+    "label": "Postranní panel",
+    "showMore": "Zobrazit více"
+  },
+  "slider": {
+    "label": "Vybrané příspěvky",
+    "pause": "Pozastavit střídání",
+    "play": "Obnovit střídání"
+  },
+  "term": {
+    "category": "Rubrika",
+    "tag": "Štítek"
+  }
+}

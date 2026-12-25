@@ -2,8 +2,8 @@
 import { useElementSize } from '@vueuse/core'
 
 const props = defineProps<{
-  draft: PostDraft
-  view: PreviewView
+  // What the preview shows: a post or a static page, as it is being edited.
+  content: PreviewContent
   // Width in which the preview renders the page (in pixels).
   width: number
 }>()
@@ -33,11 +33,8 @@ const frameStyle = computed(() => ({
 function send() {
   if (!frameReady.value) return
   // The draft is reactive; only a plain copy can go as a message.
-  const message: PreviewUpdateMessage = {
-    type: PREVIEW_UPDATE,
-    view: props.view,
-    draft: JSON.parse(JSON.stringify(props.draft))
-  }
+  const content: PreviewContent = JSON.parse(JSON.stringify(props.content))
+  const message: PreviewUpdateMessage = { type: PREVIEW_UPDATE, ...content }
   frame.value?.contentWindow?.postMessage(message, window.location.origin)
 }
 
@@ -50,7 +47,7 @@ function onMessage(event: MessageEvent) {
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
-watch([() => JSON.stringify(props.draft), () => props.view], () => {
+watch(() => JSON.stringify(props.content), () => {
   clearTimeout(timer)
   timer = setTimeout(send, UPDATE_DELAY_MS)
 })
@@ -70,7 +67,7 @@ onBeforeUnmount(() => {
     <iframe
       ref="frame"
       src="/admin/preview"
-      :title="t('editor.preview.frameTitle')"
+      :title="content.kind === 'post' ? t('editor.preview.frameTitle') : t('editor.preview.pageFrameTitle')"
       class="absolute top-0 origin-top-left border-0 bg-white shadow-lg"
       :style="frameStyle"
     />

@@ -37,7 +37,12 @@ export function defineBlogCollections() {
 
     pages: defineCollection({
       type: 'page',
-      source: 'pages/*.md'
+      source: 'pages/*.md',
+      schema: z.object({
+        // Raw text of the file for the editor, as for posts. The public page
+        // does not query the field.
+        rawbody: z.string().optional()
+      })
     }),
 
     sidebar: defineCollection({
@@ -50,7 +55,9 @@ export function defineBlogCollections() {
         // Title bar of the box; without it the box has none.
         heading: z.string().optional(),
         // Only for kind: embed.
-        url: z.string().optional()
+        url: z.string().optional(),
+        // Raw text of the file for the editor; the public sidebar does not query it.
+        rawbody: z.string().optional()
       })
     }),
 

@@ -1,0 +1,401 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Příspěvky",
+      "newPost": "Nový příspěvek",
+      "mediaLibrary": "Knihovna médií",
+      "pages": "Stránky",
+      "sidebar": "Postranní panel",
+      "settings": "Nastavení",
+      "actions": "Akce",
+      "edit": "Upravit",
+      "preview": "Náhled",
+      "save": "Uložit",
+      "delete": "Smazat",
+      "cancel": "Zrušit",
+      "unknownError": "Neznámá chyba"
+    },
+    "menu": {
+      "title": "Administrace",
+      "label": "Nabídka administrace",
+      "description": "Oblasti administrace, blog a účet.",
+      "linksLabel": "Blog",
+      "viewBlog": "Zobrazit blog",
+      "viewBlogNewTab": "Zobrazit blog (otevře se v nové záložce)"
+    },
+    "account": {
+      "readOnly": "Pouze prohlížení",
+      "readOnlyHint": "Není nastaven žádný repozitář (NUXT_PUBLIC_EDITOR_REPOSITORY): změny nelze uložit.",
+      "signOut": "Odhlásit se",
+      "signOutAs": "Odhlásit: {name}"
+    },
+    "login": {
+      "title": "Přihlášení",
+      "intro": "Editor ukládá příspěvky a obrázky do repozitáře GitHub {repository}. Přihlásit se může každý, kdo tam smí zapisovat.",
+      "signIn": "Přihlásit se přes GitHub",
+      "note": "Přihlášení zůstává na serveru tohoto editoru; prohlížeč nikdy nedostane přístupový token.",
+      "errors": {
+        "account": "Tento účet GitHub nemá k editoru přístup.",
+        "permission": "Tento účet GitHub nesmí zapisovat do repozitáře {repository}, nebo pro tento repozitář není nainstalována aplikace GitHub App.",
+        "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta a tajný klíč aplikace GitHub App.",
+        "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Platnost přihlášení vypršela. Přihlaste se prosím znovu; do té doby zůstanou změny v tomto okně.",
+      "conflict": "Soubor byl mezitím změněn jinde. Načtěte jej znovu, abyste viděli aktuální verzi.",
+      "forbidden": "Tento účet GitHub nesmí do repozitáře zapisovat.",
+      "github": "GitHub hlásí chybu ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Upravit: „{name}“",
+      "view": "Zobrazit na blogu: „{name}“ (otevře se v nové záložce)",
+      "viewHint": "Zobrazit na blogu (nová záložka)",
+      "delete": "Smazat: „{name}“"
+    },
+    "flags": {
+      "featuredLabel": "Zvýrazněný: „{title}“",
+      "pinnedLabel": "Připnutý: „{title}“",
+      "feature": "Zvýraznit: příspěvek se zobrazí ve slideru nahoře na úvodní stránce",
+      "unfeature": "Zvýrazněný: příspěvek je ve slideru na úvodní stránce. Kliknutím jej odtud odeberete.",
+      "pin": "Připnout: příspěvek zůstane nahoře v seznamu",
+      "unpin": "Připnutý: příspěvek zůstává nahoře v seznamu. Kliknutím jej uvolníte.",
+      "featuredOn": "Příspěvek „{title}“ je nyní zvýrazněný",
+      "featuredOff": "Příspěvek „{title}“ už není zvýrazněný",
+      "pinnedOn": "Příspěvek „{title}“ je nyní připnutý",
+      "pinnedOff": "Příspěvek „{title}“ už není připnutý",
+      "noSliderImage": "Chybí obrázek pro slider",
+      "noSliderImageHint": "Příspěvek je zvýrazněný, ale nemá obrázek pro slider. Nastavte jej v části „Údaje o příspěvku“."
+    },
+    "posts": {
+      "caption": "Všechny příspěvky, od nejnovějších",
+      "search": "Hledat příspěvky",
+      "columns": {
+        "flags": "Zvýrazněné a připnuté"
+      },
+      "loadFailed": "Příspěvky se nepodařilo načíst",
+      "empty": "Zatím žádné příspěvky.",
+      "noMatch": "Hledání neodpovídá žádný příspěvek.",
+      "noCategories": "Žádné rubriky",
+      "confirmDeleteTitle": "Smazat příspěvek?",
+      "confirmDelete": "Příspěvek „{title}“ bude odstraněn z repozitáře i z blogu. Zde to nelze vrátit zpět.",
+      "deleted": "Příspěvek „{title}“ byl smazán",
+      "deleteFailed": "Příspěvek se nepodařilo smazat"
+    },
+    "post": {
+      "notLoadable": "Příspěvek se nepodařilo načíst",
+      "notFound": "Příspěvek nenalezen",
+      "unsaved": "neuloženo",
+      "saved": "Uloženo",
+      "savedDescription": "Web se nyní znovu sestavuje.",
+      "notSaved": "Neuloženo",
+      "confirmLeave": "Máte neuložené změny. Přesto odejít?",
+      "saveHints": {
+        "noRepository": "Není nastaven žádný repozitář: editor slouží pouze k prohlížení.",
+        "clean": "Žádné neuložené změny",
+        "commit": "Zapsat do repozitáře jako commit"
+      },
+      "problems": {
+        "title": "Chybí název.",
+        "date": "Chybí datum.",
+        "slug": "Název v URL smí obsahovat jen malá písmena, číslice a spojovníky.",
+        "postId": "Chybí číslo příspěvku."
+      },
+      "errors": {
+        "exists": "Příspěvek s tímto datem a názvem v URL už existuje.",
+        "oldFileNotRemoved": "Příspěvek je uložen, ale starý soubor {file} se nepodařilo odstranit. Příspěvek je teď v repozitáři dvakrát."
+      },
+      "fields": {
+        "section": "Údaje o příspěvku",
+        "title": "Název",
+        "date": "Datum",
+        "slug": "Název v URL",
+        "description": "Krátký popis",
+        "categories": "Rubriky",
+        "tags": "Štítky",
+        "termsPlaceholder": "Napište a stiskněte Enter",
+        "image": "Náhledový obrázek",
+        "pickFromLibrary": "Vybrat z knihovny médií",
+        "featuredImage": "Obrázek pro slider",
+        "featuredImageHelp": "Zobrazuje se ve slideru na úvodní stránce, dokud je příspěvek zvýrazněný."
+      },
+      "text": {
+        "label": "Text",
+        "visual": "Vizuální",
+        "source": "Zdroj",
+        "sourceLabel": "Zdrojový text v Markdownu",
+        "placeholder": "Napište text …"
+      }
+    },
+    "pages": {
+      "new": "Nová stránka",
+      "caption": "Všechny stránky, podle názvu",
+      "address": "Adresa",
+      "loadFailed": "Stránky se nepodařilo načíst",
+      "empty": "Zatím žádné stránky.",
+      "confirmDeleteTitle": "Smazat stránku?",
+      "confirmDelete": "Stránka „{title}“ bude odstraněna z repozitáře i z blogu. Odkazy na ni, také v nabídce, pak nepovedou nikam. Zde to nelze vrátit zpět.",
+      "deleted": "Stránka „{title}“ byla smazána",
+      "deleteFailed": "Stránku se nepodařilo smazat"
+    },
+    "page": {
+      "notLoadable": "Stránku se nepodařilo načíst",
+      "notFound": "Stránka nenalezena",
+      "slugHelp": "Změnou názvu v URL se změní adresa stránky. Odkazy na starou adresu, také v nabídce, se neupraví.",
+      "problems": {
+        "slug": "Název v URL smí obsahovat jen malá písmena, číslice a spojovníky.",
+        "reserved": "„{slug}“ je adresa, kterou web používá sám. Zvolte jiný název v URL.",
+        "taken": "Tento název v URL už má jiná stránka."
+      },
+      "errors": {
+        "exists": "Stránka s tímto názvem v URL už existuje.",
+        "oldFileNotRemoved": "Stránka je uložena, ale starý soubor {file} se nepodařilo odstranit. Stránka je teď v repozitáři dvakrát."
+      }
+    },
+    "sidebar": {
+      "area": "Postranní panel",
+      "areaHelp": "Widgety v pořadí, v jakém následují na blogu. Widget přesunete tažením za úchyt nebo pomocí šipek; nové pořadí platí až po uložení.",
+      "available": "Dostupné widgety",
+      "availableHelp": "Nový widget se zařadí na konec postranního panelu a otevře se k úpravám.",
+      "add": "Přidat",
+      "addLabel": "Přidat widget „{name}“",
+      "addHint": "Přidat na konec postranního panelu",
+      "added": "Widget „{name}“ byl přidán na pozici {position}. Zatím není uložen.",
+      "empty": "Postranní panel zatím nemá žádné widgety. Přidejte některý z dostupných widgetů.",
+      "loadFailed": "Widgety se nepodařilo načíst",
+      "hidden": "Skrytý",
+      "notSavedYet": "zatím neuložen",
+      "dragHint": "Přesunete tažením",
+      "moveUp": "Přesunout nahoru",
+      "moveDown": "Přesunout dolů",
+      "moveUpLabel": "Přesunout widget „{name}“ nahoru",
+      "moveDownLabel": "Přesunout widget „{name}“ dolů",
+      "moved": "Widget „{name}“ je nyní na pozici {position} z {total}. Pořadí zatím není uloženo.",
+      "orderUnsaved": "Pořadí není uloženo",
+      "saveOrder": "Uložit pořadí",
+      "resetOrder": "Obnovit pořadí",
+      "orderClean": "Pořadí se nezměnilo",
+      "orderCommit": "Zapsat nové pořadí do repozitáře jako jeden commit",
+      "orderSaved": "Pořadí uloženo",
+      "orderNotSaved": "Pořadí se nepodařilo uložit",
+      "orderReset": "Pořadí je opět takové, jak bylo uloženo.",
+      "saved": "Widget „{name}“ byl uložen",
+      "done": "Hotovo",
+      "discard": "Zahodit",
+      "discardHint": "Tento widget zase odebrat; zatím nebyl uložen",
+      "discarded": "Widget „{name}“ byl zahozen.",
+      "deleteHint": "Odebrat widget z postranního panelu",
+      "confirmDeleteTitle": "Smazat widget?",
+      "confirmDelete": "Widget „{name}“ bude odstraněn z repozitáře i z postranního panelu blogu. Zde to nelze vrátit zpět.",
+      "deleted": "Widget „{name}“ byl smazán",
+      "deleteFailed": "Widget se nepodařilo smazat",
+      "fields": {
+        "heading": "Nadpis",
+        "headingHelp": "Titulní řádek widgetu. Prázdné pole: widget žádný nemá.",
+        "url": "Adresa videa nebo nahrávky",
+        "urlPlayer": "Zobrazí se jako přehrávač {provider}, který se načte až po kliknutí.",
+        "urlLinkOnly": "{provider} nelze vložit; widget bude na adresu odkazovat.",
+        "visible": "Viditelný",
+        "visibleDescription": "Po vypnutí zůstane widget v repozitáři, ale na blogu se nezobrazí."
+      },
+      "problems": {
+        "url": "Adresa musí začínat http:// nebo https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Volný obsah",
+          "description": "Vlastní text, obrázky a odkazy."
+        },
+        "embed": {
+          "label": "Video nebo zvuk",
+          "description": "Přehrávač videa nebo nahrávky, pod ním text."
+        },
+        "channels": {
+          "label": "Kanály",
+          "description": "Ikony kanálů z nastavení."
+        },
+        "search": {
+          "label": "Hledání",
+          "description": "Vyhledávací pole pro příspěvky."
+        },
+        "recent": {
+          "label": "Nejnovější příspěvky",
+          "description": "Odkazy na nejnovější příspěvky."
+        },
+        "categories": {
+          "label": "Rubriky",
+          "description": "Všechny rubriky s počtem příspěvků."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Nastavení se nepodařilo načíst",
+      "general": "Obecné",
+      "fields": {
+        "title": "Název blogu",
+        "tagline": "Podtitul",
+        "taglineHelp": "Krátký řádek, který patří k názvu.",
+        "headerImage": "Obrázek v záhlaví",
+        "postsPerPage": "Příspěvků na stránku",
+        "postsPerPageHelp": "Tolik příspěvků zobrazí úvodní stránka a každá další stránka seznamu.",
+        "footer": "Zápatí",
+        "footerHelp": "Text na konci každé stránky.",
+        "label": "Popisek",
+        "icon": "Ikona",
+        "target": "Cíl"
+      },
+      "menu": {
+        "title": "Nabídka",
+        "help": "Položky hlavní nabídky v jejich pořadí. Cíl je adresa na blogu, například /about, nebo úplná adresa.",
+        "add": "Přidat položku nabídky",
+        "empty": "Nabídka nemá žádné položky.",
+        "row": "Položka nabídky {position}",
+        "rowNamed": "Položka nabídky {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanály",
+        "help": "Kde jinde lze blog najít. Widget „Kanály“ v postranním panelu je zobrazuje jako ikony.",
+        "add": "Přidat kanál",
+        "empty": "Zatím žádné kanály.",
+        "row": "Kanál {position}",
+        "rowNamed": "Kanál {position}: {label}",
+        "iconHelp": "Ikona je název z Iconify, například i-simple-icons-mastodon nebo i-lucide-rss. Pole ikonu zobrazí, jakmile název rozpozná."
+      },
+      "problems": {
+        "required": "Toto pole je povinné.",
+        "postsPerPage": "Zadejte celé číslo od 1 výše.",
+        "icon": "Název ikony vypadá takto: i-simple-icons-mastodon.",
+        "summary": "Jedno pole ještě vyžaduje pozornost. | Pole, která ještě vyžadují pozornost: {count}."
+      }
+    },
+    "rowList": {
+      "moveUp": "Přesunout nahoru",
+      "moveDown": "Přesunout dolů",
+      "remove": "Odebrat",
+      "moveUpLabel": "Přesunout nahoru: {name}",
+      "moveDownLabel": "Přesunout dolů: {name}",
+      "removeLabel": "Odebrat: {name}",
+      "added": "Položka přidána na pozici {position}.",
+      "removed": "Odebráno: {name}.",
+      "moved": "{name}: nyní na pozici {position} z {total}."
+    },
+    "toolbar": {
+      "undo": "Zpět",
+      "redo": "Znovu",
+      "blockFormat": "Formát odstavce",
+      "paragraph": "Odstavec",
+      "heading": "Nadpis",
+      "subheading": "Podnadpis",
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "strike": "Přeškrtnuté",
+      "bulletList": "Seznam s odrážkami",
+      "orderedList": "Číslovaný seznam",
+      "blockquote": "Citace",
+      "horizontalRule": "Oddělovací čára",
+      "image": "Obrázek z knihovny médií",
+      "readMore": "Hranice úryvku: úvodní stránka zobrazí příspěvek až sem",
+      "link": "Odkaz",
+      "linkAddress": "Adresa odkazu",
+      "linkPlaceholder": "Vložte adresu …",
+      "setLink": "Vložit odkaz",
+      "removeLink": "Odebrat odkaz"
+    },
+    "readMore": {
+      "marker": "Číst dál odtud"
+    },
+    "typography": {
+      "openDoubleQuote": "„",
+      "closeDoubleQuote": "“",
+      "openSingleQuote": "‚",
+      "closeSingleQuote": "‘",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Stránka příspěvku",
+      "inList": "V seznamu",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Náhled příspěvku",
+      "pageFrameTitle": "Náhled stránky",
+      "untitled": "Bez názvu",
+      "waiting": "Náhled čeká na editor.",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Tablet",
+        "desktop": "Počítač"
+      }
+    },
+    "media": {
+      "allMonths": "Všechny měsíce",
+      "search": "Hledat …",
+      "searchLabel": "Hledat obrázky",
+      "month": "Měsíc",
+      "reload": "Načíst znovu",
+      "upload": "Nahrát",
+      "uploading": "Nahrávání ({current} z {total})",
+      "uploaded": "Obrázek nahrán | Nahrané obrázky: {count}",
+      "uploadFailed": "Nahrávání se nezdařilo",
+      "dropHere": "Přetažením sem nahrajete",
+      "needsRepository": "Knihovna médií potřebuje repozitář",
+      "needsRepositoryDescription": "Bez nastaveného repozitáře (NUXT_PUBLIC_EDITOR_REPOSITORY) a přihlášení není odkud číst ani kam zapisovat.",
+      "loadFailed": "Obrázky se nepodařilo načíst",
+      "noMatch": "Hledání neodpovídá žádný obrázek.",
+      "empty": "Zatím žádné obrázky. Nahrajete je přetažením souborů sem.",
+      "details": "Údaje o obrázku",
+      "url": "Adresa",
+      "copyUrl": "Kopírovat adresu",
+      "urlCopied": "Adresa zkopírována",
+      "select": "Použít",
+      "whereUsed": "Kde se používá?",
+      "usedIn": "Použito v",
+      "unused": "Nikde se nepoužívá",
+      "usageFailed": "Použití se nepodařilo zjistit",
+      "askDelete": "Smazat …",
+      "confirmDelete": "Smazat obrázek natrvalo?",
+      "confirmDeleteUsed": "Obrázek se ještě používá na jednom místě. Po smazání tam bude chybět. | Obrázek se ještě používá (počet míst: {count}). Po smazání tam bude chybět.",
+      "deleted": "Obrázek smazán",
+      "deleteFailed": "Smazání se nezdařilo",
+      "picker": {
+        "title": "Vybrat obrázek",
+        "description": "Klikněte na obrázek a použijte jej, nebo nahrajte nový."
+      },
+      "errors": {
+        "format": "{name}: tento formát knihovna médií nepřijímá.",
+        "tooLarge": "{name}: soubor je příliš velký ({size}, nejvýše {max}).",
+        "convert": "V tomto prohlížeči nelze obrázek převést."
+      }
+    },
+    "imageAlt": {
+      "title": "Popište obrázek",
+      "description": "Popis čtou čtečky obrazovky a zobrazí se, když se obrázek nenačte.",
+      "label": "Popis",
+      "help": "Nechte prázdné jen tehdy, je-li obrázek čistě dekorativní.",
+      "insert": "Vložit obrázek"
+    },
+    "github": {
+      "unreachable": "GitHub není dostupný.",
+      "queryFailed": "Dotaz se nezdařil"
+    },
+    "commit": {
+      "postCreated": "Vytvořen příspěvek „{title}“",
+      "postChanged": "Upraven příspěvek „{title}“",
+      "postDeleted": "Smazán příspěvek „{title}“",
+      "postFeatured": "Zvýrazněn příspěvek „{title}“",
+      "postUnfeatured": "Příspěvek „{title}“ už není zvýrazněný",
+      "postPinned": "Připnut příspěvek „{title}“",
+      "postUnpinned": "Příspěvek „{title}“ už není připnutý",
+      "pageCreated": "Vytvořena stránka „{title}“",
+      "pageChanged": "Upravena stránka „{title}“",
+      "pageDeleted": "Smazána stránka „{title}“",
+      "boxCreated": "Vytvořen widget „{name}“ v postranním panelu",
+      "boxChanged": "Upraven widget „{name}“ v postranním panelu",
+      "boxDeleted": "Smazán widget „{name}“ z postranního panelu",
+      "sidebarReordered": "Změněno pořadí widgetů v postranním panelu",
+      "settingsChanged": "Změněno nastavení",
+      "oldFileRemoved": "Odstraněn starý soubor: „{title}“",
+      "imageUploaded": "Nahrán obrázek {name}",
+      "imageDeleted": "Smazán obrázek {name}"
+    }
+  }
+}

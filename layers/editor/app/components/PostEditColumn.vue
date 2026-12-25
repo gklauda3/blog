@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import type { MediaItem } from '../composables/useMediaStore'
-
-// Left column of the editor: details of the post and the text, visual or as source.
+// Left column of the post editor: details of the post and the text, visual or
+// as source. "Featured" and "pinned" are not here but in the header of the
+// screen, next to Save.
 const draft = defineModel<PostDraft>({ required: true })
 
 const props = defineProps<{
   isNew: boolean
+  // The field that keeps the post from being saved; the message appears at it.
+  problem?: DraftProblem
 }>()
 
 const { t } = useI18n()
@@ -21,20 +23,11 @@ watch(() => props.isNew, (isNew) => {
   if (!isNew) slugEdited.value = true
 })
 
-const mode = ref<'visual' | 'source'>('visual')
-
-// Image fields can be filled from the media library.
-const pickerOpen = ref(false)
-const pickerField = ref<'image' | 'featuredImage'>('image')
-
-function pickFor(field: 'image' | 'featuredImage') {
-  pickerField.value = field
-  pickerOpen.value = true
-}
-
-function onPicked(item: MediaItem) {
-  draft.value[pickerField.value] = item.url
-}
+// A field with an objection must be visible: the section opens for it.
+const detailsOpen = ref(props.isNew)
+watch(() => props.problem, (problem) => {
+  if (problem) detailsOpen.value = true
+})
 </script>
 
 <template>
@@ -43,7 +36,7 @@ function onPicked(item: MediaItem) {
     :aria-label="t('editor.common.edit')"
   >
     <UCollapsible
-      :default-open="isNew"
+      v-model:open="detailsOpen"
       class="border-b border-default"
     >
       <UButton
@@ -60,6 +53,8 @@ function onPicked(item: MediaItem) {
         <div class="grid gap-3 px-4 pb-4 sm:grid-cols-2">
           <UFormField
             :label="t('editor.post.fields.title')"
+            :error="problem === 'title' ? t('editor.post.problems.title') : undefined"
+            required
             class="sm:col-span-2"
           >
             <UInput
@@ -68,7 +63,11 @@ function onPicked(item: MediaItem) {
             />
           </UFormField>
 
-          <UFormField :label="t('editor.post.fields.date')">
+          <UFormField
+            :label="t('editor.post.fields.date')"
+            :error="problem === 'date' ? t('editor.post.problems.date') : undefined"
+            required
+          >
             <UInput
               v-model="draft.date"
               type="date"
@@ -79,6 +78,8 @@ function onPicked(item: MediaItem) {
           <UFormField
             :label="t('editor.post.fields.slug')"
             :hint="`/${draft.postId}/${draft.slug || '…'}`"
+            :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
+            required
           >
             <UInput
               v-model="draft.slug"
@@ -119,103 +120,25 @@ function onPicked(item: MediaItem) {
             :label="t('editor.post.fields.image')"
             class="sm:col-span-2"
           >
-            <UFieldGroup class="w-full">
-              <UInput
-                v-model="draft.image"
-                placeholder="/uploads/…"
-                class="min-w-0 flex-1"
-              />
-              <UButton
-                icon="i-lucide-image"
-                color="neutral"
-                variant="outline"
-                :title="t('editor.post.fields.pickFromLibrary')"
-                :aria-label="t('editor.post.fields.pickFromLibrary')"
-                @click="pickFor('image')"
-              />
-            </UFieldGroup>
+            <MediaField v-model="draft.image" />
           </UFormField>
 
-          <USwitch
-            v-model="draft.pinned"
-            :label="t('editor.common.pinned')"
-            :description="t('editor.post.fields.pinnedDescription')"
-          />
-
-          <USwitch
-            v-model="draft.featured"
-            :label="t('editor.common.featured')"
-            :description="t('editor.post.fields.featuredDescription')"
-          />
-
+          <!-- Only a featured post has a use for the slider image. -->
           <UFormField
             v-if="draft.featured"
             :label="t('editor.post.fields.featuredImage')"
+            :help="t('editor.post.fields.featuredImageHelp')"
             class="sm:col-span-2"
           >
-            <UFieldGroup class="w-full">
-              <UInput
-                v-model="draft.featuredImage"
-                placeholder="/uploads/…"
-                class="min-w-0 flex-1"
-              />
-              <UButton
-                icon="i-lucide-image"
-                color="neutral"
-                variant="outline"
-                :title="t('editor.post.fields.pickFromLibrary')"
-                :aria-label="t('editor.post.fields.pickFromLibrary')"
-                @click="pickFor('featuredImage')"
-              />
-            </UFieldGroup>
+            <MediaField v-model="draft.featuredImage" />
           </UFormField>
         </div>
       </template>
     </UCollapsible>
 
-    <div class="flex items-center gap-2 border-b border-default px-4 py-2">
-      <span class="text-muted">{{ t('editor.post.text.label') }}</span>
-      <UFieldGroup size="xs">
-        <UButton
-          color="neutral"
-          :variant="mode === 'visual' ? 'solid' : 'outline'"
-          icon="i-lucide-pilcrow"
-          @click="mode = 'visual'"
-        >
-          {{ t('editor.post.text.visual') }}
-        </UButton>
-        <UButton
-          color="neutral"
-          :variant="mode === 'source' ? 'solid' : 'outline'"
-          icon="i-lucide-code"
-          @click="mode = 'source'"
-        >
-          {{ t('editor.post.text.source') }}
-        </UButton>
-      </UFieldGroup>
-    </div>
-
-    <!-- The two views share the Markdown text. On switching, the visual
-         editor is rebuilt and reads the text in afresh. -->
-    <BlogEditor
-      v-if="mode === 'visual'"
+    <MarkdownField
       v-model="draft.markdown"
-    />
-    <UTextarea
-      v-else
-      v-model="draft.markdown"
-      autoresize
-      :rows="20"
-      variant="none"
-      spellcheck="false"
-      :aria-label="t('editor.post.text.sourceLabel')"
-      class="w-full"
-      :ui="{ base: 'px-4 py-3 font-mono text-[13px] leading-relaxed' }"
-    />
-
-    <MediaPicker
-      v-model:open="pickerOpen"
-      @select="onPicked"
+      excerpt-marker
     />
   </section>
 </template>

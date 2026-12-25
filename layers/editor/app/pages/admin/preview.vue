@@ -1,12 +1,12 @@
 <script setup lang="ts">
-// Preview route: runs in the iframe of the editor and shows the post in the
-// blog layout of the project. The editor sends the current state as a
-// message; nothing is saved or published here.
+// Preview route: runs in the iframe of the editor and shows the post or the
+// static page in the blog layout of the project. The editor sends the current
+// state as a message; nothing is saved or published here.
 //
 // It deliberately does not use the `admin` layout: the preview shows the blog
 // as visitors see it, so it keeps the language of the blog (the default
 // locale) and does not follow the browser like the editor around it.
-import type { PostsCollectionItem } from '@nuxt/content'
+import type { PagesCollectionItem, PostsCollectionItem } from '@nuxt/content'
 import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
 const { t } = useI18n()
@@ -15,8 +15,13 @@ const { t } = useI18n()
 // them from the repository like the editor.
 useMediaFallback()
 
-const view = ref<PreviewView>('post')
-const post = shallowRef<PostsCollectionItem>()
+// What is on show: a post with the components of the post pages, or a static
+// page with the component of the public page (`PageArticle`).
+type Shown
+  = | { kind: 'post', view: PreviewView, post: PostsCollectionItem }
+    | { kind: 'page', page: Pick<PagesCollectionItem, 'title' | 'body'> }
+
+const shown = shallowRef<Shown>()
 
 // Counts the jobs so that a slow older run does not overwrite a newer one.
 let renderRun = 0
@@ -35,24 +40,36 @@ async function render(message: PreviewUpdateMessage) {
   }
   if (run !== renderRun) return
 
-  view.value = message.view
-  post.value = {
-    id: 'preview',
-    stem: `posts/${draft.date}-${draft.slug || 'preview'}`,
-    path: '',
-    title: draft.title || t('editor.preview.untitled'),
-    description: draft.description,
-    postId: draft.postId,
-    date: draft.date,
-    image: draft.image || undefined,
-    categories: draft.categories,
-    tags: draft.tags,
-    featured: draft.featured,
-    featuredImage: draft.featuredImage || undefined,
-    pinned: draft.pinned,
-    body: parsed.body,
-    excerpt: parsed.excerpt
-  } as unknown as PostsCollectionItem
+  if (message.kind === 'page') {
+    shown.value = {
+      kind: 'page',
+      page: { title: message.draft.title || t('editor.preview.untitled'), body: parsed.body as unknown as PagesCollectionItem['body'] }
+    }
+    return
+  }
+
+  const post = message.draft
+  shown.value = {
+    kind: 'post',
+    view: message.view,
+    post: {
+      id: 'preview',
+      stem: `posts/${post.date}-${post.slug || 'preview'}`,
+      path: '',
+      title: post.title || t('editor.preview.untitled'),
+      description: post.description,
+      postId: post.postId,
+      date: post.date,
+      image: post.image || undefined,
+      categories: post.categories,
+      tags: post.tags,
+      featured: post.featured,
+      featuredImage: post.featuredImage || undefined,
+      pinned: post.pinned,
+      body: parsed.body,
+      excerpt: parsed.excerpt
+    } as unknown as PostsCollectionItem
+  }
 }
 
 function onMessage(event: MessageEvent) {
@@ -85,11 +102,15 @@ useSeoMeta({ title: () => t('editor.common.preview'), robots: 'noindex' })
 
 <template>
   <div>
+    <PageArticle
+      v-if="shown?.kind === 'page'"
+      :page="shown.page"
+    />
     <PostCard
-      v-if="post"
-      :key="view"
-      :post="post"
-      :full="view === 'post'"
+      v-else-if="shown"
+      :key="shown.view"
+      :post="shown.post"
+      :full="shown.view === 'post'"
     />
     <p
       v-else

@@ -3,8 +3,10 @@ const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
 
+// Only what the page shows: the raw text (`rawbody`) exists for the editor
+// and would bloat the page.
 const { data: page } = await useAsyncData(`page-${route.params.slug}`, () =>
-  queryCollection('pages').path(`/pages/${route.params.slug}`).first()
+  queryCollection('pages').path(`/pages/${route.params.slug}`).select('title', 'description', 'body').first()
 )
 
 if (!page.value) {
@@ -18,18 +20,8 @@ useSeoMeta({
 </script>
 
 <template>
-  <article
+  <PageArticle
     v-if="page"
-    class="border border-line bg-surface px-2.5 pt-4 pb-2.5 sm:px-5"
-  >
-    <h1 class="font-heading text-title text-link">
-      {{ page.title }}
-    </h1>
-    <div class="prose-body mt-3">
-      <ContentRenderer
-        :value="page"
-        :prose="false"
-      />
-    </div>
-  </article>
+    :page="page"
+  />
 </template>

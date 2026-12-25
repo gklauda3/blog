@@ -15,7 +15,8 @@ export function useEditorSession() {
   function client() {
     return createGithubClient('/api/github', {
       unreachable: t('editor.github.unreachable'),
-      queryFailed: t('editor.github.queryFailed')
+      queryFailed: t('editor.github.queryFailed'),
+      changedElsewhere: t('editor.errors.conflict')
     })
   }
 

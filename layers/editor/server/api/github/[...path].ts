@@ -46,6 +46,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 502, statusMessage: 'GitHub unreachable' })
   }
 
+  // The answers describe the state of the repository at this moment; a
+  // stored copy would make the editor compare against an outdated one.
+  setResponseHeader(event, 'Cache-Control', 'no-store')
   setResponseStatus(event, response.status)
   if (response.status === 204) return null
   setResponseHeader(event, 'Content-Type', 'application/json; charset=utf-8')

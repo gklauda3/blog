@@ -1,0 +1,401 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Redigerare",
+    "common": {
+      "posts": "Inlägg",
+      "newPost": "Nytt inlägg",
+      "mediaLibrary": "Mediabibliotek",
+      "pages": "Sidor",
+      "sidebar": "Sidofält",
+      "settings": "Inställningar",
+      "actions": "Åtgärder",
+      "edit": "Redigera",
+      "preview": "Förhandsgranska",
+      "save": "Spara",
+      "delete": "Ta bort",
+      "cancel": "Avbryt",
+      "unknownError": "Okänt fel"
+    },
+    "menu": {
+      "title": "Administration",
+      "label": "Administrationsmeny",
+      "description": "Administrationens delar, bloggen och kontot.",
+      "linksLabel": "Blogg",
+      "viewBlog": "Visa bloggen",
+      "viewBlogNewTab": "Visa bloggen (öppnas i en ny flik)"
+    },
+    "account": {
+      "readOnly": "Endast visning",
+      "readOnlyHint": "Inget repo är inställt (NUXT_PUBLIC_EDITOR_REPOSITORY): ändringar kan inte sparas.",
+      "signOut": "Logga ut",
+      "signOutAs": "Logga ut {name}"
+    },
+    "login": {
+      "title": "Logga in",
+      "intro": "Redigeraren sparar inlägg och bilder i GitHub-repot {repository}. Den som får skriva dit får logga in.",
+      "signIn": "Logga in med GitHub",
+      "note": "Inloggningen stannar på redigerarens server; webbläsaren får aldrig någon åtkomsttoken.",
+      "errors": {
+        "account": "Det här GitHub-kontot har inte behörighet att använda redigeraren.",
+        "permission": "Det här GitHub-kontot får inte skriva till {repository}, eller så är GitHub-appen inte installerad för repot.",
+        "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID och hemlighet saknas på servern.",
+        "login": "Inloggningen med GitHub misslyckades. Försök igen."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Sessionen har gått ut. Logga in igen; till dess finns dina ändringar kvar i det här fönstret.",
+      "conflict": "Filen har ändrats på annat håll under tiden. Ladda om för att se den aktuella versionen.",
+      "forbidden": "Det här GitHub-kontot får inte skriva till repot.",
+      "github": "GitHub rapporterar ett fel ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Redigera ”{name}”",
+      "view": "Visa ”{name}” på bloggen (öppnas i en ny flik)",
+      "viewHint": "Visa på bloggen (ny flik)",
+      "delete": "Ta bort ”{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Utvalt: ”{title}”",
+      "pinnedLabel": "Klistrat: ”{title}”",
+      "feature": "Välj ut: visa inlägget i bildspelet högst upp på startsidan",
+      "unfeature": "Utvalt: inlägget visas i bildspelet på startsidan. Klicka för att ta bort det därifrån.",
+      "pin": "Klistra: håll kvar inlägget högst upp i listan",
+      "unpin": "Klistrat: inlägget ligger kvar högst upp i listan. Klicka för att lossa det.",
+      "featuredOn": "”{title}” är nu utvalt",
+      "featuredOff": "”{title}” är inte längre utvalt",
+      "pinnedOn": "”{title}” är nu klistrat",
+      "pinnedOff": "”{title}” är inte längre klistrat",
+      "noSliderImage": "Ingen bild för bildspelet",
+      "noSliderImageHint": "Inlägget är utvalt men saknar bild för bildspelet. Välj en under ”Inläggsdetaljer”."
+    },
+    "posts": {
+      "caption": "Alla inlägg, nyast först",
+      "search": "Sök inlägg",
+      "columns": {
+        "flags": "Utvalda och klistrade"
+      },
+      "loadFailed": "Inläggen kunde inte laddas",
+      "empty": "Inga inlägg än.",
+      "noMatch": "Inget inlägg matchar sökningen.",
+      "noCategories": "Inga kategorier",
+      "confirmDeleteTitle": "Ta bort inlägget?",
+      "confirmDelete": "”{title}” tas bort från repot och från bloggen. Det går inte att ångra här.",
+      "deleted": "Inlägget ”{title}” har tagits bort",
+      "deleteFailed": "Inlägget kunde inte tas bort"
+    },
+    "post": {
+      "notLoadable": "Inlägget kunde inte laddas",
+      "notFound": "Inlägget hittades inte",
+      "unsaved": "osparat",
+      "saved": "Sparat",
+      "savedDescription": "Webbplatsen byggs nu om.",
+      "notSaved": "Inte sparat",
+      "confirmLeave": "Det finns osparade ändringar. Vill du lämna sidan ändå?",
+      "saveHints": {
+        "noRepository": "Inget repo är inställt: redigeraren är endast för visning.",
+        "clean": "Inga osparade ändringar",
+        "commit": "Skriv till repot som en commit"
+      },
+      "problems": {
+        "title": "Rubriken saknas.",
+        "date": "Datumet saknas.",
+        "slug": "Sluggen får bara innehålla små bokstäver, siffror och bindestreck.",
+        "postId": "Inläggsnumret saknas."
+      },
+      "errors": {
+        "exists": "Det finns redan ett inlägg med det här datumet och den här sluggen.",
+        "oldFileNotRemoved": "Inlägget är sparat, men den gamla filen {file} kunde inte tas bort. Det finns nu två gånger i repot."
+      },
+      "fields": {
+        "section": "Inläggsdetaljer",
+        "title": "Rubrik",
+        "date": "Datum",
+        "slug": "Slug",
+        "description": "Kort beskrivning",
+        "categories": "Kategorier",
+        "tags": "Etiketter",
+        "termsPlaceholder": "Skriv och tryck på Enter",
+        "image": "Förhandsvisningsbild",
+        "pickFromLibrary": "Välj från mediabiblioteket",
+        "featuredImage": "Bild för bildspelet",
+        "featuredImageHelp": "Visas i bildspelet på startsidan så länge inlägget är utvalt."
+      },
+      "text": {
+        "label": "Text",
+        "visual": "Visuell",
+        "source": "Källkod",
+        "sourceLabel": "Markdown-källkod",
+        "placeholder": "Skriv text …"
+      }
+    },
+    "pages": {
+      "new": "Ny sida",
+      "caption": "Alla sidor, efter rubrik",
+      "address": "Adress",
+      "loadFailed": "Sidorna kunde inte laddas",
+      "empty": "Inga sidor än.",
+      "confirmDeleteTitle": "Ta bort sidan?",
+      "confirmDelete": "”{title}” tas bort från repot och från bloggen. Länkar till den, även i menyn, leder då ingenstans. Det går inte att ångra här.",
+      "deleted": "Sidan ”{title}” har tagits bort",
+      "deleteFailed": "Sidan kunde inte tas bort"
+    },
+    "page": {
+      "notLoadable": "Sidan kunde inte laddas",
+      "notFound": "Sidan hittades inte",
+      "slugHelp": "Om du ändrar sluggen ändras sidans adress. Länkar till den gamla adressen, även i menyn, justeras inte.",
+      "problems": {
+        "slug": "Sluggen får bara innehålla små bokstäver, siffror och bindestreck.",
+        "reserved": "”{slug}” är en adress som webbplatsen själv använder. Välj en annan slug.",
+        "taken": "En annan sida har redan den här sluggen."
+      },
+      "errors": {
+        "exists": "Det finns redan en sida med den här sluggen.",
+        "oldFileNotRemoved": "Sidan är sparad, men den gamla filen {file} kunde inte tas bort. Den finns nu två gånger i repot."
+      }
+    },
+    "sidebar": {
+      "area": "Sidofält",
+      "areaHelp": "Widgetarna i den ordning de visas på bloggen. Dra en widget i handtaget eller använd pilarna för att flytta den; den nya ordningen gäller först när den har sparats.",
+      "available": "Tillgängliga widgetar",
+      "availableHelp": "En ny widget hamnar sist i sidofältet och öppnas för redigering.",
+      "add": "Lägg till",
+      "addLabel": "Lägg till widgeten ”{name}”",
+      "addHint": "Lägg till sist i sidofältet",
+      "added": "Widgeten ”{name}” har lagts till på plats {position}. Den är inte sparad än.",
+      "empty": "Sidofältet har inga widgetar än. Lägg till en bland de tillgängliga widgetarna.",
+      "loadFailed": "Widgetarna kunde inte laddas",
+      "hidden": "Dold",
+      "notSavedYet": "inte sparad än",
+      "dragHint": "Dra för att flytta",
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "moveUpLabel": "Flytta upp ”{name}”",
+      "moveDownLabel": "Flytta ner ”{name}”",
+      "moved": "”{name}” har flyttats till plats {position} av {total}. Ordningen är inte sparad än.",
+      "orderUnsaved": "Ordningen är inte sparad",
+      "saveOrder": "Spara ordningen",
+      "resetOrder": "Återställ ordningen",
+      "orderClean": "Ordningen har inte ändrats",
+      "orderCommit": "Skriv den nya ordningen till repot som en enda commit",
+      "orderSaved": "Ordningen har sparats",
+      "orderNotSaved": "Ordningen sparades inte",
+      "orderReset": "Ordningen är åter som den sparades.",
+      "saved": "Widgeten ”{name}” har sparats",
+      "done": "Klar",
+      "discard": "Släng",
+      "discardHint": "Ta bort den här widgeten igen; den har inte sparats än",
+      "discarded": "Widgeten ”{name}” slängdes.",
+      "deleteHint": "Ta bort widgeten från sidofältet",
+      "confirmDeleteTitle": "Ta bort widgeten?",
+      "confirmDelete": "”{name}” tas bort från repot och från bloggens sidofält. Det går inte att ångra här.",
+      "deleted": "Widgeten ”{name}” har tagits bort",
+      "deleteFailed": "Widgeten kunde inte tas bort",
+      "fields": {
+        "heading": "Rubrik",
+        "headingHelp": "Widgetens rubrikrad. Tomt: widgeten har ingen.",
+        "url": "Adress till videon eller inspelningen",
+        "urlPlayer": "Visas som en {provider}-spelare som laddas först efter ett klick.",
+        "urlLinkOnly": "{provider} kan inte bäddas in; widgeten länkar till adressen.",
+        "visible": "Synlig",
+        "visibleDescription": "Avstängd ligger widgeten kvar i repot men visas inte på bloggen."
+      },
+      "problems": {
+        "url": "Adressen måste börja med http:// eller https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Fritt innehåll",
+          "description": "Egen text, egna bilder och länkar."
+        },
+        "embed": {
+          "label": "Video eller ljud",
+          "description": "En spelare för en video eller en inspelning, med text under."
+        },
+        "channels": {
+          "label": "Kanaler",
+          "description": "Ikonerna för kanalerna från inställningarna."
+        },
+        "search": {
+          "label": "Sök",
+          "description": "Ett sökfält för inläggen."
+        },
+        "recent": {
+          "label": "Senaste inläggen",
+          "description": "Länkar till de senaste inläggen."
+        },
+        "categories": {
+          "label": "Kategorier",
+          "description": "Alla kategorier med antal inlägg."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Inställningarna kunde inte laddas",
+      "general": "Allmänt",
+      "fields": {
+        "title": "Bloggens rubrik",
+        "tagline": "Slogan",
+        "taglineHelp": "En kort rad som hör ihop med rubriken.",
+        "headerImage": "Sidhuvudsbild",
+        "postsPerPage": "Inlägg per sida",
+        "postsPerPageHelp": "Så många inlägg visar startsidan och varje följande sida i listan.",
+        "footer": "Sidfot",
+        "footerHelp": "Text längst ner på varje sida.",
+        "label": "Etikett",
+        "icon": "Ikon",
+        "target": "Mål"
+      },
+      "menu": {
+        "title": "Meny",
+        "help": "Huvudmenyns alternativ i sin ordning. Ett mål är en adress på bloggen, till exempel /about, eller en fullständig adress.",
+        "add": "Lägg till menyalternativ",
+        "empty": "Menyn har inga alternativ.",
+        "row": "Menyalternativ {position}",
+        "rowNamed": "Menyalternativ {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanaler",
+        "help": "Var bloggen finns i övrigt. Sidofältswidgeten ”Kanaler” visar dem som ikoner.",
+        "add": "Lägg till kanal",
+        "empty": "Inga kanaler än.",
+        "row": "Kanal {position}",
+        "rowNamed": "Kanal {position}: {label}",
+        "iconHelp": "En ikon är ett Iconify-namn som i-simple-icons-mastodon eller i-lucide-rss. Fältet visar ikonen så snart namnet är känt."
+      },
+      "problems": {
+        "required": "Det här fältet är obligatoriskt.",
+        "postsPerPage": "Ange ett heltal från 1 och uppåt.",
+        "icon": "Ett ikonnamn ser ut som i-simple-icons-mastodon.",
+        "summary": "Ett fält behöver fortfarande åtgärdas. | {count} fält behöver fortfarande åtgärdas."
+      }
+    },
+    "rowList": {
+      "moveUp": "Flytta upp",
+      "moveDown": "Flytta ner",
+      "remove": "Ta bort",
+      "moveUpLabel": "Flytta upp {name}",
+      "moveDownLabel": "Flytta ner {name}",
+      "removeLabel": "Ta bort {name}",
+      "added": "En post har lagts till på plats {position}.",
+      "removed": "{name} har tagits bort.",
+      "moved": "{name} har flyttats till plats {position} av {total}."
+    },
+    "toolbar": {
+      "undo": "Ångra",
+      "redo": "Gör om",
+      "blockFormat": "Styckeformat",
+      "paragraph": "Stycke",
+      "heading": "Rubrik",
+      "subheading": "Underrubrik",
+      "bold": "Fet",
+      "italic": "Kursiv",
+      "strike": "Genomstruken",
+      "bulletList": "Punktlista",
+      "orderedList": "Numrerad lista",
+      "blockquote": "Citat",
+      "horizontalRule": "Avgränsare",
+      "image": "Bild från mediabiblioteket",
+      "readMore": "Utdragets gräns: startsidan visar inlägget fram hit",
+      "link": "Länk",
+      "linkAddress": "Länkens adress",
+      "linkPlaceholder": "Klistra in adress …",
+      "setLink": "Infoga länk",
+      "removeLink": "Ta bort länk"
+    },
+    "readMore": {
+      "marker": "Läs mer härifrån"
+    },
+    "typography": {
+      "openDoubleQuote": "”",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "’",
+      "closeSingleQuote": "’",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Inläggssida",
+      "inList": "I listan",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Förhandsgranskning av inlägget",
+      "pageFrameTitle": "Förhandsgranskning av sidan",
+      "untitled": "Utan rubrik",
+      "waiting": "Förhandsgranskningen väntar på redigeraren.",
+      "devices": {
+        "phone": "Mobil",
+        "tablet": "Surfplatta",
+        "desktop": "Dator"
+      }
+    },
+    "media": {
+      "allMonths": "Alla månader",
+      "search": "Sök …",
+      "searchLabel": "Sök bilder",
+      "month": "Månad",
+      "reload": "Ladda om",
+      "upload": "Ladda upp",
+      "uploading": "Laddar upp ({current} av {total})",
+      "uploaded": "Bilden har laddats upp | {count} bilder har laddats upp",
+      "uploadFailed": "Uppladdningen misslyckades",
+      "dropHere": "Släpp här för att ladda upp",
+      "needsRepository": "Mediabiblioteket behöver ett repo",
+      "needsRepositoryDescription": "Utan ett inställt repo (NUXT_PUBLIC_EDITOR_REPOSITORY) och en inloggning finns det inget att läsa från eller skriva till.",
+      "loadFailed": "Bilderna kunde inte laddas",
+      "noMatch": "Ingen bild matchar sökningen.",
+      "empty": "Inga bilder än. Dra filer hit för att ladda upp dem.",
+      "details": "Bilddetaljer",
+      "url": "Adress",
+      "copyUrl": "Kopiera adress",
+      "urlCopied": "Adressen har kopierats",
+      "select": "Använd",
+      "whereUsed": "Var används den?",
+      "usedIn": "Används i",
+      "unused": "Används ingenstans",
+      "usageFailed": "Användningen kunde inte fastställas",
+      "askDelete": "Ta bort …",
+      "confirmDelete": "Ta bort bilden permanent?",
+      "confirmDeleteUsed": "Bilden används fortfarande på ett ställe. Där kommer den att saknas när den har tagits bort. | Bilden används fortfarande på {count} ställen. Där kommer den att saknas när den har tagits bort.",
+      "deleted": "Bilden har tagits bort",
+      "deleteFailed": "Borttagningen misslyckades",
+      "picker": {
+        "title": "Välj en bild",
+        "description": "Klicka på en bild och använd den, eller ladda upp en ny."
+      },
+      "errors": {
+        "format": "{name}: Mediabiblioteket tar inte emot det här formatet.",
+        "tooLarge": "{name}: Filen är för stor, {size} (högst {max}).",
+        "convert": "Bilden kan inte konverteras i den här webbläsaren."
+      }
+    },
+    "imageAlt": {
+      "title": "Beskriv bilden",
+      "description": "Beskrivningen läses upp av skärmläsare och visas när bilden inte laddas.",
+      "label": "Beskrivning",
+      "help": "Lämna tomt bara om bilden är ren dekoration.",
+      "insert": "Infoga bild"
+    },
+    "github": {
+      "unreachable": "GitHub kan inte nås.",
+      "queryFailed": "Förfrågan misslyckades"
+    },
+    "commit": {
+      "postCreated": "Inlägget ”{title}” skapat",
+      "postChanged": "Inlägget ”{title}” ändrat",
+      "postDeleted": "Inlägget ”{title}” borttaget",
+      "postFeatured": "Inlägget ”{title}” utvalt",
+      "postUnfeatured": "Inlägget ”{title}” inte längre utvalt",
+      "postPinned": "Inlägget ”{title}” klistrat",
+      "postUnpinned": "Inlägget ”{title}” inte längre klistrat",
+      "pageCreated": "Sidan ”{title}” skapad",
+      "pageChanged": "Sidan ”{title}” ändrad",
+      "pageDeleted": "Sidan ”{title}” borttagen",
+      "boxCreated": "Sidofältswidgeten ”{name}” skapad",
+      "boxChanged": "Sidofältswidgeten ”{name}” ändrad",
+      "boxDeleted": "Sidofältswidgeten ”{name}” borttagen",
+      "sidebarReordered": "Ordningen på sidofältets widgetar ändrad",
+      "settingsChanged": "Inställningar ändrade",
+      "oldFileRemoved": "Gammal fil för ”{title}” borttagen",
+      "imageUploaded": "Bilden {name} uppladdad",
+      "imageDeleted": "Bilden {name} borttagen"
+    }
+  }
+}

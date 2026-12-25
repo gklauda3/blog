@@ -1,0 +1,48 @@
+{
+  "embed": {
+    "playerTitle": "Leitor {provider}",
+    "load": "Carregar {provider}",
+    "privacyNote": "Só então os dados são transmitidos para {provider}.",
+    "openAt": "Abrir em {provider}"
+  },
+  "error": {
+    "pageNotFound": "Página não encontrada",
+    "postNotFound": "Artigo não encontrado"
+  },
+  "list": {
+    "empty": "Nenhum artigo encontrado.",
+    "pageTitle": "Página {page}"
+  },
+  "nav": {
+    "label": "Menu principal",
+    "menu": "Menu",
+    "skipToContent": "Saltar para o conteúdo"
+  },
+  "pager": {
+    "label": "Artigos adjacentes"
+  },
+  "post": {
+    "readMore": "Ler mais »",
+    "categories": "Categorias:",
+    "tags": "Etiquetas:"
+  },
+  "search": {
+    "title": "Pesquisa",
+    "label": "Termo de pesquisa",
+    "placeholder": "Pesquisar",
+    "submit": "Pesquisar"
+  },
+  "sidebar": {
+    "label": "Barra lateral",
+    "showMore": "Mostrar mais"
+  },
+  "slider": {
+    "label": "Artigos em destaque",
+    "pause": "Pausar a apresentação",
+    "play": "Retomar a apresentação"
+  },
+  "term": {
+    "category": "Categoria",
+    "tag": "Etiqueta"
+  }
+}

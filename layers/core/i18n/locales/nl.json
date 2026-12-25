@@ -1,0 +1,48 @@
+{
+  "embed": {
+    "playerTitle": "{provider}-speler",
+    "load": "{provider} laden",
+    "privacyNote": "Pas dan worden gegevens naar {provider} verzonden.",
+    "openAt": "Openen op {provider}"
+  },
+  "error": {
+    "pageNotFound": "Pagina niet gevonden",
+    "postNotFound": "Bericht niet gevonden"
+  },
+  "list": {
+    "empty": "Geen berichten gevonden.",
+    "pageTitle": "Pagina {page}"
+  },
+  "nav": {
+    "label": "Hoofdmenu",
+    "menu": "Menu",
+    "skipToContent": "Naar de inhoud"
+  },
+  "pager": {
+    "label": "Aangrenzende berichten"
+  },
+  "post": {
+    "readMore": "Lees verder »",
+    "categories": "Categorieën:",
+    "tags": "Tags:"
+  },
+  "search": {
+    "title": "Zoeken",
+    "label": "Zoekterm",
+    "placeholder": "Zoeken",
+    "submit": "Zoeken"
+  },
+  "sidebar": {
+    "label": "Zijbalk",
+    "showMore": "Meer tonen"
+  },
+  "slider": {
+    "label": "Uitgelichte berichten",
+    "pause": "Wisselen pauzeren",
+    "play": "Wisselen hervatten"
+  },
+  "term": {
+    "category": "Categorie",
+    "tag": "Tag"
+  }
+}

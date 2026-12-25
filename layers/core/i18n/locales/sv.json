@@ -1,0 +1,48 @@
+{
+  "embed": {
+    "playerTitle": "{provider}-spelare",
+    "load": "Ladda {provider}",
+    "privacyNote": "Först då skickas data till {provider}.",
+    "openAt": "Öppna på {provider}"
+  },
+  "error": {
+    "pageNotFound": "Sidan hittades inte",
+    "postNotFound": "Inlägget hittades inte"
+  },
+  "list": {
+    "empty": "Inga inlägg hittades.",
+    "pageTitle": "Sida {page}"
+  },
+  "nav": {
+    "label": "Huvudmeny",
+    "menu": "Meny",
+    "skipToContent": "Hoppa till innehållet"
+  },
+  "pager": {
+    "label": "Närliggande inlägg"
+  },
+  "post": {
+    "readMore": "Läs mer »",
+    "categories": "Kategorier:",
+    "tags": "Etiketter:"
+  },
+  "search": {
+    "title": "Sök",
+    "label": "Sökord",
+    "placeholder": "Sök",
+    "submit": "Sök"
+  },
+  "sidebar": {
+    "label": "Sidofält",
+    "showMore": "Visa mer"
+  },
+  "slider": {
+    "label": "Utvalda inlägg",
+    "pause": "Pausa bildväxlingen",
+    "play": "Återuppta bildväxlingen"
+  },
+  "term": {
+    "category": "Kategori",
+    "tag": "Etikett"
+  }
+}

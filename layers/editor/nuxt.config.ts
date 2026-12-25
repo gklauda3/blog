@@ -12,7 +12,15 @@ export default defineNuxtConfig({
   i18n: {
     locales: [
       { code: 'en', file: 'en.json' },
-      { code: 'de', file: 'de.json' }
+      { code: 'de', file: 'de.json' },
+      { code: 'fr', file: 'fr.json' },
+      { code: 'it', file: 'it.json' },
+      { code: 'es', file: 'es.json' },
+      { code: 'nl', file: 'nl.json' },
+      { code: 'pl', file: 'pl.json' },
+      { code: 'pt', file: 'pt.json' },
+      { code: 'sv', file: 'sv.json' },
+      { code: 'cs', file: 'cs.json' }
     ]
   },
 

@@ -15,7 +15,8 @@
   },
   "nav": {
     "label": "Hauptmenü",
-    "menu": "Menü"
+    "menu": "Menü",
+    "skipToContent": "Zum Inhalt springen"
   },
   "pager": {
     "label": "Benachbarte Beiträge"
@@ -34,6 +35,11 @@
   "sidebar": {
     "label": "Seitenleiste",
     "showMore": "Mehr anzeigen"
+  },
+  "slider": {
+    "label": "Hervorgehobene Beiträge",
+    "pause": "Wechsel anhalten",
+    "play": "Wechsel fortsetzen"
   },
   "term": {
     "category": "Kategorie",

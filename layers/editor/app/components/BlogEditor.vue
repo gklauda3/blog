@@ -3,8 +3,14 @@ import type { EditorToolbarItem } from '@nuxt/ui'
 import type { Editor } from '@tiptap/vue-3'
 import type { MediaItem } from '../composables/useMediaStore'
 
-// Markdown text of the post. The editor reads and writes Markdown directly.
+// Markdown text of a post, a page or a sidebar box. The editor reads and
+// writes Markdown directly.
 const model = defineModel<string>({ required: true })
+
+const props = defineProps<{
+  // Offers the scissors that set the excerpt marker. Only posts have one.
+  excerptMarker?: boolean
+}>()
 
 const { t } = useI18n()
 const { extensions, starterKit } = useBlogEditorExtensions()
@@ -18,8 +24,17 @@ function pickImage(editor: Editor) {
   pickerOpen.value = true
 }
 
-function insertImage(item: MediaItem) {
-  pickerEditor.value?.chain().focus().setImage({ src: item.url, alt: '' }).run()
+// Between picking and inserting, the description of the image is asked for.
+const altOpen = ref(false)
+const pickedImage = shallowRef<MediaItem>()
+
+function describeImage(item: MediaItem) {
+  pickedImage.value = item
+  altOpen.value = true
+}
+
+function insertImage(item: MediaItem, alt: string) {
+  pickerEditor.value?.chain().focus().setImage({ src: item.url, alt }).run()
 }
 
 const toolbarItems = computed(() => [
@@ -91,10 +106,12 @@ const toolbarItems = computed(() => [
   }, {
     slot: 'image' as const,
     icon: 'i-lucide-image'
-  }, {
-    slot: 'readMore' as const,
-    icon: 'i-lucide-scissors'
-  }]
+  }, ...(props.excerptMarker
+    ? [{
+        slot: 'readMore' as const,
+        icon: 'i-lucide-scissors'
+      }]
+    : [])]
 ] satisfies EditorToolbarItem[][])
 
 // Floating menu on selected text: only what needs a selection.
@@ -154,6 +171,7 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
             color="neutral"
             variant="ghost"
             size="sm"
+            :aria-label="t('editor.toolbar.image')"
             @click="pickImage(editor)"
           />
         </UTooltip>
@@ -167,6 +185,7 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
             variant="ghost"
             size="sm"
             :disabled="editor.isActive('readMore')"
+            :aria-label="t('editor.toolbar.readMore')"
             @click="editor.chain().focus().insertReadMore().run()"
           />
         </UTooltip>
@@ -187,6 +206,11 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
 
   <MediaPicker
     v-model:open="pickerOpen"
-    @select="insertImage"
+    @select="describeImage"
+  />
+  <ImageAltModal
+    v-model:open="altOpen"
+    :item="pickedImage"
+    @insert="insertImage"
   />
 </template>

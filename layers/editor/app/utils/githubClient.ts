@@ -24,6 +24,16 @@ export interface GithubTarget {
 export interface GithubClientMessages {
   unreachable: string
   queryFailed: string
+  changedElsewhere: string
+}
+
+/** One file of a commit over several files. */
+export interface GithubFileChange {
+  // Path from the root of the repository
+  path: string
+  text: string
+  // Checksum of the version the change is based on; `undefined` for a new file.
+  expectedSha?: string
 }
 
 function encodeBase64(text: string): string {
@@ -86,17 +96,20 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
   }
 
   return {
-    /** All files of a folder with their content in one request. If the folder is missing, the list is empty. */
-    async listFiles(target: GithubTarget, dir: string): Promise<Array<{ name: string, text: string }>> {
+    /**
+     * All files of a folder with their content and checksum in one request.
+     * If the folder is missing, the list is empty.
+     */
+    async listFiles(target: GithubTarget, dir: string): Promise<Array<{ name: string, text: string, sha: string }>> {
       const [owner, name] = target.repository.split('/')
       const result = await request<{
-        data?: { repository?: { object?: { entries?: Array<{ name: string, object?: { text?: string | null } }> } | null } }
+        data?: { repository?: { object?: { entries?: Array<{ name: string, oid: string, object?: { text?: string | null } }> } | null } }
         errors?: Array<{ message: string }>
       }>('POST', '/graphql', {
         query: `query($owner: String!, $name: String!, $expression: String!) {
           repository(owner: $owner, name: $name) {
             object(expression: $expression) {
-              ... on Tree { entries { name object { ... on Blob { text } } } }
+              ... on Tree { entries { name oid object { ... on Blob { text } } } }
             }
           }
         }`,
@@ -105,7 +118,7 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
       if (result.errors?.length) throw new GithubError(400, result.errors[0]?.message ?? messages.queryFailed)
       return (result.data?.repository?.object?.entries ?? [])
         .filter(entry => typeof entry.object?.text === 'string')
-        .map(entry => ({ name: entry.name, text: entry.object?.text ?? '' }))
+        .map(entry => ({ name: entry.name, text: entry.object?.text ?? '', sha: entry.oid }))
     },
 
     /** A file with its checksum; `null` if it does not exist. */
@@ -150,6 +163,60 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
     async getBlob(target: GithubTarget, sha: string, type: string): Promise<Blob> {
       const blob = await request<{ content: string }>('GET', `/repos/${target.repository}/git/blobs/${sha}`)
       return new Blob([decodeBase64Bytes(blob.content)], { type })
+    },
+
+    /**
+     * Writes several text files as ONE commit, through the Git data API: a
+     * blob per file, a tree on top of the current one, a commit, then the
+     * branch moves to it. `expectedSha` is the version a change is based on;
+     * if the file is a different one by now, nothing is written (status 409).
+     * The branch only moves forward: a commit that arrived in between makes
+     * GitHub reject the update, and nothing is overwritten. Returns the new
+     * checksum per path.
+     */
+    async commitFiles(target: GithubTarget, changes: GithubFileChange[], message: string): Promise<Map<string, string>> {
+      const repo = `/repos/${target.repository}`
+      const ref = `heads/${encodePath(target.branch)}`
+
+      const attempt = async () => {
+        const head = await request<{ object: { sha: string } }>('GET', `${repo}/git/ref/${ref}`)
+        const parent = await request<{ tree: { sha: string } }>('GET', `${repo}/git/commits/${head.object.sha}`)
+        const current = await request<{ tree: Array<{ path: string, type: string, sha: string }> }>(
+          'GET', `${repo}/git/trees/${parent.tree.sha}?recursive=1`
+        )
+        for (const change of changes) {
+          const existing = current.tree.find(entry => entry.type === 'blob' && entry.path === change.path)
+          if (existing?.sha !== change.expectedSha) throw new GithubError(409, messages.changedElsewhere)
+        }
+
+        const blobs = await Promise.all(changes.map(change =>
+          request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: change.text, encoding: 'utf-8' })
+        ))
+        const tree = await request<{ sha: string }>('POST', `${repo}/git/trees`, {
+          base_tree: parent.tree.sha,
+          tree: changes.map((change, index) => ({ path: change.path, mode: '100644', type: 'blob', sha: blobs[index]?.sha }))
+        })
+        const commit = await request<{ sha: string }>('POST', `${repo}/git/commits`, {
+          message, tree: tree.sha, parents: [head.object.sha]
+        })
+        await request('PATCH', `${repo}/git/refs/${ref}`, { sha: commit.sha, force: false })
+
+        return new Map(changes.map((change, index) => [change.path, blobs[index]?.sha ?? '']))
+      }
+
+      // Shortly after a commit GitHub can still answer a read with the state
+      // before it. That looks exactly like a change made elsewhere (other
+      // checksums, or a branch that cannot be fast-forwarded), so a conflict
+      // is only reported once it survives reading again after a pause.
+      for (const pause of [1500, 3000]) {
+        try {
+          return await attempt()
+        } catch (error) {
+          if (!(error instanceof GithubError) || (error.status !== 409 && error.status !== 422)) throw error
+          await new Promise(resolve => setTimeout(resolve, pause))
+        }
+      }
+      return await attempt()
     },
 
     async deleteFile(target: GithubTarget, path: string, message: string, sha: string): Promise<void> {

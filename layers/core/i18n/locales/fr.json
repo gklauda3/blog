@@ -1,0 +1,48 @@
+{
+  "embed": {
+    "playerTitle": "Lecteur {provider}",
+    "load": "Charger {provider}",
+    "privacyNote": "Les données ne sont transmises à {provider} qu’à ce moment-là.",
+    "openAt": "Ouvrir sur {provider}"
+  },
+  "error": {
+    "pageNotFound": "Page introuvable",
+    "postNotFound": "Article introuvable"
+  },
+  "list": {
+    "empty": "Aucun article trouvé.",
+    "pageTitle": "Page {page}"
+  },
+  "nav": {
+    "label": "Menu principal",
+    "menu": "Menu",
+    "skipToContent": "Aller au contenu"
+  },
+  "pager": {
+    "label": "Articles voisins"
+  },
+  "post": {
+    "readMore": "Lire la suite »",
+    "categories": "Catégories :",
+    "tags": "Mots-clés :"
+  },
+  "search": {
+    "title": "Recherche",
+    "label": "Terme de recherche",
+    "placeholder": "Rechercher",
+    "submit": "Rechercher"
+  },
+  "sidebar": {
+    "label": "Barre latérale",
+    "showMore": "Afficher plus"
+  },
+  "slider": {
+    "label": "Articles à la une",
+    "pause": "Mettre le défilement en pause",
+    "play": "Reprendre le défilement"
+  },
+  "term": {
+    "category": "Catégorie",
+    "tag": "Mot-clé"
+  }
+}

@@ -1,0 +1,401 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Éditeur",
+    "common": {
+      "posts": "Articles",
+      "newPost": "Nouvel article",
+      "mediaLibrary": "Médiathèque",
+      "pages": "Pages",
+      "sidebar": "Barre latérale",
+      "settings": "Réglages",
+      "actions": "Actions",
+      "edit": "Modifier",
+      "preview": "Aperçu",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "unknownError": "Erreur inconnue"
+    },
+    "menu": {
+      "title": "Administration",
+      "label": "Menu d’administration",
+      "description": "Les sections de l’administration, le blog et le compte.",
+      "linksLabel": "Blog",
+      "viewBlog": "Voir le blog",
+      "viewBlogNewTab": "Voir le blog (s’ouvre dans un nouvel onglet)"
+    },
+    "account": {
+      "readOnly": "Lecture seule",
+      "readOnlyHint": "Aucun dépôt configuré (NUXT_PUBLIC_EDITOR_REPOSITORY) : les modifications ne peuvent pas être enregistrées.",
+      "signOut": "Se déconnecter",
+      "signOutAs": "Déconnecter {name}"
+    },
+    "login": {
+      "title": "Connexion",
+      "intro": "L’éditeur enregistre les articles et les images dans le dépôt GitHub {repository}. Toute personne autorisée à y écrire peut se connecter.",
+      "signIn": "Se connecter avec GitHub",
+      "note": "La connexion reste sur le serveur de cet éditeur ; le navigateur ne reçoit jamais de jeton d’accès.",
+      "errors": {
+        "account": "Ce compte GitHub n’est pas autorisé à utiliser l’éditeur.",
+        "permission": "Ce compte GitHub ne peut pas écrire dans {repository}, ou l’application GitHub n’est pas installée pour ce dépôt.",
+        "setup": "La connexion n’est pas encore configurée : l’identifiant client et le secret de l’application GitHub manquent sur le serveur.",
+        "login": "La connexion avec GitHub a échoué. Veuillez réessayer."
+      }
+    },
+    "errors": {
+      "sessionExpired": "La session a expiré. Veuillez vous reconnecter ; d’ici là, vos modifications restent dans cette fenêtre.",
+      "conflict": "Le fichier a été modifié ailleurs entre-temps. Rechargez pour voir la version actuelle.",
+      "forbidden": "Ce compte GitHub ne peut pas écrire dans le dépôt.",
+      "github": "GitHub signale une erreur ({status}) : {message}"
+    },
+    "rows": {
+      "edit": "Modifier « {name} »",
+      "view": "Voir « {name} » sur le blog (s’ouvre dans un nouvel onglet)",
+      "viewHint": "Voir sur le blog (nouvel onglet)",
+      "delete": "Supprimer « {name} »"
+    },
+    "flags": {
+      "featuredLabel": "À la une : « {title} »",
+      "pinnedLabel": "Épinglé : « {title} »",
+      "feature": "Mettre à la une : afficher l’article dans le carrousel en haut de la page d’accueil",
+      "unfeature": "À la une : l’article figure dans le carrousel de la page d’accueil. Cliquez pour l’en retirer.",
+      "pin": "Épingler : garder l’article en haut de la liste",
+      "unpin": "Épinglé : l’article reste en haut de la liste. Cliquez pour le désépingler.",
+      "featuredOn": "« {title} » est maintenant à la une",
+      "featuredOff": "« {title} » n’est plus à la une",
+      "pinnedOn": "« {title} » est maintenant épinglé",
+      "pinnedOff": "« {title} » n’est plus épinglé",
+      "noSliderImage": "Pas d’image pour le carrousel",
+      "noSliderImageHint": "L’article est à la une, mais n’a pas d’image pour le carrousel. Choisissez-en une sous « Détails de l’article »."
+    },
+    "posts": {
+      "caption": "Tous les articles, les plus récents en premier",
+      "search": "Rechercher des articles",
+      "columns": {
+        "flags": "À la une et épinglé"
+      },
+      "loadFailed": "Impossible de charger les articles",
+      "empty": "Aucun article pour l’instant.",
+      "noMatch": "Aucun article ne correspond à la recherche.",
+      "noCategories": "Aucune catégorie",
+      "confirmDeleteTitle": "Supprimer l’article ?",
+      "confirmDelete": "« {title} » sera retiré du dépôt et du blog. Cette action ne peut pas être annulée ici.",
+      "deleted": "Article « {title} » supprimé",
+      "deleteFailed": "Impossible de supprimer l’article"
+    },
+    "post": {
+      "notLoadable": "Impossible de charger l’article",
+      "notFound": "Article introuvable",
+      "unsaved": "non enregistré",
+      "saved": "Enregistré",
+      "savedDescription": "Le site est en cours de reconstruction.",
+      "notSaved": "Non enregistré",
+      "confirmLeave": "Des modifications ne sont pas enregistrées. Quitter quand même ?",
+      "saveHints": {
+        "noRepository": "Aucun dépôt configuré : l’éditeur est en lecture seule.",
+        "clean": "Aucune modification non enregistrée",
+        "commit": "Écrire dans le dépôt sous forme de commit"
+      },
+      "problems": {
+        "title": "Le titre est manquant.",
+        "date": "La date est manquante.",
+        "slug": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des traits d’union.",
+        "postId": "Le numéro de l’article est manquant."
+      },
+      "errors": {
+        "exists": "Un article avec cette date et ce slug existe déjà.",
+        "oldFileNotRemoved": "L’article est enregistré, mais l’ancien fichier {file} n’a pas pu être supprimé. Il figure maintenant deux fois dans le dépôt."
+      },
+      "fields": {
+        "section": "Détails de l’article",
+        "title": "Titre",
+        "date": "Date",
+        "slug": "Slug",
+        "description": "Description courte",
+        "categories": "Catégories",
+        "tags": "Mots-clés",
+        "termsPlaceholder": "Saisir, puis appuyer sur Entrée",
+        "image": "Image d’aperçu",
+        "pickFromLibrary": "Choisir dans la médiathèque",
+        "featuredImage": "Image pour le carrousel",
+        "featuredImageHelp": "Affichée dans le carrousel de la page d’accueil tant que l’article est à la une."
+      },
+      "text": {
+        "label": "Texte",
+        "visual": "Visuel",
+        "source": "Code source",
+        "sourceLabel": "Code source Markdown",
+        "placeholder": "Écrire le texte…"
+      }
+    },
+    "pages": {
+      "new": "Nouvelle page",
+      "caption": "Toutes les pages, par titre",
+      "address": "Adresse",
+      "loadFailed": "Impossible de charger les pages",
+      "empty": "Aucune page pour l’instant.",
+      "confirmDeleteTitle": "Supprimer la page ?",
+      "confirmDelete": "« {title} » sera retirée du dépôt et du blog. Les liens qui y mènent, y compris dans le menu, ne mèneront plus nulle part. Cette action ne peut pas être annulée ici.",
+      "deleted": "Page « {title} » supprimée",
+      "deleteFailed": "Impossible de supprimer la page"
+    },
+    "page": {
+      "notLoadable": "Impossible de charger la page",
+      "notFound": "Page introuvable",
+      "slugHelp": "Modifier le slug change l’adresse de la page. Les liens vers l’ancienne adresse, y compris dans le menu, ne sont pas adaptés.",
+      "problems": {
+        "slug": "Le slug ne peut contenir que des lettres minuscules, des chiffres et des traits d’union.",
+        "reserved": "« {slug} » est une adresse que le site utilise lui-même. Choisissez un autre slug.",
+        "taken": "Une autre page utilise déjà ce slug."
+      },
+      "errors": {
+        "exists": "Une page avec ce slug existe déjà.",
+        "oldFileNotRemoved": "La page est enregistrée, mais l’ancien fichier {file} n’a pas pu être supprimé. Elle figure maintenant deux fois dans le dépôt."
+      }
+    },
+    "sidebar": {
+      "area": "Barre latérale",
+      "areaHelp": "Les widgets dans l’ordre où ils se suivent sur le blog. Pour déplacer un widget, faites-le glisser par sa poignée ou utilisez les flèches ; le nouvel ordre ne s’applique qu’une fois enregistré.",
+      "available": "Widgets disponibles",
+      "availableHelp": "Un nouveau widget est placé à la fin de la barre latérale et s’ouvre pour être modifié.",
+      "add": "Ajouter",
+      "addLabel": "Ajouter le widget « {name} »",
+      "addHint": "Ajouter à la fin de la barre latérale",
+      "added": "Widget « {name} » ajouté en position {position}. Il n’est pas encore enregistré.",
+      "empty": "La barre latérale ne contient encore aucun widget. Ajoutez-en un depuis les widgets disponibles.",
+      "loadFailed": "Impossible de charger les widgets",
+      "hidden": "Masqué",
+      "notSavedYet": "pas encore enregistré",
+      "dragHint": "Faire glisser pour déplacer",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "moveUpLabel": "Monter « {name} »",
+      "moveDownLabel": "Descendre « {name} »",
+      "moved": "« {name} » déplacé en position {position} sur {total}. L’ordre n’est pas encore enregistré.",
+      "orderUnsaved": "Ordre non enregistré",
+      "saveOrder": "Enregistrer l’ordre",
+      "resetOrder": "Réinitialiser l’ordre",
+      "orderClean": "L’ordre n’a pas changé",
+      "orderCommit": "Écrire le nouvel ordre dans le dépôt en un seul commit",
+      "orderSaved": "Ordre enregistré",
+      "orderNotSaved": "Ordre non enregistré",
+      "orderReset": "L’ordre est de nouveau celui qui est enregistré.",
+      "saved": "Widget « {name} » enregistré",
+      "done": "Terminé",
+      "discard": "Abandonner",
+      "discardHint": "Retirer ce widget ; il n’a pas encore été enregistré",
+      "discarded": "Widget « {name} » abandonné.",
+      "deleteHint": "Retirer le widget de la barre latérale",
+      "confirmDeleteTitle": "Supprimer le widget ?",
+      "confirmDelete": "« {name} » sera retiré du dépôt et de la barre latérale du blog. Cette action ne peut pas être annulée ici.",
+      "deleted": "Widget « {name} » supprimé",
+      "deleteFailed": "Impossible de supprimer le widget",
+      "fields": {
+        "heading": "Titre",
+        "headingHelp": "Barre de titre du widget. Vide : le widget n’en a pas.",
+        "url": "Adresse de la vidéo ou de l’enregistrement",
+        "urlPlayer": "Affiché sous forme de lecteur {provider}, chargé seulement après un clic.",
+        "urlLinkOnly": "{provider} ne peut pas être intégré ; le widget renverra vers l’adresse.",
+        "visible": "Visible",
+        "visibleDescription": "Désactivé, le widget reste dans le dépôt mais n’est pas affiché sur le blog."
+      },
+      "problems": {
+        "url": "L’adresse doit commencer par http:// ou https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Contenu libre",
+          "description": "Vos propres textes, images et liens."
+        },
+        "embed": {
+          "label": "Vidéo ou audio",
+          "description": "Un lecteur pour une vidéo ou un enregistrement, avec du texte en dessous."
+        },
+        "channels": {
+          "label": "Canaux",
+          "description": "Les icônes des canaux définis dans les réglages."
+        },
+        "search": {
+          "label": "Recherche",
+          "description": "Un champ de recherche pour les articles."
+        },
+        "recent": {
+          "label": "Articles récents",
+          "description": "Des liens vers les articles les plus récents."
+        },
+        "categories": {
+          "label": "Catégories",
+          "description": "Toutes les catégories avec leur nombre d’articles."
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Impossible de charger les réglages",
+      "general": "Général",
+      "fields": {
+        "title": "Titre du blog",
+        "tagline": "Slogan",
+        "taglineHelp": "Une courte ligne qui accompagne le titre.",
+        "headerImage": "Image d’en-tête",
+        "postsPerPage": "Articles par page",
+        "postsPerPageHelp": "Nombre d’articles affichés sur la page d’accueil et sur chaque page suivante de la liste.",
+        "footer": "Pied de page",
+        "footerHelp": "Texte en bas de chaque page.",
+        "label": "Libellé",
+        "icon": "Icône",
+        "target": "Cible"
+      },
+      "menu": {
+        "title": "Menu",
+        "help": "Les éléments du menu principal, dans leur ordre. Une cible est une adresse sur le blog, par exemple /about, ou une adresse complète.",
+        "add": "Ajouter un élément de menu",
+        "empty": "Le menu ne contient aucun élément.",
+        "row": "Élément de menu {position}",
+        "rowNamed": "Élément de menu {position} : {label}"
+      },
+      "channels": {
+        "title": "Canaux",
+        "help": "Les autres endroits où l’on peut trouver le blog. Le widget « Canaux » de la barre latérale les affiche sous forme d’icônes.",
+        "add": "Ajouter un canal",
+        "empty": "Aucun canal pour l’instant.",
+        "row": "Canal {position}",
+        "rowNamed": "Canal {position} : {label}",
+        "iconHelp": "Une icône est un nom Iconify tel que i-simple-icons-mastodon ou i-lucide-rss. Le champ affiche l’icône dès que le nom est reconnu."
+      },
+      "problems": {
+        "required": "Ce champ est obligatoire.",
+        "postsPerPage": "Saisissez un nombre entier à partir de 1.",
+        "icon": "Un nom d’icône ressemble à i-simple-icons-mastodon.",
+        "summary": "Un champ demande encore votre attention. | {count} champs demandent encore votre attention."
+      }
+    },
+    "rowList": {
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "remove": "Retirer",
+      "moveUpLabel": "Monter {name}",
+      "moveDownLabel": "Descendre {name}",
+      "removeLabel": "Retirer {name}",
+      "added": "Élément ajouté en position {position}.",
+      "removed": "{name} retiré.",
+      "moved": "{name} déplacé en position {position} sur {total}."
+    },
+    "toolbar": {
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "blockFormat": "Format de paragraphe",
+      "paragraph": "Paragraphe",
+      "heading": "Titre",
+      "subheading": "Sous-titre",
+      "bold": "Gras",
+      "italic": "Italique",
+      "strike": "Barré",
+      "bulletList": "Liste à puces",
+      "orderedList": "Liste numérotée",
+      "blockquote": "Citation",
+      "horizontalRule": "Séparateur",
+      "image": "Image de la médiathèque",
+      "readMore": "Limite de l’extrait : la page d’accueil affiche l’article jusqu’ici",
+      "link": "Lien",
+      "linkAddress": "Adresse du lien",
+      "linkPlaceholder": "Coller l’adresse…",
+      "setLink": "Insérer le lien",
+      "removeLink": "Retirer le lien"
+    },
+    "readMore": {
+      "marker": "Lire la suite à partir d’ici"
+    },
+    "typography": {
+      "openDoubleQuote": "« ",
+      "closeDoubleQuote": " »",
+      "openSingleQuote": "“",
+      "closeSingleQuote": "”",
+      "emDash": "—"
+    },
+    "preview": {
+      "postPage": "Page de l’article",
+      "inList": "Dans la liste",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Aperçu de l’article",
+      "pageFrameTitle": "Aperçu de la page",
+      "untitled": "Sans titre",
+      "waiting": "L’aperçu attend l’éditeur.",
+      "devices": {
+        "phone": "Téléphone",
+        "tablet": "Tablette",
+        "desktop": "Ordinateur"
+      }
+    },
+    "media": {
+      "allMonths": "Tous les mois",
+      "search": "Rechercher…",
+      "searchLabel": "Rechercher des images",
+      "month": "Mois",
+      "reload": "Recharger",
+      "upload": "Téléverser",
+      "uploading": "Téléversement ({current} sur {total})",
+      "uploaded": "Image téléversée | {count} images téléversées",
+      "uploadFailed": "Échec du téléversement",
+      "dropHere": "Déposer ici pour téléverser",
+      "needsRepository": "La médiathèque a besoin d’un dépôt",
+      "needsRepositoryDescription": "Sans dépôt configuré (NUXT_PUBLIC_EDITOR_REPOSITORY) et sans connexion, elle n’a rien à lire ni nulle part où écrire.",
+      "loadFailed": "Impossible de charger les images",
+      "noMatch": "Aucune image ne correspond à la recherche.",
+      "empty": "Aucune image pour l’instant. Faites glisser des fichiers ici pour les téléverser.",
+      "details": "Détails de l’image",
+      "url": "Adresse",
+      "copyUrl": "Copier l’adresse",
+      "urlCopied": "Adresse copiée",
+      "select": "Utiliser",
+      "whereUsed": "Où est-elle utilisée ?",
+      "usedIn": "Utilisée dans",
+      "unused": "Utilisée nulle part",
+      "usageFailed": "Impossible de déterminer l’utilisation",
+      "askDelete": "Supprimer…",
+      "confirmDelete": "Supprimer définitivement l’image ?",
+      "confirmDeleteUsed": "L’image est encore utilisée à un endroit. Elle y manquera après la suppression. | L’image est encore utilisée à {count} endroits. Elle y manquera après la suppression.",
+      "deleted": "Image supprimée",
+      "deleteFailed": "Échec de la suppression",
+      "picker": {
+        "title": "Choisir une image",
+        "description": "Cliquez sur une image pour l’utiliser, ou téléversez-en une nouvelle."
+      },
+      "errors": {
+        "format": "{name} : la médiathèque n’accepte pas ce format.",
+        "tooLarge": "{name} : avec {size}, le fichier est trop volumineux ({max} au maximum).",
+        "convert": "L’image ne peut pas être convertie dans ce navigateur."
+      }
+    },
+    "imageAlt": {
+      "title": "Décrire l’image",
+      "description": "La description est lue par les lecteurs d’écran et s’affiche lorsque l’image ne se charge pas.",
+      "label": "Description",
+      "help": "À laisser vide uniquement si l’image est purement décorative.",
+      "insert": "Insérer l’image"
+    },
+    "github": {
+      "unreachable": "GitHub est injoignable.",
+      "queryFailed": "Échec de la requête"
+    },
+    "commit": {
+      "postCreated": "Article « {title} » créé",
+      "postChanged": "Article « {title} » modifié",
+      "postDeleted": "Article « {title} » supprimé",
+      "postFeatured": "Article « {title} » mis à la une",
+      "postUnfeatured": "Article « {title} » retiré de la une",
+      "postPinned": "Article « {title} » épinglé",
+      "postUnpinned": "Article « {title} » désépinglé",
+      "pageCreated": "Page « {title} » créée",
+      "pageChanged": "Page « {title} » modifiée",
+      "pageDeleted": "Page « {title} » supprimée",
+      "boxCreated": "Widget « {name} » de la barre latérale créé",
+      "boxChanged": "Widget « {name} » de la barre latérale modifié",
+      "boxDeleted": "Widget « {name} » de la barre latérale supprimé",
+      "sidebarReordered": "Ordre des widgets de la barre latérale modifié",
+      "settingsChanged": "Réglages modifiés",
+      "oldFileRemoved": "Ancien fichier de « {title} » supprimé",
+      "imageUploaded": "Image {name} téléversée",
+      "imageDeleted": "Image {name} supprimée"
+    }
+  }
+}

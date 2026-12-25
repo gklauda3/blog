@@ -192,6 +192,7 @@ async function copyUrl() {
           v-model="search"
           icon="i-lucide-search"
           :placeholder="t('editor.media.search')"
+          :aria-label="t('editor.media.searchLabel')"
           size="sm"
           class="min-w-40 flex-1"
         />
@@ -268,6 +269,7 @@ async function copyUrl() {
               class="block w-full overflow-hidden rounded-md border bg-elevated outline-primary focus-visible:outline-2"
               :class="selected?.path === item.path ? 'border-primary ring-2 ring-primary' : 'border-default hover:border-accented'"
               :title="item.name"
+              :aria-pressed="selected?.path === item.path"
               data-media-thumb
               @click="selected = item"
               @dblclick="selectable && emit('select', item)"

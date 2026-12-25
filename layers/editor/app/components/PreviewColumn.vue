@@ -1,7 +1,9 @@
 <script setup lang="ts">
-// Right column of the editor: the post in the blog layout, in a selectable width.
-defineProps<{
-  draft: PostDraft
+// Right column of the editor: the post or the page in the blog layout, in a
+// selectable width.
+const props = defineProps<{
+  // A post draft or a page draft; a post can also be shown as a list entry.
+  subject: { kind: 'post', draft: PostDraft } | { kind: 'page', draft: PageDraft }
   // While the column border is being dragged, the iframe must not catch the mouse.
   inert?: boolean
 }>()
@@ -9,6 +11,10 @@ defineProps<{
 const { t } = useI18n()
 
 const view = ref<PreviewView>('post')
+
+const content = computed<PreviewContent>(() => props.subject.kind === 'post'
+  ? { kind: 'post', view: view.value, draft: props.subject.draft }
+  : { kind: 'page', draft: props.subject.draft })
 
 const DEVICES = [
   { key: 'phone', icon: 'i-lucide-smartphone', width: 375 },
@@ -32,10 +38,14 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
     :aria-label="t('editor.common.preview')"
   >
     <div class="flex flex-wrap items-center gap-2 border-b border-default bg-default px-3 py-2">
-      <UFieldGroup size="xs">
+      <UFieldGroup
+        v-if="subject.kind === 'post'"
+        size="xs"
+      >
         <UButton
           color="neutral"
           :variant="view === 'post' ? 'solid' : 'outline'"
+          :aria-pressed="view === 'post'"
           @click="view = 'post'"
         >
           {{ t('editor.preview.postPage') }}
@@ -43,6 +53,7 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
         <UButton
           color="neutral"
           :variant="view === 'list' ? 'solid' : 'outline'"
+          :aria-pressed="view === 'list'"
           @click="view = 'list'"
         >
           {{ t('editor.preview.inList') }}
@@ -62,7 +73,8 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
             color="neutral"
             :variant="device === entry.key ? 'solid' : 'outline'"
             :icon="entry.icon"
-            :aria-label="deviceLabels[entry.key]"
+            :aria-label="t('editor.preview.deviceWidth', { label: deviceLabels[entry.key], width: entry.width })"
+            :aria-pressed="device === entry.key"
             @click="device = entry.key"
           />
         </UTooltip>
@@ -71,8 +83,7 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
 
     <div class="min-h-0 flex-1 p-3">
       <PreviewFrame
-        :draft="draft"
-        :view="view"
+        :content="content"
         :width="deviceWidth"
         :class="{ 'pointer-events-none': inert }"
       />
