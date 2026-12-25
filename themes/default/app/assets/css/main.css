@@ -146,10 +146,3 @@
 .prose-compact p {
   margin-bottom: 0.4em;
 }
-
-/* The accent of the interface parts (search window, focus rings) follows
-   the colour of links and headings instead of the green of Nuxt UI. */
-:root,
-.dark {
-  --ui-primary: var(--color-link);
-}
