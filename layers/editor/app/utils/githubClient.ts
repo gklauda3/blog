@@ -32,6 +32,8 @@ export interface GithubFileChange {
   // Path from the root of the repository
   path: string
   text: string
+  // `base64` for a file that is not text (an image); `text` then holds it encoded.
+  encoding?: 'utf-8' | 'base64'
   // Checksum of the version the change is based on; `undefined` for a new file.
   expectedSha?: string
 }
@@ -256,7 +258,7 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
         }
 
         const blobs = await Promise.all(changes.map(change =>
-          request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: change.text, encoding: 'utf-8' })
+          request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: change.text, encoding: change.encoding ?? 'utf-8' })
         ))
         const tree = await request<{ sha: string }>('POST', `${repo}/git/trees`, {
           base_tree: parent.tree.sha,

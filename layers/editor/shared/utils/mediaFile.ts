@@ -34,9 +34,7 @@ export type MediaKind = 'image' | 'audio' | 'file'
 export const MEDIA_ACCEPT = [...Object.keys(EXTENSION_BY_TYPE), ...Object.keys(FILE_TYPES).map(extension => `.${extension}`)].join(',')
 
 /** Largest file the media library accepts (after downscaling). */
-export const MEDIA_MAX_BYTES = 2 * 1024 * 1024
-
-/** Largest file it accepts when the image is kept as it is (print templates, maps), and for documents. */
+/** Largest image and largest document it accepts. */
 export const MEDIA_MAX_ORIGINAL_BYTES = 10 * 1024 * 1024
 
 /** Largest audio file it accepts. */

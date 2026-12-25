@@ -124,11 +124,11 @@ export const useMediaStore = createGlobalState(() => {
   }
 
   /**
-   * Uploads images, one after the other: each is a commit of its own.
-   * `limit` scales an image down to the largest edge and converts it to AVIF;
-   * without it the file is stored as it is, up to a higher size limit.
+   * Uploads files, one after the other: each is a commit of its own, an
+   * image together with its narrower versions. An image becomes an AVIF of
+   * its own size; `keepOriginal` stores the file itself as it is.
    */
-  async function upload(files: File[], options: { limit: boolean }, onProgress?: (done: number, total: number) => void): Promise<MediaItem[]> {
+  async function upload(files: File[], options: { keepOriginal: boolean }, onProgress?: (done: number, total: number) => void): Promise<MediaItem[]> {
     await load()
     const api = client()
     const dir = uploadDir(new Date())
@@ -142,10 +142,8 @@ export const useMediaStore = createGlobalState(() => {
       // Only images are converted; a document or an audio file stays as it is.
       const prepared = kind === 'image'
         ? await prepareImage(file, { convert: t('editor.media.errors.convert') }, options)
-        : { blob: file as Blob, type: mediaType(file.name) }
-      const maxBytes = kind === 'audio'
-        ? MEDIA_MAX_AUDIO_BYTES
-        : kind === 'image' && options.limit ? MEDIA_MAX_BYTES : MEDIA_MAX_ORIGINAL_BYTES
+        : { blob: file as Blob, type: mediaType(file.name), steps: [] }
+      const maxBytes = kind === 'audio' ? MEDIA_MAX_AUDIO_BYTES : MEDIA_MAX_ORIGINAL_BYTES
       if (prepared.blob.size > maxBytes) {
         throw new Error(t('editor.media.errors.tooLarge', {
           name: file.name,
@@ -160,7 +158,22 @@ export const useMediaStore = createGlobalState(() => {
         candidate => items.value.some(item => item.path === `${dir}/${candidate}`)
       )
       const path = `${dir}/${name}`
-      const sha = await api.putBase64(target.value, `${publicDir}/${path}`, await blobToBase64(prepared.blob), blogText(kind === 'image' ? 'editor.commit.imageUploaded' : 'editor.commit.fileUploaded', { name }))
+      const message = blogText(kind === 'image' ? 'editor.commit.imageUploaded' : 'editor.commit.fileUploaded', { name })
+      let sha: string
+      if (prepared.steps.length) {
+        // The image and its narrower versions arrive together or not at all.
+        const base = withoutExtension(path)
+        const versions = prepared.steps.map(step => ({ path: `${base}.${step.width}.avif`, blob: step.blob }))
+        const shas = await api.commitFiles(target.value, await Promise.all([{ path, blob: prepared.blob }, ...versions].map(async entry => ({
+          path: `${publicDir}/${entry.path}`,
+          text: await blobToBase64(entry.blob),
+          encoding: 'base64' as const
+        }))), message)
+        sha = shas.get(`${publicDir}/${path}`) ?? ''
+        steps.set(base, versions.map(version => ({ path: version.path, sha: shas.get(`${publicDir}/${version.path}`) ?? '' })))
+      } else {
+        sha = await api.putBase64(target.value, `${publicDir}/${path}`, await blobToBase64(prepared.blob), message)
+      }
 
       const item: MediaItem = { path, url: `/${path}`, name, sha, size: prepared.blob.size, type: prepared.type, kind, month: mediaMonth(path) }
       // The image is visible at once, without fetching it from the repository again.

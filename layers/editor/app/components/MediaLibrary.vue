@@ -108,9 +108,10 @@ onMounted(() => reload())
 const fileInput = ref<HTMLInputElement>()
 const uploading = ref<{ current: number, total: number }>()
 const dropActive = ref(false)
-// Recommended and preselected: only a file meant for download in its own
-// size (a print template, a map) should be stored as it is.
-const limitSize = ref(true)
+// Off by default: an image becomes an AVIF of its own size. Only a file
+// meant for download in its own format (a print template, a map) or an icon
+// that has to stay a PNG should be stored as it is.
+const keepOriginal = ref(false)
 
 async function upload(files: File[]) {
   // What the media library does not know is passed on too: the upload names the file it refuses.
@@ -118,7 +119,7 @@ async function upload(files: File[]) {
   if (!images.length || uploading.value) return
   uploading.value = { current: 0, total: images.length }
   try {
-    const added = await media.upload(images, { limit: limitSize.value }, (done, total) => {
+    const added = await media.upload(images, { keepOriginal: keepOriginal.value }, (done, total) => {
       uploading.value = { current: Math.min(done + 1, total), total }
     })
     month.value = ALL_MONTHS
@@ -363,23 +364,11 @@ async function copyUrl() {
           {{ t('editor.media.cleanup.start') }}
         </UButton>
         <UCheckbox
-          v-model="limitSize"
-          :label="t('editor.media.limit', { size: MEDIA_MAX_EDGE })"
-          :description="t('editor.media.limitHelp')"
+          v-model="keepOriginal"
+          :label="t('editor.media.keepOriginal')"
+          :description="t('editor.media.keepOriginalHelp')"
           :disabled="Boolean(uploading)"
-        >
-          <template #label>
-            {{ t('editor.media.limit', { size: MEDIA_MAX_EDGE }) }}
-            <UBadge
-              color="neutral"
-              variant="subtle"
-              size="sm"
-              class="ms-1"
-            >
-              {{ t('editor.media.recommended') }}
-            </UBadge>
-          </template>
-        </UCheckbox>
+        />
         <UButton
           icon="i-lucide-upload"
           size="sm"

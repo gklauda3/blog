@@ -150,7 +150,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         <UFormField
           name="icon"
           :label="t('editor.settings.fields.siteIcon')"
-          :help="t('editor.settings.fields.siteIconHelp', { size: MEDIA_MAX_EDGE })"
+          :help="t('editor.settings.fields.siteIconHelp')"
         >
           <MediaField v-model="draft.icon" />
         </UFormField>
