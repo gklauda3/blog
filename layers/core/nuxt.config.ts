@@ -47,5 +47,17 @@ export default defineNuxtConfig({
   // stops answering during start-up.
   ignore: ['dist', 'dist/**'],
 
+  // The server adds imports for the functions of `shared/utils` to every
+  // file that uses one of them, and that includes the bundled files of the
+  // app in the build folder, which already carry these functions: the build
+  // then fails with "symbol has already been declared". The build folder is
+  // only spared this where it lies under `node_modules`, which a freshly
+  // copied site (a build at a host) does not have yet.
+  nitro: {
+    imports: {
+      exclude: [/[\\/]\.nuxt[\\/]/]
+    }
+  },
+
   compatibilityDate: '2026-01-01'
 })
