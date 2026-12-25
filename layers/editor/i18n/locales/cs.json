@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Zvýrazněné a připnuté"
       },
+      "loading": "Načítání příspěvků …",
       "loadFailed": "Příspěvky se nepodařilo načíst",
       "empty": "Zatím žádné příspěvky.",
       "noMatch": "Hledání neodpovídá žádný příspěvek.",

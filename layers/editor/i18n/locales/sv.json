@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Utvalda och klistrade"
       },
+      "loading": "Inlägg läses in …",
       "loadFailed": "Inläggen kunde inte laddas",
       "empty": "Inga inlägg än.",
       "noMatch": "Inget inlägg matchar sökningen.",

@@ -13,8 +13,7 @@ const isNew = stemParam === 'new'
 const { data: loaded, error: loadError } = await useAsyncData(`admin-post-${stemParam}`, async () => {
   if (!isNew) return { post: await store.loadPost(stemParam), nextPostId: 0 }
   // A new post gets the next free number.
-  const posts = await store.listPosts()
-  return { post: null, nextPostId: Math.max(0, ...posts.map(post => post.postId)) + 1 }
+  return { post: null, nextPostId: await store.nextPostId() }
 })
 
 if (loadError.value) {

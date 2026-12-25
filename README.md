@@ -149,7 +149,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 | Address | Area |
 |---|---|
-| `/admin` | Posts: table of all posts |
+| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search looks through titles and categories as this instance was built with them, plus the posts added since. |
 | `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
 | `/admin/categories` | the tree of the categories |
 | `/admin/media` | media library |

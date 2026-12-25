@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Hervorgehoben und angeheftet"
       },
+      "loading": "Beiträge werden geladen …",
       "loadFailed": "Die Beiträge ließen sich nicht laden",
       "empty": "Noch keine Beiträge.",
       "noMatch": "Kein Beitrag passt zur Suche.",

@@ -75,6 +75,7 @@
       "columns": {
         "flags": "À la une et épinglé"
       },
+      "loading": "Chargement des articles …",
       "loadFailed": "Impossible de charger les articles",
       "empty": "Aucun article pour l’instant.",
       "noMatch": "Aucun article ne correspond à la recherche.",

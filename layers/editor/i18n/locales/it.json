@@ -75,6 +75,7 @@
       "columns": {
         "flags": "In primo piano e fissato in alto"
       },
+      "loading": "Caricamento degli articoli …",
       "loadFailed": "Impossibile caricare gli articoli",
       "empty": "Ancora nessun articolo.",
       "noMatch": "Nessun articolo corrisponde alla ricerca.",

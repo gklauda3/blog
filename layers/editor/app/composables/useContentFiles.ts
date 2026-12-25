@@ -8,6 +8,9 @@ export interface StoredFile {
   sha: string
 }
 
+/** A file of the content folder as a list names it: without its content. */
+export type FileName = Pick<StoredFile, 'stem' | 'sha'>
+
 /** What `write` needs besides the content: the commit messages and the texts of its own errors. */
 export interface FileWriteTexts {
   // Commit message for a new file
@@ -74,6 +77,20 @@ export function useContentFiles(dir: string) {
       .map(file => ({ stem: file.name.slice(0, -3), raw: file.text, sha: file.sha }))
   }
 
+  /** The files of the folder without their content: one request, however many there are. */
+  async function names(): Promise<FileName[]> {
+    const files = await client().listNames(target.value, root)
+    return files
+      .filter(file => file.name.endsWith('.md'))
+      .map(file => ({ stem: file.name.slice(0, -3), sha: file.sha }))
+  }
+
+  /** The content of the files named, as `names` gives them. */
+  async function read(entries: FileName[]): Promise<StoredFile[]> {
+    const files = await client().readFiles(target.value, entries.map(entry => ({ name: `${entry.stem}.md`, sha: entry.sha })))
+    return files.map(file => ({ stem: file.name.slice(0, -3), raw: file.text, sha: file.sha }))
+  }
+
   /** `null` if the file does not exist. */
   async function load(stem: string): Promise<StoredFile | null> {
     const file = await client().getFile(target.value, filePath(stem))
@@ -124,5 +141,5 @@ export function useContentFiles(dir: string) {
     await guard(() => client().deleteFile(target.value, filePath(stored.stem), message, stored.sha))
   }
 
-  return { canSave, filePath, list, load, write, update, remove, guard }
+  return { canSave, filePath, list, names, read, load, write, update, remove, guard }
 }

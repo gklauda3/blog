@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Featured and pinned"
       },
+      "loading": "Loading posts …",
       "loadFailed": "The posts could not be loaded",
       "empty": "No posts yet.",
       "noMatch": "No post matches the search.",

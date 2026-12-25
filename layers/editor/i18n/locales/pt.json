@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Em destaque e fixo"
       },
+      "loading": "A carregar artigos …",
       "loadFailed": "Não foi possível carregar os artigos",
       "empty": "Ainda não há artigos.",
       "noMatch": "Nenhum artigo corresponde à pesquisa.",

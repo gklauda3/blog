@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Uitgelicht en vastgezet"
       },
+      "loading": "Berichten worden geladen …",
       "loadFailed": "De berichten konden niet worden geladen",
       "empty": "Nog geen berichten.",
       "noMatch": "Geen bericht komt overeen met de zoekopdracht.",

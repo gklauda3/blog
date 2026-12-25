@@ -1,4 +1,4 @@
-import type { StoredFile } from './useContentFiles'
+import type { FileName, StoredFile } from './useContentFiles'
 
 export interface PostSummary {
   // File name without extension: `2026-08-19-my-post`
@@ -14,6 +14,9 @@ export interface PostSummary {
   // the post without loading it again.
   stored: StoredFile
 }
+
+/** A post as the list of all posts names it: without its content. */
+export type PostEntry = FileName
 
 /** A loaded post together with what saving needs to know about the file. */
 export type StoredPost = StoredFile
@@ -68,6 +71,79 @@ export function usePostStore() {
     }
 
     return (await files.list()).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
+  }
+
+  const stemOf = (collectionStem: string) => collectionStem.replace(`${POSTS_DIR}/`, '')
+
+  /**
+   * All posts by name only, newest first: the file name begins with the date.
+   * One request, however many posts there are; the list reads the content of
+   * the page it shows with `loadSummaries`.
+   */
+  async function listEntries(): Promise<PostEntry[]> {
+    const entries = files.canSave.value
+      ? await files.names()
+      : (await queryCollection('posts').select('stem').all()).map(post => ({ stem: stemOf(post.stem), sha: '' }))
+    return entries.sort((a, b) => b.stem.localeCompare(a.stem))
+  }
+
+  /** The posts behind some entries of `listEntries`. */
+  async function loadSummaries(entries: PostEntry[]): Promise<PostSummary[]> {
+    if (!entries.length) return []
+    if (files.canSave.value) {
+      return (await files.read(entries)).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
+    }
+    const posts = await queryCollection('posts')
+      .where('stem', 'IN', entries.map(entry => `${POSTS_DIR}/${entry.stem}`))
+      .select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft')
+      .all()
+    return posts.map((post) => {
+      const stem = stemOf(post.stem)
+      return {
+        stem,
+        postId: post.postId,
+        title: post.title ?? '',
+        date: post.date,
+        categories: [...post.categories],
+        pinned: post.pinned,
+        featured: post.featured,
+        isDraft: post.draft,
+        stored: { stem, raw: '', sha: '' }
+      }
+    })
+  }
+
+  /**
+   * What the search of the list looks through, by file name: title and
+   * categories. The build of this instance knows them for every post it was
+   * built with, without a request; only posts added since are read from the
+   * repository. A title changed since the build is found by its old wording
+   * until the next build.
+   */
+  async function searchTexts(entries: PostEntry[]): Promise<Map<string, string>> {
+    const built = await queryCollection('posts').select('stem', 'title', 'categories').all()
+    const texts = new Map(built.map(post => [stemOf(post.stem), [post.title ?? '', ...post.categories].join('\n')]))
+    if (files.canSave.value) {
+      for (const post of await loadSummaries(entries.filter(entry => !texts.has(entry.stem)))) {
+        texts.set(post.stem, [post.title, ...post.categories].join('\n'))
+      }
+    }
+    return texts
+  }
+
+  /**
+   * The next free number for a new post. The build knows the numbers of the
+   * posts it was built with; the ones added since are read.
+   */
+  async function nextPostId(): Promise<number> {
+    const built = await queryCollection('posts').select('stem', 'postId').all()
+    const ids = built.map(post => post.postId)
+    if (files.canSave.value) {
+      const known = new Set(built.map(post => stemOf(post.stem)))
+      const added = (await files.names()).filter(entry => !known.has(entry.stem))
+      ids.push(...(await loadSummaries(added)).map(post => post.postId))
+    }
+    return Math.max(0, ...ids) + 1
   }
 
   /** `null` if the post does not exist. */
@@ -135,5 +211,5 @@ export function usePostStore() {
     await files.remove(stored, blogText('editor.commit.postDeleted', { title }))
   }
 
-  return { canSave: files.canSave, listPosts, loadPost, savePost, setFlag, deletePost }
+  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchTexts, nextPostId, loadPost, savePost, setFlag, deletePost }
 }

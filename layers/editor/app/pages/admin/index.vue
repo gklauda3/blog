@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
-import type { PostFlag, PostSummary } from '../../composables/usePostStore'
+import type { PostEntry, PostFlag, PostSummary } from '../../composables/usePostStore'
 
 definePageMeta({ layout: 'admin' })
 
@@ -9,18 +9,70 @@ const language = useInterfaceLanguage()
 const toast = useToast()
 
 const store = usePostStore()
-const { data: loaded, error } = await useAsyncData('admin-posts', () => store.listPosts())
+// The names of all posts come in one request and without waiting for it:
+// the page is there at once. The content is read for the page shown only;
+// a blog with a thousand posts would otherwise load for a minute.
+const PAGE_SIZE = 25
+const { data: entries, error: listError, status } = useLazyAsyncData('admin-post-entries', () => store.listEntries(), { default: () => [] as PostEntry[] })
 
-// The list lives here after loading: the star, the pin and deleting change it in place.
-const posts = ref<PostSummary[]>(loaded.value ?? [])
+// What has been read so far, by file name: the star, the pin and deleting change it in place.
+const posts = reactive(new Map<string, PostSummary>())
 
 const search = ref('')
-const visible = computed(() => {
-  const term = search.value.trim().toLocaleLowerCase(language.value)
-  const matches = (text: string) => text.toLocaleLowerCase(language.value).includes(term)
-  // Newest first, as "All posts" in WordPress; a pinned post keeps its place by date here.
-  return sortByDate(posts.value).filter(post => !term || matches(post.title) || post.categories.some(matches))
+const page = ref(1)
+const term = computed(() => search.value.trim().toLocaleLowerCase(language.value))
+
+// Titles and categories of all posts, fetched with the first search.
+const searchTexts = shallowRef<Map<string, string>>()
+const searchError = ref<Error>()
+watch(term, async (value) => {
+  page.value = 1
+  if (!value || searchTexts.value) return
+  try {
+    searchTexts.value = await store.searchTexts(entries.value)
+  } catch (error) {
+    searchError.value = error instanceof Error ? error : new Error(String(error))
+  }
 })
+
+const matching = computed(() => {
+  if (!term.value) return entries.value
+  const texts = searchTexts.value
+  if (!texts) return []
+  const matches = (text: string) => text.toLocaleLowerCase(language.value).includes(term.value)
+  return entries.value.filter((entry) => {
+    const read = posts.get(entry.stem)
+    return matches(read ? [read.title, ...read.categories].join('\n') : texts.get(entry.stem) ?? '') || entry.stem.includes(term.value)
+  })
+})
+const pageEntries = computed(() => matching.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+
+const reading = ref(false)
+const readError = ref<Error>()
+let readRun = 0
+watch(pageEntries, async (shown) => {
+  const missing = shown.filter(entry => !posts.has(entry.stem))
+  const run = ++readRun
+  if (!missing.length) {
+    reading.value = false
+    return
+  }
+  reading.value = true
+  try {
+    for (const post of await store.loadSummaries(missing)) posts.set(post.stem, post)
+    readError.value = undefined
+  } catch (error) {
+    readError.value = error instanceof Error ? error : new Error(String(error))
+  } finally {
+    if (run === readRun) reading.value = false
+  }
+}, { immediate: true })
+
+const error = computed(() => listError.value ?? readError.value ?? searchError.value)
+const loading = computed(() => status.value === 'pending' || reading.value || (!!term.value && !searchTexts.value && !searchError.value))
+
+// Newest first, as "All posts" in WordPress; a pinned post keeps its place by date here.
+const visible = computed(() => sortByDate(pageEntries.value.flatMap(entry => posts.get(entry.stem) ?? [])))
 
 const columns = computed<TableColumn<PostSummary>[]>(() => [
   { id: 'flags', header: t('editor.posts.columns.flags'), meta: { class: { th: 'w-0', td: 'w-0' } } },
@@ -58,9 +110,7 @@ async function setFlag(post: PostSummary, flag: PostFlag, value: boolean) {
   if ([...switching.value].some(entry => entry.startsWith(`${post.stem}:`))) return
   switching.value.add(key)
 
-  const replace = (next: PostSummary) => {
-    posts.value = posts.value.map(entry => entry.stem === post.stem ? next : entry)
-  }
+  const replace = (next: PostSummary) => posts.set(post.stem, next)
   replace({ ...post, [flag]: value })
   try {
     replace(await store.setFlag(post, flag, value))
@@ -95,7 +145,8 @@ async function confirmDelete() {
   const index = visible.value.findIndex(entry => entry.stem === post.stem)
   try {
     await store.deletePost(post.stored, nameOf(post))
-    posts.value = posts.value.filter(entry => entry.stem !== post.stem)
+    entries.value = entries.value.filter(entry => entry.stem !== post.stem)
+    posts.delete(post.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the post is gone.
     toast.add({ title: t('editor.posts.deleted', { title: nameOf(post) }), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
@@ -154,7 +205,8 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           :data="visible"
           :columns="columns"
           :caption="t('editor.posts.caption')"
-          :empty="search ? t('editor.posts.noMatch') : t('editor.posts.empty')"
+          :loading="loading"
+          :empty="loading ? t('editor.posts.loading') : search ? t('editor.posts.noMatch') : t('editor.posts.empty')"
           class="rounded-md border border-default"
         >
           <template #flags-cell="{ row }">
@@ -218,6 +270,14 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           </template>
         </UTable>
       </div>
+
+      <UPagination
+        v-if="matching.length > PAGE_SIZE"
+        v-model:page="page"
+        :total="matching.length"
+        :items-per-page="PAGE_SIZE"
+        class="flex justify-center"
+      />
     </template>
 
     <ConfirmDeleteModal

@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Destacada y fija"
       },
+      "loading": "Cargando entradas …",
       "loadFailed": "No se han podido cargar las entradas",
       "empty": "Aún no hay entradas.",
       "noMatch": "Ninguna entrada coincide con la búsqueda.",

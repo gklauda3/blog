@@ -75,6 +75,7 @@
       "columns": {
         "flags": "Wyróżnione i przypięte"
       },
+      "loading": "Wczytywanie wpisów …",
       "loadFailed": "Nie udało się wczytać wpisów",
       "empty": "Nie ma jeszcze wpisów.",
       "noMatch": "Żaden wpis nie pasuje do wyszukiwania.",

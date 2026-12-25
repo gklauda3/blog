@@ -122,6 +122,12 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
     return (response.status === 204 ? undefined : await response.json()) as T
   }
 
+  async function query<T>(text: string, variables: Record<string, string>): Promise<T | undefined> {
+    const result = await request<{ data?: T, errors?: Array<{ message: string }> }>('POST', '/graphql', { query: text, variables })
+    if (result.errors?.length) throw new GithubError(400, result.errors[0]?.message ?? messages.queryFailed)
+    return result.data
+  }
+
   return {
     /**
      * All text files of a folder with their content and checksum. If the
@@ -130,14 +136,16 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
      * answer is more than GitHub delivers in time (status 502).
      */
     async listFiles(target: GithubTarget, dir: string): Promise<Array<{ name: string, text: string, sha: string }>> {
+      return await this.readFiles(target, await this.listNames(target, dir))
+    },
+
+    /**
+     * The files of a folder with their checksums, without their content: one
+     * request, however many files there are. If the folder is missing, the
+     * list is empty.
+     */
+    async listNames(target: GithubTarget, dir: string): Promise<Array<{ name: string, sha: string }>> {
       const [owner, name] = target.repository.split('/')
-
-      async function query<T>(text: string, variables: Record<string, string>): Promise<T | undefined> {
-        const result = await request<{ data?: T, errors?: Array<{ message: string }> }>('POST', '/graphql', { query: text, variables })
-        if (result.errors?.length) throw new GithubError(400, result.errors[0]?.message ?? messages.queryFailed)
-        return result.data
-      }
-
       const listing = await query<{ repository?: { object?: { entries?: Array<{ name: string, oid: string, type: string }> } | null } }>(
         `query($owner: String!, $name: String!, $expression: String!) {
           repository(owner: $owner, name: $name) {
@@ -149,8 +157,21 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
         { owner: owner ?? '', name: name ?? '', expression: `${target.branch}:${dir}` }
       )
       // The checksum goes into the text of the next query: only what looks like one.
-      const entries = (listing?.repository?.object?.entries ?? [])
+      return (listing?.repository?.object?.entries ?? [])
         .filter(entry => entry.type === 'blob' && /^[0-9a-f]+$/.test(entry.oid))
+        .map(entry => ({ name: entry.name, sha: entry.oid }))
+    },
+
+    /**
+     * The content of the files named, as `listNames` gives them. A list of
+     * posts reads only the ones it shows this way.
+     */
+    async readFiles(target: GithubTarget, files: Array<{ name: string, sha: string }>): Promise<Array<{ name: string, text: string, sha: string }>> {
+      const [owner, name] = target.repository.split('/')
+      // The checksum goes into the text of the query: only what looks like one.
+      const entries = files
+        .filter(file => /^[0-9a-f]+$/.test(file.sha))
+        .map(file => ({ name: file.name, oid: file.sha }))
 
       const batches: Array<typeof entries> = []
       for (let at = 0; at < entries.length; at += FILES_PER_REQUEST) batches.push(entries.slice(at, at + FILES_PER_REQUEST))
