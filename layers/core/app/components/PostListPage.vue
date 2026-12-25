@@ -4,13 +4,13 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const posts = await usePosts()
 const settings = await useBlogSettings()
+const list = await usePostListPage(props.page, settings.value.postsPerPage)
 
-const listed = computed(() => sortForList(posts.value))
-const featured = computed(() => posts.value.filter(post => post.featured))
+// The slider is on the home page only, so only that page loads its posts.
+const featured = props.page === 1 ? await useFeaturedPosts() : undefined
 
-if (props.page > pageCount(listed.value.length, settings.value.postsPerPage)) {
+if (props.page > pageCount(list.value.total, settings.value.postsPerPage)) {
   throw createError({ statusCode: 404, statusMessage: t('error.pageNotFound'), fatal: true })
 }
 
@@ -23,13 +23,14 @@ useSeoMeta({
 <template>
   <div>
     <FeaturedSlider
-      v-if="page === 1 && featured.length"
+      v-if="featured?.length"
       :posts="featured"
     />
     <PostList
-      :posts="listed"
+      :posts="list.posts"
       :page="page"
       :per-page="settings.postsPerPage"
+      :total="list.total"
       :page-to="listPath"
     />
   </div>

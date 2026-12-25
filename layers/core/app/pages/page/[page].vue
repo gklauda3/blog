@@ -1,13 +1,18 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const route = useRoute()
-const page = Number(route.params.page)
 
-if (!Number.isInteger(page) || page < 2) {
+// Page 1 is the home page.
+const page = pageParam(route.params.page, 2)
+
+if (!page) {
   throw createError({ statusCode: 404, statusMessage: t('error.pageNotFound'), fatal: true })
 }
 </script>
 
 <template>
-  <PostListPage :page="page" />
+  <PostListPage
+    v-if="page"
+    :page="page"
+  />
 </template>

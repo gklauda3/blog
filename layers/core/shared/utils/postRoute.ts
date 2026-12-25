@@ -35,6 +35,17 @@ export function listPath(page: number): string {
   return page <= 1 ? '/' : `/page/${page}`
 }
 
+/** Address of a page of a category or a tag; `term` is its name or its slug. */
+export function termPagePath(kind: 'category' | 'tag', term: string, page: number): string {
+  return page <= 1 ? termPath(kind, term) : `${termPath(kind, term)}/page/${page}`
+}
+
+/** `"3"` → 3; anything that is not a whole number from `min` → undefined. */
+export function pageParam(value: unknown, min = 1): number | undefined {
+  const page = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : Number.NaN
+  return Number.isInteger(page) && page >= min ? page : undefined
+}
+
 export function formatPostDate(date: string, locale = 'en-US'): string {
   const parsed = new Date(date)
   if (Number.isNaN(parsed.getTime())) return date

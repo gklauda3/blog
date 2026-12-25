@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import type { PostsCollectionItem } from '@nuxt/content'
+import type { PostLink } from '../../shared/utils/postIndex'
 
+// Only title and address of the neighbours: the page of a post does not load
+// the posts around it.
 defineProps<{
-  older?: PostsCollectionItem
-  newer?: PostsCollectionItem
+  older?: PostLink
+  newer?: PostLink
 }>()
 </script>
 

@@ -38,5 +38,8 @@ export default defineNuxtConfig({
     }
   },
 
+  // What the static build writes, and what it does about dead links, is in
+  // `modules/prerender.ts`.
+
   compatibilityDate: '2026-01-01'
 })

@@ -1,34 +1,30 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const route = useRoute()
-const posts = await usePosts()
 const settings = await useBlogSettings()
 
-const index = computed(() => posts.value.findIndex(post => String(post.postId) === route.params.id))
-const post = computed(() => posts.value[index.value])
+// The number in the address decides; the slug is there for readers.
+const postId = pageParam(route.params.id, 0)
+const data = postId === undefined || String(postId) !== route.params.id ? undefined : await usePostPage(postId)
 
-if (!post.value) {
+if (!data?.value) {
   throw createError({ statusCode: 404, statusMessage: t('error.postNotFound'), fatal: true })
 }
 
-// The list is sorted newest first: the older neighbour comes after.
-const older = computed(() => posts.value[index.value + 1])
-const newer = computed(() => index.value > 0 ? posts.value[index.value - 1] : undefined)
-
 useSeoMeta({
-  title: () => `${post.value?.title} – ${settings.value.title}`,
-  description: () => post.value?.description
+  title: () => `${data.value?.post.title} – ${settings.value.title}`,
+  description: () => data.value?.post.description
 })
 </script>
 
 <template>
-  <div v-if="post">
+  <div v-if="data">
     <PostPager
-      :older="older"
-      :newer="newer"
+      :older="data.older"
+      :newer="data.newer"
     />
     <PostCard
-      :post="post"
+      :post="data.post"
       full
     />
   </div>

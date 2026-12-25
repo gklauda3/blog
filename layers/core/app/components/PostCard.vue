@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import type { PostsCollectionItem } from '@nuxt/content'
+import type { PostCardItem } from '../composables/usePosts'
 
 const props = defineProps<{
-  post: PostsCollectionItem
+  // A list entry comes with its excerpt (or its text, if it has no excerpt
+  // marker), the single view with text, categories and tags.
+  post: PostCardItem
   // Single view: full text, categories and tags, no link in the title.
   full?: boolean
 }>()
@@ -10,7 +12,7 @@ const props = defineProps<{
 const language = useBlogLanguage()
 
 const to = computed(() => postPath(props.post))
-const hasMore = computed(() => !props.full && !!(props.post as { excerpt?: unknown }).excerpt)
+const hasMore = computed(() => !props.full && !!props.post.excerpt)
 </script>
 
 <template>
@@ -70,8 +72,8 @@ const hasMore = computed(() => !props.full && !!(props.post as { excerpt?: unkno
 
     <PostTerms
       v-if="full"
-      :categories="post.categories"
-      :tags="post.tags"
+      :categories="post.categories ?? []"
+      :tags="post.tags ?? []"
     />
   </article>
 </template>

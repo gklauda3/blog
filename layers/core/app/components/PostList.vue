@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import type { PostsCollectionItem } from '@nuxt/content'
+import type { PostCardItem } from '../composables/usePosts'
 
-const props = defineProps<{
-  posts: PostsCollectionItem[]
+defineProps<{
+  // The posts of this page only; `total` counts the whole list.
+  posts: PostCardItem[]
   page: number
   perPage: number
+  total: number
   // Address of a list page; the pagination consists of real links so that
   // every page is built statically.
   pageTo: (page: number) => string
 }>()
-
-const visiblePosts = computed(() => pageSlice(props.posts, props.page, props.perPage))
 </script>
 
 <template>
   <div>
     <PostCard
-      v-for="post in visiblePosts"
+      v-for="post in posts"
       :key="post.postId"
       :post="post"
     />
@@ -29,9 +29,9 @@ const visiblePosts = computed(() => pageSlice(props.posts, props.page, props.per
     </p>
 
     <UPagination
-      v-if="posts.length > perPage"
+      v-if="total > perPage"
       :page="page"
-      :total="posts.length"
+      :total="total"
       :items-per-page="perPage"
       :to="pageTo"
       size="xs"

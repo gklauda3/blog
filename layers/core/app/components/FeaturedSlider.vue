@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { PostsCollectionItem } from '@nuxt/content'
+import type { FeaturedSlide } from '../composables/usePosts'
 
 defineProps<{
-  posts: PostsCollectionItem[]
+  posts: FeaturedSlide[]
 }>()
 
 const { t } = useI18n()

@@ -84,7 +84,9 @@ The address of a post is `/<id>/<slug>`; the slug is the file name without the d
 
 The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point.
 
-Besides posts and static pages the public site has these addresses: `/page/<n>` for the further pages of the post list, `/category/<slug>` and `/tag/<slug>` for the posts of a category or a tag, and `/search?q=<term>` for the search.
+Besides posts and static pages the public site has these addresses: `/page/<n>` for the further pages of the post list, `/category/<slug>` and `/tag/<slug>` for the posts of a category or a tag (further pages under `/category/<slug>/page/<n>` and `/tag/<slug>/page/<n>`), and `/search?q=<term>` for the search.
+
+The search runs in the browser and covers titles, descriptions, categories and tags, not the full text of the posts. Its results show title, date and description.
 
 ### Sidebar
 
@@ -98,6 +100,29 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 | `search` | search field |
 | `recent` | the most recent posts |
 | `categories` | categories with their post count |
+
+## How the pages load their data
+
+The public site is built statically: starting from the home page, the build follows every link and writes each page as an HTML file plus a `_payload.json` with the data of that page. A visitor who moves on inside the site gets only the `_payload.json` of the next page.
+
+So every page loads only what it shows (`layers/core/app/composables/usePosts.ts`):
+
+| Page | Data |
+|---|---|
+| `/`, `/page/<n>` | the posts of that page with their excerpt (the whole text only for a post without excerpt marker), and the number of all posts for the pagination |
+| home page | additionally the featured posts for the slider: title, description, images |
+| `/category/<slug>`, `/tag/<slug>` and their further pages | the same, for the posts of the term |
+| `/<id>/<slug>` | that post, and title and address of the previous and the next one |
+| `/search` | the search index: title, description, date, address, categories and tags of all posts, without text |
+| sidebar, on every page | `recent`: title and address of five posts; `categories`: names and counts |
+
+- **One index, reduced on the server.** While a page is built, its data handlers read a light index of all posts (no text), work out which posts the page shows, fetch only those with their text and return just that. The pure steps (order, paging, terms, neighbours, counting, searching) are plain functions in `layers/core/shared/utils`.
+- **Only the search index grows with the number of posts**, and only the search page carries it. Every other page stays the same size however many posts there are; a category or a tag with many posts gets further pages instead of one long one.
+- **Build time** grows with the number of pages, not with pages times posts: one page per post, per category, per tag and per ten posts (the setting "posts per page") of the list and of every category and tag. A site with about 1,400 posts, 70 categories and 3,000 tags comes to about 7,000 pages and builds in about nine minutes on a developer machine.
+- **Dead links do not stop the build.** The build also follows the links in the text of the posts. One that leads to a page that does not exist (a mistyped address, an external address without `https://`) is skipped and listed at the end of the build; any other error still aborts it (`layers/core/modules/prerender.ts`).
+- **Static pages are built even when nothing links to them**: every file under `content/pages` is named to the build.
+- **Not built ahead means queried in the browser.** An address the build did not write, that is one that does not exist, is answered by the fallback page of the host (`404.html` or `200.html`). Its data handlers then run in the browser, and Nuxt Content downloads the database of the collection for that (`__nuxt_content/posts/sql_dump.txt`, all posts with their text) before the "not found" message appears. Pages that were built never do this.
+- A theme that replaces `PostList`, `PostCard`, `PostPager`, `FeaturedSlider` or `SidebarBox` gets exactly these reduced data as props, not whole posts.
 
 ## Editor
 

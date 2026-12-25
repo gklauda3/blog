@@ -1,47 +1,42 @@
 <script setup lang="ts">
+import type { TermKind } from '../../shared/utils/postIndex'
+
 const props = defineProps<{
-  kind: 'category' | 'tag'
+  kind: TermKind
   slug: string
+  page: number
 }>()
 
 const { t } = useI18n()
-const posts = await usePosts()
 const settings = await useBlogSettings()
+const term = await useTermPage(props.kind, props.slug, props.page, settings.value.postsPerPage)
 
-const matching = computed(() => posts.value.filter(post =>
-  (props.kind === 'category' ? post.categories : post.tags).some(name => termSlug(name) === props.slug)
-))
-
-// The display name is stored only on the posts; the address carries the slug.
-const name = computed(() => {
-  for (const post of matching.value) {
-    const found = (props.kind === 'category' ? post.categories : post.tags).find(entry => termSlug(entry) === props.slug)
-    if (found) return found
-  }
-  return props.slug
-})
-
-if (!matching.value.length) {
+if (!term.value.total || props.page > pageCount(term.value.total, settings.value.postsPerPage)) {
   throw createError({ statusCode: 404, statusMessage: t('error.pageNotFound'), fatal: true })
 }
 
 const label = computed(() => props.kind === 'category' ? t('term.category') : t('term.tag'))
 
 useSeoMeta({
-  title: () => `${label.value}: ${name.value} – ${settings.value.title}`
+  title: () => [
+    `${label.value}: ${term.value.name}`,
+    ...(props.page > 1 ? [t('list.pageTitle', { page: props.page })] : []),
+    settings.value.title
+  ].join(' – ')
 })
 </script>
 
 <template>
   <div>
     <h1 class="mb-2.5 font-heading text-title">
-      <span class="text-muted">{{ label }}:</span> {{ name }}
+      <span class="text-muted">{{ label }}:</span> {{ term.name }}
     </h1>
     <PostList
-      :posts="matching"
-      :page="1"
-      :per-page="matching.length"
-      :page-to="() => ''"
+      :posts="term.posts"
+      :page="page"
+      :per-page="settings.postsPerPage"
+      :total="term.total"
+      :page-to="(target: number) => termPagePath(kind, slug, target)"
     />
   </div>
 </template>
