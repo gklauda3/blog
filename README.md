@@ -263,6 +263,7 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/adm
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID of the GitHub App. |
 | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client secret of the GitHub App. |
 | `NUXT_SESSION_PASSWORD` | Key of the session cookie, at least 32 random characters. Required outside development, where one is generated. |
+| `NUXT_APP_SECRET` | Key the server signs its own data with, at least 32 random characters. Required outside development, where one is generated; without it every request to the admin instance fails. |
 | `NUXT_APP_SECRET` | Secret for the session cookie, at least 32 characters (`openssl rand -base64 32`). In development Nuxt generates it itself, a build does not. |
 | `NUXT_EDITOR_ALLOWED_USERS` | Optional: allowed GitHub accounts, separated by commas. |
 
