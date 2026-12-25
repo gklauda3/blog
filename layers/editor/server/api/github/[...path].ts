@@ -8,7 +8,9 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const repository = config.public.editor.repository
   const url = getRequestURL(event)
-  const path = url.pathname.slice(PREFIX.length)
+  // A host that adds a closing slash to every address must not change the
+  // address asked of GitHub.
+  const path = url.pathname.slice(PREFIX.length).replace(/\/+$/, '')
 
   // `..` would lead out of the repository path when fetching.
   const repoPath = `/repos/${repository}`
