@@ -14,7 +14,8 @@
       "save": "Opslaan",
       "delete": "Verwijderen",
       "cancel": "Annuleren",
-      "unknownError": "Onbekende fout"
+      "unknownError": "Onbekende fout",
+      "categories": "Categorieën"
     },
     "menu": {
       "title": "Beheer",
@@ -118,7 +119,9 @@
         "image": "Voorbeeldafbeelding",
         "pickFromLibrary": "Kiezen uit de mediabibliotheek",
         "featuredImage": "Afbeelding voor de slider",
-        "featuredImageHelp": "Verschijnt in de slider op de startpagina zolang het bericht is uitgelicht."
+        "featuredImageHelp": "Verschijnt in de slider op de startpagina zolang het bericht is uitgelicht.",
+        "draft": "Concept",
+        "draftHelp": "Een concept is opgeslagen, maar verschijnt niet op de website."
       },
       "text": {
         "label": "Tekst",
@@ -126,7 +129,8 @@
         "source": "Broncode",
         "sourceLabel": "Markdown-broncode",
         "placeholder": "Tekst schrijven …"
-      }
+      },
+      "draftBadge": "Concept"
     },
     "pages": {
       "new": "Nieuwe pagina",
@@ -234,9 +238,13 @@
       "general": "Algemeen",
       "fields": {
         "title": "Titel van het blog",
+        "url": "Adres van de site",
+        "urlHelp": "Het adres waarop het blog is gepubliceerd, bijvoorbeeld https://example.org. Elke pagina noemt dan haar canonieke adres.",
         "tagline": "Ondertitel",
         "taglineHelp": "Een korte regel die bij de titel hoort.",
         "headerImage": "Headerafbeelding",
+        "siteIcon": "Pictogram van de site",
+        "siteIconHelp": "Het kleine plaatje in het browsertabblad en in bladwijzers. Vierkant, het liefst als SVG. Zet voor een PNG bij het uploaden ‘Beperken tot {size} pixels’ uit: anders wordt het een AVIF, dat niet elke browser als pictogram toont.",
         "postsPerPage": "Berichten per pagina",
         "postsPerPageHelp": "Zoveel berichten tonen de startpagina en elke volgende pagina van de lijst.",
         "footer": "Footer",
@@ -266,6 +274,7 @@
         "required": "Dit veld is verplicht.",
         "postsPerPage": "Vul een geheel getal vanaf 1 in.",
         "icon": "Een pictogramnaam ziet eruit als i-simple-icons-mastodon.",
+        "url": "Het adres ziet eruit als https://example.org, zonder pad.",
         "summary": "Eén veld vraagt nog aandacht. | {count} velden vragen nog aandacht."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Maand",
       "reload": "Opnieuw laden",
       "upload": "Uploaden",
+      "limit": "Beperken tot {size} pixels",
+      "limitHelp": "Verkleint grote afbeeldingen en slaat ze op als AVIF. Alleen uitschakelen voor bestanden die op volledige grootte worden gedownload, zoals drukklare sjablonen.",
+      "recommended": "aanbevolen",
+      "kind": {
+        "label": "Soort",
+        "all": "Alle",
+        "images": "Afbeeldingen",
+        "files": "Bestanden"
+      },
       "uploading": "Bezig met uploaden ({current} van {total})",
       "uploaded": "Afbeelding geüpload | {count} afbeeldingen geüpload",
       "uploadFailed": "Uploaden mislukt",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Zonder ingestelde repository (NUXT_PUBLIC_EDITOR_REPOSITORY) en aanmelding is er niets waaruit ze kan lezen of waarnaar ze kan schrijven.",
       "loadFailed": "De afbeeldingen konden niet worden geladen",
       "noMatch": "Geen afbeelding komt overeen met de zoekopdracht.",
+      "showMore": "Meer tonen",
+      "shownCount": "{shown} van {total} bestanden getoond",
       "empty": "Nog geen afbeeldingen. Sleep bestanden hierheen om ze te uploaden.",
       "details": "Afbeeldingsgegevens",
       "url": "Adres",
@@ -364,6 +384,21 @@
         "format": "{name}: De mediabibliotheek accepteert dit formaat niet.",
         "tooLarge": "{name}: Het bestand is met {size} te groot (maximaal {max}).",
         "convert": "De afbeelding kan in deze browser niet worden omgezet."
+      },
+      "cleanup": {
+        "start": "Ongebruikte zoeken",
+        "title": "Eén ongebruikt bestand | {count} ongebruikte bestanden",
+        "none": "Geen ongebruikte bestanden gevonden.",
+        "help": "Geen bericht, pagina, zijbalkvak of instelling verwijst naar deze bestanden. Alleen uploads worden gecontroleerd, hooguit {limit} tegelijk. Haal het vinkje weg bij wat moet blijven.",
+        "more": "Er zijn er meer: de volgende komen zodra deze zijn afgehandeld.",
+        "pick": "{name} verwijderen",
+        "remove": "Bestand verwijderen | {count} bestanden verwijderen",
+        "confirm": "Het bestand definitief verwijderen? | {count} bestanden definitief verwijderen?",
+        "removed": "Bestand verwijderd | {count} bestanden verwijderd",
+        "stillUsed": "Eén bestand is inmiddels in gebruik en is gebleven. | {count} bestanden zijn inmiddels in gebruik en zijn gebleven.",
+        "skip": "Alles behouden, volgende tonen",
+        "close": "Afsluiten",
+        "failed": "Het zoeken naar ongebruikte bestanden is mislukt"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Instellingen gewijzigd",
       "oldFileRemoved": "Oud bestand van “{title}” verwijderd",
       "imageUploaded": "Afbeelding {name} geüpload",
-      "imageDeleted": "Afbeelding {name} verwijderd"
+      "imageDeleted": "Afbeelding {name} verwijderd",
+      "fileUploaded": "Bestand {name} geüpload",
+      "fileDeleted": "Bestand {name} verwijderd",
+      "categoriesChanged": "Categorieboom gewijzigd",
+      "mediaCleaned": "Ongebruikte bestanden verwijderd: {count}"
+    },
+    "categories": {
+      "tree": "Categorieboom",
+      "treeHelp": "Sleep een categorie op een andere om haar eronder te plaatsen, of naar de rand ervan om haar ernaast te zetten; de knoppen van een rij doen hetzelfde stap voor stap. De boom geldt zodra hij is opgeslagen. Op het blog toont de pagina van een categorie ook de berichten van de categorieën eronder.",
+      "empty": "Nog geen categorieën.",
+      "loadFailed": "De categorieën konden niet worden geladen",
+      "posts": "Berichten: {count}",
+      "levelTop": "bovenste niveau",
+      "levelBelow": "niveau {level}, onder “{parent}”",
+      "shift": {
+        "up": "Omhoog",
+        "down": "Omlaag",
+        "out": "Een niveau hoger",
+        "in": "Onder de categorie erboven"
+      },
+      "shiftLabel": {
+        "up": "“{name}” omhoog verplaatsen",
+        "down": "“{name}” omlaag verplaatsen",
+        "out": "“{name}” een niveau hoger zetten",
+        "in": "“{name}” onder de categorie erboven plaatsen"
+      },
+      "movedTop": "“{name}” staat nu op het bovenste niveau, plaats {position} van {total}. De boom is nog niet opgeslagen.",
+      "movedBelow": "“{name}” staat nu onder “{parent}”, plaats {position} van {total}. De boom is nog niet opgeslagen.",
+      "unsaved": "Boom niet opgeslagen",
+      "save": "Boom opslaan",
+      "reset": "Herstellen",
+      "clean": "De boom is niet gewijzigd",
+      "commitHint": "De boom als één commit naar de repository schrijven",
+      "saved": "Categorieën opgeslagen",
+      "notSaved": "Categorieën niet opgeslagen",
+      "resetDone": "De boom is weer zoals opgeslagen.",
+      "new": "Nieuwe categorie",
+      "name": "Naam",
+      "newHelp": "Ze komt aan het einde van het bovenste niveau. Een bericht krijgt zijn categorieën in de berichteditor.",
+      "taken": "Er bestaat al een categorie met deze naam.",
+      "add": "Toevoegen",
+      "added": "Categorie “{name}” toegevoegd. De boom is nog niet opgeslagen.",
+      "remove": "Uit de boom verwijderen",
+      "removeLabel": "“{name}” uit de boom verwijderen",
+      "removeBlocked": "Berichten dragen deze categorie ({count}). Zolang blijft ze in de boom.",
+      "removed": "“{name}” verwijderd. De boom is nog niet opgeslagen."
     }
   }
 }

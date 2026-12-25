@@ -29,6 +29,7 @@ export function draftFromFile(stem: string, raw: string): PostDraft {
     featured: data.featured === true,
     featuredImage: asText(data.featuredImage),
     pinned: data.pinned === true,
+    isDraft: data.draft === true,
     markdown
   }
 }
@@ -48,6 +49,7 @@ export function serializePostFile(draft: PostDraft, existingRaw = ''): string {
     // star in the post list switches back and forth without losing it.
     fields.setOptional('featuredImage', draft.featuredImage, !draft.featuredImage)
     fields.setOptional('pinned', true, !draft.pinned)
+    fields.setOptional('draft', true, !draft.isDraft)
     fields.setList('categories', draft.categories)
     fields.setList('tags', draft.tags)
   })

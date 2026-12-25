@@ -184,6 +184,15 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
               data-row-link
               class="font-medium text-highlighted hover:underline"
             >{{ nameOf(row.original) }}</NuxtLink>
+            <UBadge
+              v-if="row.original.isDraft"
+              color="warning"
+              variant="subtle"
+              size="sm"
+              class="ms-2"
+            >
+              {{ t('editor.post.draftBadge') }}
+            </UBadge>
           </template>
 
           <template #categories-cell="{ row }">

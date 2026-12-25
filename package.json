@@ -24,6 +24,7 @@
     "@tiptap/pm": "^3.35.3",
     "@tiptap/vue-3": "^3.35.3",
     "@vueuse/core": "^14.4.0",
+    "image-size": "^2.4.0",
     "nuxt": "^4.7.0",
     "nuxt-auth-utils": "^0.6.5",
     "tailwindcss": "^4.1.10",

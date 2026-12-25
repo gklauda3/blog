@@ -21,10 +21,39 @@ const EXTENSION_BY_TYPE: Record<string, string> = {
   'image/svg+xml': 'svg'
 }
 
-export const MEDIA_ACCEPT = Object.keys(EXTENSION_BY_TYPE).join(',')
+// Files that are not images, by extension: browsers do not report a type for
+// all of them (a key file has none).
+const FILE_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  mp3: 'audio/mpeg',
+  asc: 'application/pgp-keys'
+}
+
+export type MediaKind = 'image' | 'audio' | 'file'
+
+export const MEDIA_ACCEPT = [...Object.keys(EXTENSION_BY_TYPE), ...Object.keys(FILE_TYPES).map(extension => `.${extension}`)].join(',')
 
 /** Largest file the media library accepts (after downscaling). */
 export const MEDIA_MAX_BYTES = 2 * 1024 * 1024
+
+/** Largest file it accepts when the image is kept as it is (print templates, maps), and for documents. */
+export const MEDIA_MAX_ORIGINAL_BYTES = 10 * 1024 * 1024
+
+/** Largest audio file it accepts. */
+export const MEDIA_MAX_AUDIO_BYTES = 20 * 1024 * 1024
+
+/** Widths of the smaller versions that can lie next to an image. */
+export const MEDIA_STEPS = [480, 960, 1600] as const
+
+/**
+ * `photo.480.avif` next to `photo.avif` or `map.jpg`: a smaller version of an
+ * image for narrow screens, not an image of its own. The media library does
+ * not list such files.
+ */
+export function isMediaStep(path: string): boolean {
+  const match = /\.(\d+)\.avif$/i.exec(path)
+  return !!match && (MEDIA_STEPS as readonly number[]).includes(Number(match[1]))
+}
 
 export function fileExtension(name: string): string {
   return /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ''
@@ -35,13 +64,34 @@ export function imageType(name: string): string {
   return IMAGE_TYPES[fileExtension(name)] ?? ''
 }
 
+/** MIME type by extension; empty if the media library does not know the file. */
+export function mediaType(name: string): string {
+  const extension = fileExtension(name)
+  return IMAGE_TYPES[extension] ?? FILE_TYPES[extension] ?? ''
+}
+
+/** What the media library takes a file for, by its name; undefined if it does not know it. */
+export function mediaKind(name: string): MediaKind | undefined {
+  const extension = fileExtension(name)
+  if (IMAGE_TYPES[extension]) return 'image'
+  if (FILE_TYPES[extension]?.startsWith('audio/')) return 'audio'
+  return FILE_TYPES[extension] ? 'file' : undefined
+}
+
+/** The same for a file about to be uploaded: an image by its type, anything else by its name. */
+export function uploadKind(file: { name: string, type: string }): MediaKind | undefined {
+  if (EXTENSION_BY_TYPE[file.type]) return 'image'
+  const kind = mediaKind(file.name)
+  return kind === 'image' ? undefined : kind
+}
+
 export function extensionForType(type: string): string {
   return EXTENSION_BY_TYPE[type] ?? ''
 }
 
 /** `My Photo (1).JPG` → `my-photo-1`: file name without extension, fit for addresses. */
 export function mediaBaseName(original: string): string {
-  return termSlug(original.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'image'
+  return termSlug(original.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'file'
 }
 
 /** Storage as in WordPress: `uploads/2026/08` */

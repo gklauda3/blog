@@ -14,7 +14,8 @@
       "save": "Enregistrer",
       "delete": "Supprimer",
       "cancel": "Annuler",
-      "unknownError": "Erreur inconnue"
+      "unknownError": "Erreur inconnue",
+      "categories": "Catégories"
     },
     "menu": {
       "title": "Administration",
@@ -118,7 +119,9 @@
         "image": "Image d’aperçu",
         "pickFromLibrary": "Choisir dans la médiathèque",
         "featuredImage": "Image pour le carrousel",
-        "featuredImageHelp": "Affichée dans le carrousel de la page d’accueil tant que l’article est à la une."
+        "featuredImageHelp": "Affichée dans le carrousel de la page d’accueil tant que l’article est à la une.",
+        "draft": "Brouillon",
+        "draftHelp": "Un brouillon est enregistré mais n’apparaît pas sur le site."
       },
       "text": {
         "label": "Texte",
@@ -126,7 +129,8 @@
         "source": "Code source",
         "sourceLabel": "Code source Markdown",
         "placeholder": "Écrire le texte…"
-      }
+      },
+      "draftBadge": "Brouillon"
     },
     "pages": {
       "new": "Nouvelle page",
@@ -234,9 +238,13 @@
       "general": "Général",
       "fields": {
         "title": "Titre du blog",
+        "url": "Adresse du site",
+        "urlHelp": "L’adresse à laquelle le blog est publié, par exemple https://example.org. Chaque page indique alors son adresse canonique.",
         "tagline": "Slogan",
         "taglineHelp": "Une courte ligne qui accompagne le titre.",
         "headerImage": "Image d’en-tête",
+        "siteIcon": "Icône du site",
+        "siteIconHelp": "La petite image dans l’onglet du navigateur et dans les favoris. Carrée, de préférence en SVG. Pour un PNG, désactivez « Limiter à {size} pixels » lors du téléversement : sinon il devient un AVIF, que tous les navigateurs n’affichent pas comme icône.",
         "postsPerPage": "Articles par page",
         "postsPerPageHelp": "Nombre d’articles affichés sur la page d’accueil et sur chaque page suivante de la liste.",
         "footer": "Pied de page",
@@ -266,6 +274,7 @@
         "required": "Ce champ est obligatoire.",
         "postsPerPage": "Saisissez un nombre entier à partir de 1.",
         "icon": "Un nom d’icône ressemble à i-simple-icons-mastodon.",
+        "url": "L’adresse a la forme https://example.org, sans chemin.",
         "summary": "Un champ demande encore votre attention. | {count} champs demandent encore votre attention."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Mois",
       "reload": "Recharger",
       "upload": "Téléverser",
+      "limit": "Limiter à {size} pixels",
+      "limitHelp": "Réduit les grandes images et les enregistre en AVIF. À désactiver uniquement pour les fichiers à télécharger en taille réelle, comme les modèles à imprimer.",
+      "recommended": "recommandé",
+      "kind": {
+        "label": "Type",
+        "all": "Tous",
+        "images": "Images",
+        "files": "Fichiers"
+      },
       "uploading": "Téléversement ({current} sur {total})",
       "uploaded": "Image téléversée | {count} images téléversées",
       "uploadFailed": "Échec du téléversement",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Sans dépôt configuré (NUXT_PUBLIC_EDITOR_REPOSITORY) et sans connexion, elle n’a rien à lire ni nulle part où écrire.",
       "loadFailed": "Impossible de charger les images",
       "noMatch": "Aucune image ne correspond à la recherche.",
+      "showMore": "Afficher plus",
+      "shownCount": "{shown} fichiers affichés sur {total}",
       "empty": "Aucune image pour l’instant. Faites glisser des fichiers ici pour les téléverser.",
       "details": "Détails de l’image",
       "url": "Adresse",
@@ -364,6 +384,21 @@
         "format": "{name} : la médiathèque n’accepte pas ce format.",
         "tooLarge": "{name} : avec {size}, le fichier est trop volumineux ({max} au maximum).",
         "convert": "L’image ne peut pas être convertie dans ce navigateur."
+      },
+      "cleanup": {
+        "start": "Chercher les inutilisés",
+        "title": "Un fichier inutilisé | {count} fichiers inutilisés",
+        "none": "Aucun fichier inutilisé trouvé.",
+        "help": "Aucun article, aucune page, aucun bloc de la barre latérale ni aucun réglage ne renvoie à ces fichiers. Seuls les téléversements sont vérifiés, {limit} au plus à la fois. Décochez ce qui doit rester.",
+        "more": "Il y en a d’autres : les suivants arrivent une fois ceux-ci traités.",
+        "pick": "Supprimer {name}",
+        "remove": "Supprimer le fichier | Supprimer {count} fichiers",
+        "confirm": "Supprimer définitivement le fichier ? | Supprimer définitivement {count} fichiers ?",
+        "removed": "Fichier supprimé | {count} fichiers supprimés",
+        "stillUsed": "Un fichier est utilisé entre-temps et a été conservé. | {count} fichiers sont utilisés entre-temps et ont été conservés.",
+        "skip": "Tout garder, afficher les suivants",
+        "close": "Terminer",
+        "failed": "La recherche des fichiers inutilisés a échoué"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Réglages modifiés",
       "oldFileRemoved": "Ancien fichier de « {title} » supprimé",
       "imageUploaded": "Image {name} téléversée",
-      "imageDeleted": "Image {name} supprimée"
+      "imageDeleted": "Image {name} supprimée",
+      "fileUploaded": "Fichier {name} téléversé",
+      "fileDeleted": "Fichier {name} supprimé",
+      "categoriesChanged": "Arborescence des catégories modifiée",
+      "mediaCleaned": "Fichiers inutilisés supprimés : {count}"
+    },
+    "categories": {
+      "tree": "Arborescence des catégories",
+      "treeHelp": "Faites glisser une catégorie sur une autre pour la placer en dessous, ou sur son bord pour la placer à côté ; les boutons d’une ligne font la même chose pas à pas. L’arborescence s’applique une fois enregistrée. Sur le blog, la page d’une catégorie affiche aussi les articles des catégories situées en dessous.",
+      "empty": "Aucune catégorie pour l’instant.",
+      "loadFailed": "Les catégories n’ont pas pu être chargées",
+      "posts": "Articles : {count}",
+      "levelTop": "niveau supérieur",
+      "levelBelow": "niveau {level}, sous « {parent} »",
+      "shift": {
+        "up": "Monter",
+        "down": "Descendre",
+        "out": "Un niveau plus haut",
+        "in": "Sous la catégorie précédente"
+      },
+      "shiftLabel": {
+        "up": "Monter « {name} »",
+        "down": "Descendre « {name} »",
+        "out": "Placer « {name} » un niveau plus haut",
+        "in": "Placer « {name} » sous la catégorie précédente"
+      },
+      "movedTop": "« {name} » est maintenant au niveau supérieur, place {position} sur {total}. L’arborescence n’est pas encore enregistrée.",
+      "movedBelow": "« {name} » est maintenant sous « {parent} », place {position} sur {total}. L’arborescence n’est pas encore enregistrée.",
+      "unsaved": "Arborescence non enregistrée",
+      "save": "Enregistrer l’arborescence",
+      "reset": "Réinitialiser",
+      "clean": "L’arborescence n’a pas changé",
+      "commitHint": "Écrire l’arborescence dans le dépôt en un seul commit",
+      "saved": "Catégories enregistrées",
+      "notSaved": "Catégories non enregistrées",
+      "resetDone": "L’arborescence est de nouveau telle qu’enregistrée.",
+      "new": "Nouvelle catégorie",
+      "name": "Nom",
+      "newHelp": "Elle est placée à la fin du niveau supérieur. Un article reçoit ses catégories dans l’éditeur d’articles.",
+      "taken": "Une catégorie porte déjà ce nom.",
+      "add": "Ajouter",
+      "added": "Catégorie « {name} » ajoutée. L’arborescence n’est pas encore enregistrée.",
+      "remove": "Retirer de l’arborescence",
+      "removeLabel": "Retirer « {name} » de l’arborescence",
+      "removeBlocked": "Des articles portent cette catégorie ({count}). Elle reste dans l’arborescence tant que c’est le cas.",
+      "removed": "« {name} » retirée. L’arborescence n’est pas encore enregistrée."
     }
   }
 }

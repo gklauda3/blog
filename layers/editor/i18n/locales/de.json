@@ -14,7 +14,8 @@
       "save": "Speichern",
       "delete": "Löschen",
       "cancel": "Abbrechen",
-      "unknownError": "Unbekannter Fehler"
+      "unknownError": "Unbekannter Fehler",
+      "categories": "Kategorien"
     },
     "menu": {
       "title": "Verwaltung",
@@ -118,7 +119,9 @@
         "image": "Vorschaubild",
         "pickFromLibrary": "Aus der Mediathek wählen",
         "featuredImage": "Bild für den Schieberegler",
-        "featuredImageHelp": "Erscheint im Schieberegler der Startseite, solange der Beitrag hervorgehoben ist."
+        "featuredImageHelp": "Erscheint im Schieberegler der Startseite, solange der Beitrag hervorgehoben ist.",
+        "draft": "Entwurf",
+        "draftHelp": "Ein Entwurf ist gespeichert, erscheint aber nicht auf der Website."
       },
       "text": {
         "label": "Text",
@@ -126,7 +129,8 @@
         "source": "Quelltext",
         "sourceLabel": "Markdown-Quelltext",
         "placeholder": "Text schreiben …"
-      }
+      },
+      "draftBadge": "Entwurf"
     },
     "pages": {
       "new": "Neue Seite",
@@ -234,9 +238,13 @@
       "general": "Allgemein",
       "fields": {
         "title": "Titel des Blogs",
+        "url": "Adresse der Website",
+        "urlHelp": "Unter welcher Adresse das Blog veröffentlicht ist, zum Beispiel https://example.org. Jede Seite nennt dann ihre kanonische Adresse.",
         "tagline": "Untertitel",
         "taglineHelp": "Eine kurze Zeile, die zum Titel gehört.",
         "headerImage": "Kopfbild",
+        "siteIcon": "Icon der Website",
+        "siteIconHelp": "Das kleine Bild im Browser-Tab und in Lesezeichen. Quadratisch, am besten als SVG. Für ein PNG beim Hochladen „Auf {size} Pixel begrenzen“ abschalten: Sonst wird daraus ein AVIF, das nicht jeder Browser als Icon zeigt.",
         "postsPerPage": "Beiträge pro Seite",
         "postsPerPageHelp": "So viele Beiträge zeigen die Startseite und jede weitere Seite der Liste.",
         "footer": "Fußzeile",
@@ -266,6 +274,7 @@
         "required": "Dieses Feld ist erforderlich.",
         "postsPerPage": "Bitte eine ganze Zahl ab 1 eingeben.",
         "icon": "Ein Symbolname sieht aus wie i-simple-icons-mastodon.",
+        "url": "Die Adresse sieht aus wie https://example.org, ohne Pfad.",
         "summary": "Ein Feld ist noch nicht in Ordnung. | {count} Felder sind noch nicht in Ordnung."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Monat",
       "reload": "Neu laden",
       "upload": "Hochladen",
+      "limit": "Auf {size} Pixel begrenzen",
+      "limitHelp": "Verkleinert große Bilder und speichert sie als AVIF. Nur für Dateien abschalten, die in voller Größe heruntergeladen werden sollen, etwa Druckvorlagen.",
+      "recommended": "empfohlen",
+      "kind": {
+        "label": "Art",
+        "all": "Alle",
+        "images": "Bilder",
+        "files": "Dateien"
+      },
       "uploading": "Lädt hoch ({current} von {total})",
       "uploaded": "Bild hochgeladen | {count} Bilder hochgeladen",
       "uploadFailed": "Hochladen fehlgeschlagen",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Ohne eingestelltes Repository (NUXT_PUBLIC_EDITOR_REPOSITORY) und Anmeldung gibt es nichts, woraus sie lesen oder wohin sie schreiben könnte.",
       "loadFailed": "Die Bilder ließen sich nicht laden",
       "noMatch": "Kein Bild passt zur Suche.",
+      "showMore": "Mehr anzeigen",
+      "shownCount": "{shown} von {total} Dateien angezeigt",
       "empty": "Noch keine Bilder. Zum Hochladen Dateien hierher ziehen.",
       "details": "Angaben zum Bild",
       "url": "Adresse",
@@ -364,6 +384,21 @@
         "format": "{name}: Dieses Format nimmt die Mediathek nicht an.",
         "tooLarge": "{name}: Die Datei ist mit {size} zu groß (höchstens {max}).",
         "convert": "Das Bild lässt sich in diesem Browser nicht umwandeln."
+      },
+      "cleanup": {
+        "start": "Unverwendete suchen",
+        "title": "Eine unverwendete Datei | {count} unverwendete Dateien",
+        "none": "Keine unverwendeten Dateien gefunden.",
+        "help": "Kein Beitrag, keine Seite, kein Kasten der Seitenleiste und keine Einstellung verweist auf diese Dateien. Geprüft werden nur Uploads, höchstens {limit} auf einmal. Nimm das Häkchen weg, wo eine Datei bleiben soll.",
+        "more": "Es gibt weitere: Die nächsten folgen, sobald diese erledigt sind.",
+        "pick": "{name} entfernen",
+        "remove": "Datei entfernen | {count} Dateien entfernen",
+        "confirm": "Die Datei endgültig entfernen? | {count} Dateien endgültig entfernen?",
+        "removed": "Datei entfernt | {count} Dateien entfernt",
+        "stillUsed": "Eine Datei wird inzwischen verwendet und ist geblieben. | {count} Dateien werden inzwischen verwendet und sind geblieben.",
+        "skip": "Alle behalten, nächste zeigen",
+        "close": "Beenden",
+        "failed": "Die Suche nach unverwendeten Dateien ist fehlgeschlagen"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Einstellungen geändert",
       "oldFileRemoved": "Alte Datei von „{title}“ entfernt",
       "imageUploaded": "Bild {name} hochgeladen",
-      "imageDeleted": "Bild {name} gelöscht"
+      "imageDeleted": "Bild {name} gelöscht",
+      "fileUploaded": "Datei {name} hochgeladen",
+      "fileDeleted": "Datei {name} gelöscht",
+      "categoriesChanged": "Kategorienbaum geändert",
+      "mediaCleaned": "Unverwendete Dateien entfernt: {count}"
+    },
+    "categories": {
+      "tree": "Kategorienbaum",
+      "treeHelp": "Zieh eine Kategorie auf eine andere, um sie darunter einzuordnen, oder an deren Rand, um sie daneben zu stellen; die Schaltflächen einer Zeile tun dasselbe Schritt für Schritt. Der Baum gilt, sobald er gespeichert ist. Im Blog zeigt die Seite einer Kategorie auch die Beiträge der Kategorien darunter.",
+      "empty": "Noch keine Kategorien.",
+      "loadFailed": "Die Kategorien konnten nicht geladen werden",
+      "posts": "Beiträge: {count}",
+      "levelTop": "oberste Ebene",
+      "levelBelow": "Ebene {level}, unter „{parent}“",
+      "shift": {
+        "up": "Nach oben",
+        "down": "Nach unten",
+        "out": "Eine Ebene höher",
+        "in": "Unter die Kategorie darüber"
+      },
+      "shiftLabel": {
+        "up": "„{name}“ nach oben verschieben",
+        "down": "„{name}“ nach unten verschieben",
+        "out": "„{name}“ eine Ebene höher stellen",
+        "in": "„{name}“ unter die Kategorie darüber einordnen"
+      },
+      "movedTop": "„{name}“ steht jetzt auf der obersten Ebene, Platz {position} von {total}. Der Baum ist noch nicht gespeichert.",
+      "movedBelow": "„{name}“ steht jetzt unter „{parent}“, Platz {position} von {total}. Der Baum ist noch nicht gespeichert.",
+      "unsaved": "Baum nicht gespeichert",
+      "save": "Baum speichern",
+      "reset": "Zurücksetzen",
+      "clean": "Der Baum ist unverändert",
+      "commitHint": "Den Baum als einen Commit ins Repository schreiben",
+      "saved": "Kategorien gespeichert",
+      "notSaved": "Kategorien nicht gespeichert",
+      "resetDone": "Der Baum ist wieder wie gespeichert.",
+      "new": "Neue Kategorie",
+      "name": "Name",
+      "newHelp": "Sie steht am Ende der obersten Ebene. Ein Beitrag bekommt seine Kategorien im Beitragseditor.",
+      "taken": "Eine Kategorie mit diesem Namen gibt es schon.",
+      "add": "Hinzufügen",
+      "added": "Kategorie „{name}“ hinzugefügt. Der Baum ist noch nicht gespeichert.",
+      "remove": "Aus dem Baum entfernen",
+      "removeLabel": "„{name}“ aus dem Baum entfernen",
+      "removeBlocked": "Beiträge tragen diese Kategorie ({count}). Solange bleibt sie im Baum.",
+      "removed": "„{name}“ entfernt. Der Baum ist noch nicht gespeichert."
     }
   }
 }

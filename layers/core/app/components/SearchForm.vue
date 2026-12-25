@@ -4,7 +4,7 @@ const term = ref(typeof route.query.q === 'string' ? route.query.q : '')
 
 function submit() {
   const query = term.value.trim()
-  if (query) navigateTo({ path: '/search', query: { q: query } })
+  if (query) navigateTo({ path: '/search/', query: { q: query } })
 }
 </script>
 

@@ -63,14 +63,15 @@ Everything that editors change lives under `content/` of the site:
 
 | Path | Content |
 |---|---|
-| `settings.yml` | title, header image, menu, channels, posts per page |
+| `settings.yml` | title, header image, icon, menu, channels, posts per page |
 | `posts/YYYY-MM-DD-slug.md` | posts |
 | `pages/slug.md` | static pages, reachable under `/slug` |
 | `sidebar/NN-name.md` | boxes of the sidebar |
+| `categories.yml` | which category belongs to which, and their order |
 
 ### Posts
 
-The address of a post is `/<id>/<slug>`; the slug is the file name without the date.
+The address of a post is `/<id>/<slug>/`; the slug is the file name without the date.
 
 | Field | Meaning |
 |---|---|
@@ -81,10 +82,28 @@ The address of a post is `/<id>/<slug>`; the slug is the file name without the d
 | `categories`, `tags` | categories and tags |
 | `featured`, `featuredImage` | the post appears in the slider on the home page |
 | `pinned` | the post stays at the top of the list and has a coloured background |
+| `draft` | the post is saved but appears nowhere on the public site: no page, no list, no search. Static pages know the field too |
 
 The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point.
 
-Besides posts and static pages the public site has these addresses: `/page/<n>` for the further pages of the post list, `/category/<slug>` and `/tag/<slug>` for the posts of a category or a tag (further pages under `/category/<slug>/page/<n>` and `/tag/<slug>/page/<n>`), and `/search?q=<term>` for the search.
+Besides posts and static pages the public site has these addresses: `/page/<n>/` for the further pages of the post list, `/category/<slug>/` and `/tag/<slug>/` for the posts of a category or a tag (further pages under `/category/<slug>/page/<n>/` and `/tag/<slug>/page/<n>/`), and `/search?q=<term>` for the search.
+
+Addresses end in a slash, as in the WordPress scheme: the links the site writes have that form (`shared/utils/postRoute.ts`; a menu target `/about` is linked as `/about/`), and the static build stores a page as `<address>/index.html`. With `url` in the settings (`https://example.org`) every public page names its own address under it as `<link rel="canonical">` and `og:url`, without the query; without `url` there is neither. The host should serve the form with the slash and not redirect it away (on Vercel `"trailingSlash": true` in `vercel.json`).
+
+### Categories
+
+A post only names its categories. `categories.yml` puts them into a tree: a list of names, each with the name of its parent, in the order they are shown (`shared/utils/categoryTree.ts`).
+
+```yaml
+categories:
+  - name: Events
+  - name: Reports
+    parent: Events
+```
+
+- The page of a category also shows the posts of the categories below it, and the sidebar box lists the tree with these counts; categories without a post are left out there.
+- Two names are the same category when their slugs are. A category posts name but the file does not stands at the top; a parent that does not exist is ignored. Without the file all categories stand next to each other.
+- Tags have no tree.
 
 The search runs in the browser and covers titles, descriptions, categories and tags, not the full text of the posts. Its results show title, date and description.
 
@@ -132,6 +151,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 |---|---|
 | `/admin` | Posts: table of all posts |
 | `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
+| `/admin/categories` | the tree of the categories |
 | `/admin/media` | media library |
 | `/admin/pages` | Pages: table of the static pages |
 | `/admin/page/<slug>` | one page; `/admin/page/new` starts a new one |
@@ -166,6 +186,16 @@ The screen for a post has two columns:
 - The slug is the file name and the address (`/about`). Changing it on an existing page moves the file: the new one is created, then the old one is removed (two commits). Links to the old address are not adjusted.
 - A slug cannot be one of the first path segments the site uses itself (`admin`, `search`, `category`, `tag`, `page`, `auth`, `api`; also `new`, which the editor needs for `/admin/page/new`), and not the slug of another page.
 
+### Drafts
+
+The details of a post and of a page have a switch “Draft”. A draft is a file in the repository like any other, with `draft: true`; the lists of the administration mark it. The public site leaves it out where it reads its index of posts, so no list, neighbour link, sidebar box or search knows it, and its address answers with 404.
+
+### Categories
+
+`/admin/categories` shows the categories as a tree with the number of posts. A category moves, with everything below it, by dragging it onto another one (the middle of a row puts it below that category, the upper and lower edge next to it) or with the four buttons of its row: up, down, one level up, below the category above. Every move is announced to screen readers, and the level of a row is also said in words. The tree is written as one commit that changes only `categories.yml`.
+
+A new category is added at the top level. A category leaves the tree only while no post carries it; the ones below it move up. Renaming a category or a tag across all posts is not part of this screen yet.
+
 ### Sidebar boxes
 
 `/admin/sidebar` follows the widgets screen of WordPress. On one side are the available kinds of boxes, each with "Add"; on the other the sidebar with its boxes in order, as cards. On narrow screens the two stack, the sidebar first.
@@ -176,10 +206,12 @@ The screen for a post has two columns:
 
 ### Settings
 
-`/admin/settings` is a form for `content/settings.yml`: title, tagline, header image (from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+`/admin/settings` is a form for `content/settings.yml`: title, address of the site, tagline, header image and icon (both from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+
+The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Limit to 1600 pixels” switched off, otherwise it becomes an AVIF, which Safari does not show as an icon.
 
 - Saving writes the file as one commit. Keys the form does not know stay in the file, and so do comments and the layout of everything that has not changed (`shared/utils/settingsFile.ts`).
-- The form applies the rules of the `settings` collection (title and every field of a row required, posts per page a number) and on top of them wants a whole number from 1 and an icon name of the form `i-<set>-<name>`.
+- The form applies the rules of the `settings` collection (title and every field of a row required, posts per page a number) and on top of them wants a whole number from 1, an icon name of the form `i-<set>-<name>` and, if given, an address of the site of the form `https://example.org` without a path.
 
 ### Accessibility
 
@@ -246,18 +278,34 @@ So far the flow has only been tested against a local mock of the GitHub API, not
 
 The areas added with the side menu (post list with its toggles, pages, sidebar boxes, settings) have not been saved against a real repository yet either.
 
-Not built yet: drafts (every save publishes), a trash for deleted posts and pages.
+Not built yet: a trash for deleted posts and pages.
 
 Taken over from the wiki project are the list rule (`tiptap-extensions/orderedList.ts`: only digits open a numbered list, otherwise an abbreviation such as "e.g." at the start of a paragraph would become a list) and the link dialog.
+
+### Images and audio in a text
+
+`![description](address)` is rendered by `components/ContentMedia.vue` (`utils/contentComponents.ts` hands it to every `ContentRenderer`, on the site and in the preview of the editor).
+
+- **Audio:** an address that ends in an audio format (`.mp3`, also `.ogg`, `.m4a`, `.wav`) becomes the player of the browser, with the description as its title and a link to download the file. Markdown has no notation of its own for audio; this one stays valid Markdown.
+- **Smaller versions:** while the Markdown files are read, `modules/media-steps.ts` looks in `public/` for the narrower versions of every image (see the media library below) and writes them into the page as `srcset` and `sizes`, with `width` and `height` of the full image. The browser then loads the narrowest file that is enough. Nothing is loaded in the browser for this, and no image is computed during the build.
+- **Full image:** such an image links to its full version, unless it already stands inside a link. If the full version is an original kept in its own format (wider than the largest step), the page shows the largest step and only the link leads to the original.
+- **Thumbnail:** the thumbnail of a post uses its narrowest version (`imageThumb`, filled while reading, not written by hand).
+- **Layout:** `sizes` needs the width of the text column. A theme with another layout sets it in its `nuxt.config.ts`: `mediaSteps: { column: '46rem', breakpoint: '48rem' }`.
+- The preview of the editor parses the text in the browser and shows the full images.
 
 ### Media library
 
 `/admin/media` shows all images of the site, that is everything under `publicPath`, as a masonry grid: most recent months first, with search and a month filter. There are no albums. The same library opens as a picker dialog from the image button of the editor and next to the fields for the thumbnail and the slider image.
 
 - **Uploading:** through the button or by dropping files. Every image is a commit and ends up under `uploads/<year>/<month>/`; the file name is derived from the original (lower case, hyphens), with `-2` on a clash.
-- **Always AVIF:** JPEG, PNG and WebP are scaled down in the browser to an edge length of at most 1600 px and converted to AVIF (`app/utils/imagePrepare.ts`, encoder `@jsquash/avif` as WebAssembly, loaded only on the first upload). SVG, GIF and AVIF stay as they are. After conversion a limit of 2 MB applies.
+- **AVIF by default:** JPEG, PNG and WebP are scaled down in the browser to an edge length of at most 1600 px and converted to AVIF (`app/utils/imagePrepare.ts`, encoder `@jsquash/avif` as WebAssembly, loaded only on the first upload). SVG, GIF and AVIF stay as they are. After conversion a limit of 2 MB applies.
+- **Keeping the original:** the upload has an option “Limit to 1600 pixels”, preselected and marked as recommended. Switched off, the file is stored exactly as it is, up to 10 MB instead of 2 MB: for print templates, maps and other files meant to be downloaded in their own size and format.
+- **Smaller versions:** files named `<name>.480.avif`, `<name>.960.avif` or `<name>.1600.avif` are narrower versions of the image next to them (`isMediaStep` in `shared/utils/mediaFile.ts`). The media library does not list them, uses the narrowest as the picture of the tile and deletes them together with their image. The upload does not create them; an import can bring them along.
+- **Other files:** besides images the media library takes PDF, MP3 and key files (`.asc`), told by their extension, unchanged and up to 10 MB (audio 20 MB). They appear as tiles with a symbol and their name; a filter shows all entries, only images or only files. A field that needs an image (thumbnail, header image) offers images only.
+- **Into a text:** an image is inserted with its description, a PDF or key file as a link with its name, an MP3 as a player.
 - **Visible at once:** the site serves a new image only after the next build. Until then the media library, the editor and the preview fetch it from the repository (`useMediaFallback`, `tiptap-extensions/mediaImage.ts`).
 - **Deleting:** before that, the usage check shows in which Markdown and YAML files of the content folder the address of the image appears.
+- **Cleaning up:** “Find unused” lists up to 25 files under `uploads/` that no Markdown or YAML file of the content folder refers to, neither by their own address nor by that of a smaller version (`shared/utils/mediaUsage.ts`). All are ticked; what should stay is unticked, and the rest is removed in a single commit together with its smaller versions. Right before removing, the texts are read once more, and what is used by now stays. The next batch follows, without the files that were kept. Files outside `uploads/` are never offered: they can belong to the theme.
 - Without a configured repository the media library shows only a notice.
 
 The grid (`components/MasonryGrid.vue`) puts every entry into the column that is currently the shortest. GitHub's file tree does not know the aspect ratios; the media library reads them from the loaded images and then redistributes.

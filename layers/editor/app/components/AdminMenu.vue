@@ -23,6 +23,7 @@ function entry(label: string, icon: string, to: string, active: boolean): Naviga
 
 const areas = computed<NavigationMenuItem[]>(() => [
   entry(t('editor.common.posts'), 'i-lucide-file-text', '/admin', route.path.replace(/\/$/, '') === '/admin' || isActive('/admin/post')),
+  entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/admin/categories', isActive('/admin/categories')),
   entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/admin/media', isActive('/admin/media')),
   entry(t('editor.common.pages'), 'i-lucide-files', '/admin/pages', isActive('/admin/pages', '/admin/page')),
   entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/admin/sidebar', isActive('/admin/sidebar')),

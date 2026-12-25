@@ -14,7 +14,8 @@
       "save": "Spara",
       "delete": "Ta bort",
       "cancel": "Avbryt",
-      "unknownError": "Okänt fel"
+      "unknownError": "Okänt fel",
+      "categories": "Kategorier"
     },
     "menu": {
       "title": "Administration",
@@ -118,7 +119,9 @@
         "image": "Förhandsvisningsbild",
         "pickFromLibrary": "Välj från mediabiblioteket",
         "featuredImage": "Bild för bildspelet",
-        "featuredImageHelp": "Visas i bildspelet på startsidan så länge inlägget är utvalt."
+        "featuredImageHelp": "Visas i bildspelet på startsidan så länge inlägget är utvalt.",
+        "draft": "Utkast",
+        "draftHelp": "Ett utkast är sparat men visas inte på webbplatsen."
       },
       "text": {
         "label": "Text",
@@ -126,7 +129,8 @@
         "source": "Källkod",
         "sourceLabel": "Markdown-källkod",
         "placeholder": "Skriv text …"
-      }
+      },
+      "draftBadge": "Utkast"
     },
     "pages": {
       "new": "Ny sida",
@@ -234,9 +238,13 @@
       "general": "Allmänt",
       "fields": {
         "title": "Bloggens rubrik",
+        "url": "Webbplatsens adress",
+        "urlHelp": "Adressen där bloggen är publicerad, till exempel https://example.org. Varje sida anger då sin kanoniska adress.",
         "tagline": "Slogan",
         "taglineHelp": "En kort rad som hör ihop med rubriken.",
         "headerImage": "Sidhuvudsbild",
+        "siteIcon": "Webbplatsens ikon",
+        "siteIconHelp": "Den lilla bilden i webbläsarfliken och i bokmärken. Kvadratisk, helst som SVG. För en PNG: stäng av ”Begränsa till {size} pixlar” vid uppladdningen, annars blir den en AVIF som inte alla webbläsare visar som ikon.",
         "postsPerPage": "Inlägg per sida",
         "postsPerPageHelp": "Så många inlägg visar startsidan och varje följande sida i listan.",
         "footer": "Sidfot",
@@ -266,6 +274,7 @@
         "required": "Det här fältet är obligatoriskt.",
         "postsPerPage": "Ange ett heltal från 1 och uppåt.",
         "icon": "Ett ikonnamn ser ut som i-simple-icons-mastodon.",
+        "url": "Adressen ser ut som https://example.org, utan sökväg.",
         "summary": "Ett fält behöver fortfarande åtgärdas. | {count} fält behöver fortfarande åtgärdas."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Månad",
       "reload": "Ladda om",
       "upload": "Ladda upp",
+      "limit": "Begränsa till {size} pixlar",
+      "limitHelp": "Förminskar stora bilder och sparar dem som AVIF. Stäng bara av för filer som ska laddas ner i full storlek, till exempel tryckmallar.",
+      "recommended": "rekommenderas",
+      "kind": {
+        "label": "Typ",
+        "all": "Alla",
+        "images": "Bilder",
+        "files": "Filer"
+      },
       "uploading": "Laddar upp ({current} av {total})",
       "uploaded": "Bilden har laddats upp | {count} bilder har laddats upp",
       "uploadFailed": "Uppladdningen misslyckades",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Utan ett inställt repo (NUXT_PUBLIC_EDITOR_REPOSITORY) och en inloggning finns det inget att läsa från eller skriva till.",
       "loadFailed": "Bilderna kunde inte laddas",
       "noMatch": "Ingen bild matchar sökningen.",
+      "showMore": "Visa fler",
+      "shownCount": "{shown} av {total} filer visas",
       "empty": "Inga bilder än. Dra filer hit för att ladda upp dem.",
       "details": "Bilddetaljer",
       "url": "Adress",
@@ -364,6 +384,21 @@
         "format": "{name}: Mediabiblioteket tar inte emot det här formatet.",
         "tooLarge": "{name}: Filen är för stor, {size} (högst {max}).",
         "convert": "Bilden kan inte konverteras i den här webbläsaren."
+      },
+      "cleanup": {
+        "start": "Sök oanvända",
+        "title": "En oanvänd fil | {count} oanvända filer",
+        "none": "Inga oanvända filer hittades.",
+        "help": "Inget inlägg, ingen sida, ingen ruta i sidofältet och ingen inställning hänvisar till de här filerna. Bara uppladdningar kontrolleras, högst {limit} åt gången. Avmarkera det som ska vara kvar.",
+        "more": "Det finns fler: nästa följer när de här är klara.",
+        "pick": "Ta bort {name}",
+        "remove": "Ta bort filen | Ta bort {count} filer",
+        "confirm": "Ta bort filen för gott? | Ta bort {count} filer för gott?",
+        "removed": "Filen togs bort | {count} filer togs bort",
+        "stillUsed": "En fil används numera och blev kvar. | {count} filer används numera och blev kvar.",
+        "skip": "Behåll alla, visa nästa",
+        "close": "Avsluta",
+        "failed": "Sökningen efter oanvända filer misslyckades"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Inställningar ändrade",
       "oldFileRemoved": "Gammal fil för ”{title}” borttagen",
       "imageUploaded": "Bilden {name} uppladdad",
-      "imageDeleted": "Bilden {name} borttagen"
+      "imageDeleted": "Bilden {name} borttagen",
+      "fileUploaded": "Laddade upp filen {name}",
+      "fileDeleted": "Tog bort filen {name}",
+      "categoriesChanged": "Ändrade kategoriträdet",
+      "mediaCleaned": "Oanvända filer borttagna: {count}"
+    },
+    "categories": {
+      "tree": "Kategoriträd",
+      "treeHelp": "Dra en kategori till en annan för att lägga den under den, eller till dess kant för att ställa den bredvid; knapparna på en rad gör samma sak steg för steg. Trädet gäller när det har sparats. På bloggen visar sidan för en kategori även inläggen i kategorierna under den.",
+      "empty": "Inga kategorier ännu.",
+      "loadFailed": "Kategorierna kunde inte läsas in",
+      "posts": "Inlägg: {count}",
+      "levelTop": "översta nivån",
+      "levelBelow": "nivå {level}, under ”{parent}”",
+      "shift": {
+        "up": "Upp",
+        "down": "Ned",
+        "out": "En nivå upp",
+        "in": "Under kategorin ovanför"
+      },
+      "shiftLabel": {
+        "up": "Flytta ”{name}” uppåt",
+        "down": "Flytta ”{name}” nedåt",
+        "out": "Flytta ”{name}” en nivå upp",
+        "in": "Lägg ”{name}” under kategorin ovanför"
+      },
+      "movedTop": "”{name}” ligger nu på översta nivån, plats {position} av {total}. Trädet är inte sparat ännu.",
+      "movedBelow": "”{name}” ligger nu under ”{parent}”, plats {position} av {total}. Trädet är inte sparat ännu.",
+      "unsaved": "Trädet är inte sparat",
+      "save": "Spara trädet",
+      "reset": "Återställ",
+      "clean": "Trädet är oförändrat",
+      "commitHint": "Skriv trädet till arkivet som en commit",
+      "saved": "Kategorierna har sparats",
+      "notSaved": "Kategorierna sparades inte",
+      "resetDone": "Trädet är som sparat igen.",
+      "new": "Ny kategori",
+      "name": "Namn",
+      "newHelp": "Den hamnar sist på översta nivån. Ett inlägg får sina kategorier i inläggsredigeraren.",
+      "taken": "Det finns redan en kategori med det namnet.",
+      "add": "Lägg till",
+      "added": "Kategorin ”{name}” har lagts till. Trädet är inte sparat ännu.",
+      "remove": "Ta bort ur trädet",
+      "removeLabel": "Ta bort ”{name}” ur trädet",
+      "removeBlocked": "Inlägg har den här kategorin ({count}). Så länge stannar den i trädet.",
+      "removed": "”{name}” har tagits bort. Trädet är inte sparat ännu."
     }
   }
 }

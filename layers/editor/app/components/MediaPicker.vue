@@ -4,6 +4,11 @@ import type { MediaItem } from '../composables/useMediaStore'
 // Picker dialog: the media library in a window. Uploading works in it just the same.
 const open = defineModel<boolean>('open', { required: true })
 
+defineProps<{
+  // Only images can be picked.
+  imagesOnly?: boolean
+}>()
+
 const emit = defineEmits<{
   select: [item: MediaItem]
 }>()
@@ -26,6 +31,7 @@ function onSelect(item: MediaItem) {
     <template #body>
       <MediaLibrary
         selectable
+        :images-only="imagesOnly"
         @select="onSelect"
       />
     </template>

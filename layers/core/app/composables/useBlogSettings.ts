@@ -4,8 +4,10 @@ export async function useBlogSettings() {
 
   return computed(() => ({
     title: data.value?.title ?? 'Blog',
+    url: data.value?.url,
     tagline: data.value?.tagline,
     headerImage: data.value?.headerImage,
+    icon: data.value?.icon,
     postsPerPage: data.value?.postsPerPage ?? 10,
     menu: data.value?.menu ?? [],
     channels: data.value?.channels ?? [],

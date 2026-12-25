@@ -44,5 +44,8 @@
   "term": {
     "category": "Rubrika",
     "tag": "Štítek"
+  },
+  "media": {
+    "download": "Stáhnout {name}"
   }
 }

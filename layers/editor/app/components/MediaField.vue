@@ -34,6 +34,7 @@ function onPicked(item: MediaItem) {
 
   <MediaPicker
     v-model:open="pickerOpen"
+    images-only
     @select="onPicked"
   />
 </template>

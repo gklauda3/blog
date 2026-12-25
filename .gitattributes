@@ -1,0 +1,14 @@
+# Text files are stored and checked out with LF on every system.
+* text=auto eol=lf
+
+# Never treated as text: no line ending conversion, no text diff.
+*.avif binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.pdf  binary
+*.mp3  binary
+*.woff2 binary

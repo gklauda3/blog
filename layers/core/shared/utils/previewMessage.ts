@@ -19,6 +19,8 @@ export interface PostDraft {
   featured: boolean
   featuredImage: string
   pinned: boolean
+  // Not on the public site yet (`draft: true` in the file).
+  isDraft: boolean
   markdown: string
 }
 
@@ -28,6 +30,8 @@ export interface PageDraft {
   slug: string
   title: string
   description: string
+  // Not on the public site yet (`draft: true` in the file).
+  isDraft: boolean
   markdown: string
 }
 
@@ -51,7 +55,7 @@ export function stripFrontmatter(raw: string): string {
 }
 
 export function emptyPageDraft(): PageDraft {
-  return { slug: '', title: '', description: '', markdown: '' }
+  return { slug: '', title: '', description: '', isDraft: false, markdown: '' }
 }
 
 export function emptyDraft(postId: number, date: string): PostDraft {
@@ -67,6 +71,7 @@ export function emptyDraft(postId: number, date: string): PostDraft {
     featured: false,
     featuredImage: '',
     pinned: false,
+    isDraft: false,
     markdown: ''
   }
 }

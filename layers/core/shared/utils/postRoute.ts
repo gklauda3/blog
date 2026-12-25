@@ -9,9 +9,38 @@ export function postSlug(stem: string): string {
   return fileName.replace(/^\d{4}-\d{2}-\d{2}-/, '')
 }
 
-/** Address of a post in the WordPress scheme: `/<id>/<slug>` */
+// Addresses of the site end in a slash, as in the WordPress scheme: a static
+// host serves a page as `<address>/index.html`, and links, canonical address
+// and delivered address stay one and the same form.
+
+/** Address of a post in the WordPress scheme: `/<id>/<slug>/` */
 export function postPath(post: PostRef): string {
-  return `/${post.postId}/${postSlug(post.stem)}`
+  return `/${post.postId}/${postSlug(post.stem)}/`
+}
+
+/**
+ * An address inside the site in its one form, with the closing slash:
+ * `/about` → `/about/`, `/about#team` → `/about/#team`. Addresses of other
+ * sites and of files (`/feed.xml`) stay as they are. A file is what ends in
+ * a dot and an extension with a letter in it: `/12/release-2.0` is a page.
+ */
+export function sitePath(to: string): string {
+  if (!to.startsWith('/') || to.startsWith('//')) return to
+  const cut = to.search(/[?#]/)
+  const path = cut === -1 ? to : to.slice(0, cut)
+  if (path.endsWith('/') || /\.[a-z0-9]*[a-z][a-z0-9]*$/i.test(path)) return to
+  return `${path}/${to.slice(path.length)}`
+}
+
+/**
+ * Full address of a page for `rel="canonical"`: the address of the site from
+ * the settings plus the path of that page. Without a usable site address
+ * there is none.
+ */
+export function canonicalUrl(siteUrl: string | undefined, path: string): string | undefined {
+  const base = siteUrl?.trim().replace(/\/+$/, '')
+  if (!base || !/^https?:\/\/[^/\s]+/i.test(base)) return undefined
+  return `${base}${sitePath(path.startsWith('/') ? path : `/${path}`)}`
 }
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
@@ -28,16 +57,16 @@ export function termSlug(name: string): string {
 }
 
 export function termPath(kind: 'category' | 'tag', name: string): string {
-  return `/${kind === 'category' ? 'category' : 'tag'}/${termSlug(name)}`
+  return `/${kind === 'category' ? 'category' : 'tag'}/${termSlug(name)}/`
 }
 
 export function listPath(page: number): string {
-  return page <= 1 ? '/' : `/page/${page}`
+  return page <= 1 ? '/' : `/page/${page}/`
 }
 
 /** Address of a page of a category or a tag; `term` is its name or its slug. */
 export function termPagePath(kind: 'category' | 'tag', term: string, page: number): string {
-  return page <= 1 ? termPath(kind, term) : `${termPath(kind, term)}/page/${page}`
+  return page <= 1 ? termPath(kind, term) : `${termPath(kind, term)}page/${page}/`
 }
 
 /** `"3"` → 3; anything that is not a whole number from `min` → undefined. */

@@ -44,5 +44,8 @@
   "term": {
     "category": "Kategori",
     "tag": "Etikett"
+  },
+  "media": {
+    "download": "Ladda ner {name}"
   }
 }

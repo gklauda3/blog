@@ -9,6 +9,7 @@ export interface PostSummary {
   categories: string[]
   pinned: boolean
   featured: boolean
+  isDraft: boolean
   // The file behind the entry, so that the list can switch a flag or delete
   // the post without loading it again.
   stored: StoredFile
@@ -42,13 +43,14 @@ export function usePostStore() {
       categories: draft.categories,
       pinned: draft.pinned,
       featured: draft.featured,
+      isDraft: draft.isDraft,
       stored
     }
   }
 
   async function listPosts(): Promise<PostSummary[]> {
     if (!files.canSave.value) {
-      const posts = await queryCollection('posts').select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured').all()
+      const posts = await queryCollection('posts').select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft').all()
       return posts.map((post) => {
         const stem = post.stem.replace(`${POSTS_DIR}/`, '')
         return {
@@ -59,6 +61,7 @@ export function usePostStore() {
           categories: [...post.categories],
           pinned: post.pinned,
           featured: post.featured,
+          isDraft: post.draft,
           stored: { stem, raw: '', sha: '' }
         }
       })
@@ -84,6 +87,7 @@ export function usePostStore() {
         featured: post.featured,
         featuredImage: post.featuredImage ?? '',
         pinned: post.pinned,
+        isDraft: post.draft,
         markdown: stripFrontmatter(post.rawbody ?? '')
       }
       return { draft, stored: { stem, raw: '', sha: '' } }

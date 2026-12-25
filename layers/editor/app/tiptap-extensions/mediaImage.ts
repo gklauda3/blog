@@ -22,6 +22,18 @@ export const mediaImage = Image.extend<MediaImageOptions>({
 
   addNodeView() {
     return ({ node }) => {
+      // An address that ends in an audio format is a player on the site
+      // (ContentMedia.vue); the editor shows the same.
+      if (typeof node.attrs.src === 'string' && isAudioAddress(node.attrs.src)) {
+        const audio = document.createElement('audio')
+        audio.controls = true
+        audio.preload = 'none'
+        audio.src = node.attrs.src
+        audio.className = 'block w-full'
+        if (typeof node.attrs.alt === 'string') audio.setAttribute('aria-label', node.attrs.alt)
+        return { dom: audio, ignoreMutation: () => true }
+      }
+
       const dom = document.createElement('img')
       // The fallback for the rest of the document is to skip this image.
       dom.dataset.mediaFallback = 'own'

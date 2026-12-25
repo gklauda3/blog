@@ -7,6 +7,8 @@ import type { MediaItem, MediaUsage } from '../composables/useMediaStore'
 const props = defineProps<{
   // Picker mode: the detail column offers "Use".
   selectable?: boolean
+  // Only images: for a field that needs one (thumbnail, header image).
+  imagesOnly?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -21,6 +23,15 @@ const language = useInterfaceLanguage()
 const ALL_MONTHS = 'all'
 const search = ref('')
 const month = ref(ALL_MONTHS)
+// 'all', 'image' or 'file' (documents and audio).
+const kind = ref<'all' | 'image' | 'file'>('all')
+const kindItems = computed(() => [
+  { label: t('editor.media.kind.all'), value: 'all' },
+  { label: t('editor.media.kind.images'), value: 'image' },
+  { label: t('editor.media.kind.files'), value: 'file' }
+])
+const isImage = (item: MediaItem) => item.kind === 'image'
+const fileIcon = (item: MediaItem) => item.kind === 'audio' ? 'i-lucide-file-audio' : item.type === 'application/pdf' ? 'i-lucide-file-text' : 'i-lucide-file-key'
 const selected = ref<MediaItem>()
 
 const monthItems = computed(() => {
@@ -32,9 +43,30 @@ const visible = computed(() => {
   const term = search.value.trim().toLowerCase()
   return media.items.value.filter(item =>
     (month.value === ALL_MONTHS || item.month === month.value)
+    && (!props.imagesOnly || isImage(item))
+    && (kind.value === 'all' || (kind.value === 'image') === isImage(item))
     && (!term || item.path.toLowerCase().includes(term))
   )
 })
+
+// A library holds thousands of files, and a browser that draws them all at
+// once runs out of memory. So only a page of them is drawn, and more on
+// request. Search and filters still work on all files.
+const PAGE_SIZE = 60
+const drawnCount = ref(PAGE_SIZE)
+const drawn = computed(() => visible.value.slice(0, drawnCount.value))
+watch([search, month, kind], () => {
+  drawnCount.value = PAGE_SIZE
+})
+const moreButton = useTemplateRef<HTMLElement>('moreButton')
+async function showMore() {
+  const first = drawnCount.value
+  drawnCount.value += PAGE_SIZE
+  // The keyboard goes on where the new files start.
+  await nextTick()
+  const thumbs = moreButton.value?.closest('[data-media-wall]')?.querySelectorAll<HTMLElement>('[data-media-thumb]')
+  thumbs?.[first]?.focus({ preventScroll: true })
+}
 
 // Grid: the aspect ratios are not in the file tree of GitHub. Every loaded
 // image reports its own. Distribution, however, follows a state that only
@@ -76,17 +108,22 @@ onMounted(() => reload())
 const fileInput = ref<HTMLInputElement>()
 const uploading = ref<{ current: number, total: number }>()
 const dropActive = ref(false)
+// Recommended and preselected: only a file meant for download in its own
+// size (a print template, a map) should be stored as it is.
+const limitSize = ref(true)
 
 async function upload(files: File[]) {
-  const images = files.filter(file => file.type.startsWith('image/'))
+  // What the media library does not know is passed on too: the upload names the file it refuses.
+  const images = files.filter(file => file.size > 0)
   if (!images.length || uploading.value) return
   uploading.value = { current: 0, total: images.length }
   try {
-    const added = await media.upload(images, (done, total) => {
+    const added = await media.upload(images, { limit: limitSize.value }, (done, total) => {
       uploading.value = { current: Math.min(done + 1, total), total }
     })
     month.value = ALL_MONTHS
     search.value = ''
+    drawnCount.value = PAGE_SIZE
     selected.value = added[0]
     toast.add({
       title: t('editor.media.uploaded', { count: added.length }, added.length),
@@ -172,6 +209,97 @@ async function remove() {
   }
 }
 
+// Cleaning up: a batch of files that no text refers to, to look through and
+// remove in one go. The batch is small on purpose: it can be checked by eye.
+const CLEANUP_BATCH = 25
+const cleanup = ref<{ items: MediaItem[], more: boolean, picked: Set<string> }>()
+const cleanupBusy = ref(false)
+const cleanupConfirm = ref(false)
+const cleanupHeading = ref<HTMLElement>()
+// Seen in this round and not removed: the next batch leaves them out.
+const cleanupKept = new Set<string>()
+
+const pickedCount = computed(() => cleanup.value?.picked.size ?? 0)
+const shown = computed(() => cleanup.value ? cleanup.value.items : drawn.value)
+
+async function searchUnused() {
+  if (cleanupBusy.value) return
+  cleanupBusy.value = true
+  cleanupConfirm.value = false
+  try {
+    const result = await media.findUnused(CLEANUP_BATCH, cleanupKept)
+    selected.value = undefined
+    cleanup.value = { items: result.unused, more: result.more, picked: new Set(result.unused.map(item => item.path)) }
+    // The result replaces the grid: the heading takes the focus and says so.
+    await nextTick()
+    cleanupHeading.value?.focus()
+  } catch (error) {
+    toast.add({
+      title: t('editor.media.cleanup.failed'),
+      description: error instanceof Error ? error.message : t('editor.common.unknownError'),
+      color: 'error',
+      duration: 0
+    })
+  } finally {
+    cleanupBusy.value = false
+  }
+}
+
+function startCleanup() {
+  cleanupKept.clear()
+  searchUnused()
+}
+
+function closeCleanup() {
+  cleanup.value = undefined
+  cleanupConfirm.value = false
+  selected.value = undefined
+}
+
+function togglePick(item: MediaItem, on: boolean) {
+  if (!cleanup.value) return
+  if (on) cleanup.value.picked.add(item.path)
+  else cleanup.value.picked.delete(item.path)
+  cleanupConfirm.value = false
+}
+
+function keepShown() {
+  for (const item of cleanup.value?.items ?? []) cleanupKept.add(item.path)
+}
+
+async function skipBatch() {
+  keepShown()
+  await searchUnused()
+}
+
+async function removePicked() {
+  const state = cleanup.value
+  if (!state || cleanupBusy.value) return
+  cleanupBusy.value = true
+  try {
+    const result = await media.removeUnused(state.items.filter(item => state.picked.has(item.path)))
+    // What stayed, by choice or because a text refers to it by now, is not offered again.
+    keepShown()
+    toast.add({
+      title: t('editor.media.cleanup.removed', { count: result.removed.length }, result.removed.length),
+      description: result.kept.length ? t('editor.media.cleanup.stillUsed', { count: result.kept.length }, result.kept.length) : undefined,
+      color: 'success',
+      icon: 'i-lucide-check'
+    })
+  } catch (error) {
+    toast.add({
+      title: t('editor.media.deleteFailed'),
+      description: error instanceof Error ? error.message : t('editor.common.unknownError'),
+      color: 'error',
+      duration: 0
+    })
+    return
+  } finally {
+    cleanupBusy.value = false
+  }
+  await searchUnused()
+}
+
 async function copyUrl() {
   if (!selected.value) return
   await navigator.clipboard.writeText(selected.value.url)
@@ -213,6 +341,45 @@ async function copyUrl() {
           :loading="media.loading.value"
           @click="reload(true)"
         />
+        <USelect
+          v-if="!props.imagesOnly"
+          v-model="kind"
+          :items="kindItems"
+          size="sm"
+          class="w-32"
+          :aria-label="t('editor.media.kind.label')"
+        />
+        <UButton
+          v-if="!props.selectable"
+          icon="i-lucide-brush-cleaning"
+          color="neutral"
+          variant="outline"
+          size="sm"
+          :loading="cleanupBusy && !cleanup"
+          :disabled="!media.available.value || Boolean(cleanup) || Boolean(uploading)"
+          data-cleanup-start
+          @click="startCleanup"
+        >
+          {{ t('editor.media.cleanup.start') }}
+        </UButton>
+        <UCheckbox
+          v-model="limitSize"
+          :label="t('editor.media.limit', { size: MEDIA_MAX_EDGE })"
+          :description="t('editor.media.limitHelp')"
+          :disabled="Boolean(uploading)"
+        >
+          <template #label>
+            {{ t('editor.media.limit', { size: MEDIA_MAX_EDGE }) }}
+            <UBadge
+              color="neutral"
+              variant="subtle"
+              size="sm"
+              class="ms-1"
+            >
+              {{ t('editor.media.recommended') }}
+            </UBadge>
+          </template>
+        </UCheckbox>
         <UButton
           icon="i-lucide-upload"
           size="sm"
@@ -232,7 +399,10 @@ async function copyUrl() {
         >
       </div>
 
-      <div class="min-h-0 flex-1 overflow-y-auto p-3">
+      <div
+        class="min-h-0 flex-1 overflow-y-auto p-3"
+        data-media-wall
+      >
         <UAlert
           v-if="!media.available.value"
           color="warning"
@@ -249,6 +419,95 @@ async function copyUrl() {
           :title="t('editor.media.loadFailed')"
           :description="loadError"
         />
+        <section
+          v-else-if="cleanup"
+          class="mb-3 rounded-md border border-default bg-elevated/50 p-3"
+          aria-labelledby="media-cleanup-heading"
+          data-cleanup
+        >
+          <h2
+            id="media-cleanup-heading"
+            ref="cleanupHeading"
+            tabindex="-1"
+            class="font-medium outline-none"
+          >
+            {{ cleanup.items.length
+              ? t('editor.media.cleanup.title', { count: cleanup.items.length }, cleanup.items.length)
+              : t('editor.media.cleanup.none') }}
+          </h2>
+          <p
+            v-if="cleanup.items.length"
+            class="text-muted"
+          >
+            {{ t('editor.media.cleanup.help', { limit: CLEANUP_BATCH }) }}
+            <template v-if="cleanup.more">
+              {{ t('editor.media.cleanup.more') }}
+            </template>
+          </p>
+          <p
+            v-if="cleanupConfirm"
+            class="mt-2 font-medium"
+            role="alert"
+          >
+            {{ t('editor.media.cleanup.confirm', { count: pickedCount }, pickedCount) }}
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            <template v-if="cleanup.items.length">
+              <UButton
+                v-if="!cleanupConfirm"
+                icon="i-lucide-trash"
+                color="error"
+                size="sm"
+                :disabled="!pickedCount || cleanupBusy"
+                data-cleanup-remove
+                @click="cleanupConfirm = true"
+              >
+                {{ t('editor.media.cleanup.remove', { count: pickedCount }, pickedCount) }}
+              </UButton>
+              <template v-else>
+                <UButton
+                  color="error"
+                  size="sm"
+                  :loading="cleanupBusy"
+                  data-cleanup-confirm
+                  @click="removePicked"
+                >
+                  {{ t('editor.common.delete') }}
+                </UButton>
+                <UButton
+                  color="neutral"
+                  variant="ghost"
+                  size="sm"
+                  :disabled="cleanupBusy"
+                  @click="cleanupConfirm = false"
+                >
+                  {{ t('editor.common.cancel') }}
+                </UButton>
+              </template>
+              <UButton
+                v-if="cleanup.more && !cleanupConfirm"
+                icon="i-lucide-skip-forward"
+                color="neutral"
+                variant="outline"
+                size="sm"
+                :loading="cleanupBusy"
+                @click="skipBatch"
+              >
+                {{ t('editor.media.cleanup.skip') }}
+              </UButton>
+            </template>
+            <UButton
+              color="neutral"
+              variant="ghost"
+              size="sm"
+              :disabled="cleanupBusy"
+              data-cleanup-close
+              @click="closeCleanup"
+            >
+              {{ t('editor.media.cleanup.close') }}
+            </UButton>
+          </div>
+        </section>
         <p
           v-else-if="media.loaded.value && !visible.length"
           class="p-8 text-center text-muted"
@@ -256,36 +515,84 @@ async function copyUrl() {
           {{ media.items.value.length ? t('editor.media.noMatch') : t('editor.media.empty') }}
         </p>
         <MasonryGrid
-          v-else
-          :items="visible"
+          v-if="media.available.value && !loadError && shown.length"
+          :items="shown"
           :column-width="THUMB_COLUMN_WIDTH"
           :gap="8"
           :item-key="item => item.path"
           :ratio-of="ratioOf"
         >
           <template #default="{ item }">
-            <button
-              type="button"
-              class="block w-full overflow-hidden rounded-md border bg-elevated outline-primary focus-visible:outline-2"
-              :class="selected?.path === item.path ? 'border-primary ring-2 ring-primary' : 'border-default hover:border-accented'"
-              :title="item.name"
-              :aria-pressed="selected?.path === item.path"
-              data-media-thumb
-              @click="selected = item"
-              @dblclick="selectable && emit('select', item)"
-            >
-              <!-- Until the image has loaded, an assumed aspect ratio keeps the space free. -->
-              <img
-                :src="item.url"
-                :alt="item.name"
-                loading="lazy"
-                class="block w-full"
-                :style="{ aspectRatio: ratios.has(item.path) ? undefined : '4 / 3' }"
-                @load="onThumbLoad(item, $event)"
+            <div class="relative">
+              <button
+                type="button"
+                class="block w-full overflow-hidden rounded-md border bg-elevated outline-primary focus-visible:outline-2"
+                :class="selected?.path === item.path ? 'border-primary ring-2 ring-primary' : 'border-default hover:border-accented'"
+                :title="item.name"
+                :aria-pressed="selected?.path === item.path"
+                data-media-thumb
+                @click="selected = item"
+                @dblclick="selectable && emit('select', item)"
               >
-            </button>
+                <!-- Until the image has loaded, an assumed aspect ratio keeps the space free. -->
+                <img
+                  v-if="isImage(item)"
+                  :src="item.thumb ?? item.url"
+                  :alt="item.name"
+                  loading="lazy"
+                  class="block w-full"
+                  :style="{ aspectRatio: ratios.has(item.path) ? undefined : '4 / 3' }"
+                  @load="onThumbLoad(item, $event)"
+                >
+                <!-- A document or an audio file has no picture: symbol and name. -->
+                <span
+                  v-else
+                  class="flex aspect-[4/3] flex-col items-center justify-center gap-1 p-2 text-center"
+                >
+                  <UIcon
+                    :name="fileIcon(item)"
+                    class="size-8 text-muted"
+                    aria-hidden="true"
+                  />
+                  <span class="line-clamp-2 text-xs break-all">{{ item.name }}</span>
+                </span>
+              </button>
+              <UCheckbox
+                v-if="cleanup"
+                :model-value="cleanup.picked.has(item.path)"
+                :aria-label="t('editor.media.cleanup.pick', { name: item.name })"
+                class="absolute top-1 left-1 rounded bg-default/90 p-1"
+                data-cleanup-pick
+                @update:model-value="togglePick(item, $event === true)"
+              />
+            </div>
           </template>
         </MasonryGrid>
+        <div
+          v-if="media.available.value && !loadError && !cleanup && visible.length > PAGE_SIZE"
+          class="flex flex-col items-center gap-2 p-4"
+        >
+          <p
+            class="text-sm text-muted"
+            role="status"
+          >
+            {{ t('editor.media.shownCount', { shown: drawn.length, total: visible.length }) }}
+          </p>
+          <div
+            v-if="drawn.length < visible.length"
+            ref="moreButton"
+          >
+            <UButton
+              color="neutral"
+              variant="subtle"
+              icon="i-lucide-chevrons-down"
+              data-media-more
+              @click="showMore"
+            >
+              {{ t('editor.media.showMore') }}
+            </UButton>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -294,7 +601,18 @@ async function copyUrl() {
       class="flex max-h-[50%] shrink-0 flex-col gap-3 overflow-y-auto border-t border-default p-3 lg:max-h-none lg:w-72 lg:border-t-0 lg:border-l"
       :aria-label="t('editor.media.details')"
     >
+      <span
+        v-if="!isImage(selected)"
+        class="flex h-32 w-full items-center justify-center rounded-md border border-default bg-elevated"
+      >
+        <UIcon
+          :name="fileIcon(selected)"
+          class="size-12 text-muted"
+          aria-hidden="true"
+        />
+      </span>
       <img
+        v-else
         :key="selected.path"
         :src="selected.url"
         :alt="selected.name"

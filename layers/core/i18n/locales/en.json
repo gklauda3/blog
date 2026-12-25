@@ -44,5 +44,8 @@
   "term": {
     "category": "Category",
     "tag": "Tag"
+  },
+  "media": {
+    "download": "Download {name}"
   }
 }

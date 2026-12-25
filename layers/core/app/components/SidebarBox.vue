@@ -47,6 +47,7 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
           <ContentRenderer
             :value="box"
             :prose="false"
+            :components="contentComponents"
           />
         </div>
       </template>

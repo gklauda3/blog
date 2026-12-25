@@ -46,7 +46,7 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
     <div class="prose-body mt-3 flow-root">
       <img
         v-if="post.image"
-        :src="post.image"
+        :src="post.imageThumb ?? post.image"
         alt=""
         loading="lazy"
         class="mx-auto mb-3 block w-thumb bg-frame p-1.5 sm:float-left sm:mr-4 sm:mb-2"
@@ -55,6 +55,7 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
         :value="post"
         :excerpt="!full"
         :prose="false"
+        :components="contentComponents"
       />
     </div>
 

@@ -4,6 +4,7 @@ export interface PageSummary {
   // File name without extension, which is the slug: `about`
   stem: string
   title: string
+  isDraft: boolean
   // The file behind the entry, so that the list can delete the page without loading it again.
   stored: StoredFile
 }
@@ -22,22 +23,26 @@ export function usePageStore() {
 
   async function listPages(): Promise<PageSummary[]> {
     if (!files.canSave.value) {
-      const pages = await queryCollection('pages').select('stem', 'title').all()
-      return pages.map(page => ({ stem: stemOf(page.stem), title: page.title ?? '', stored: { stem: stemOf(page.stem), raw: '', sha: '' } }))
+      const pages = await queryCollection('pages').select('stem', 'title', 'draft').all()
+      return pages.map(page => ({ stem: stemOf(page.stem), title: page.title ?? '', isDraft: page.draft, stored: { stem: stemOf(page.stem), raw: '', sha: '' } }))
     }
 
-    return (await files.list()).map(stored => ({ stem: stored.stem, title: pageDraftFromFile(stored.stem, stored.raw).title, stored }))
+    return (await files.list()).map((stored) => {
+      const draft = pageDraftFromFile(stored.stem, stored.raw)
+      return { stem: stored.stem, title: draft.title, isDraft: draft.isDraft, stored }
+    })
   }
 
   /** `null` if the page does not exist. */
   async function loadPage(stem: string): Promise<{ draft: PageDraft, stored: StoredFile } | null> {
     if (!files.canSave.value) {
-      const page = await queryCollection('pages').where('stem', '=', `${PAGES_DIR}/${stem}`).select('title', 'description', 'rawbody').first()
+      const page = await queryCollection('pages').where('stem', '=', `${PAGES_DIR}/${stem}`).select('title', 'description', 'draft', 'rawbody').first()
       if (!page) return null
       const draft: PageDraft = {
         slug: stem,
         title: page.title ?? '',
         description: page.description ?? '',
+        isDraft: page.draft,
         markdown: stripFrontmatter(page.rawbody ?? '')
       }
       return { draft, stored: { stem, raw: '', sha: '' } }

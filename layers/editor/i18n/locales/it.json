@@ -14,7 +14,8 @@
       "save": "Salva",
       "delete": "Elimina",
       "cancel": "Annulla",
-      "unknownError": "Errore sconosciuto"
+      "unknownError": "Errore sconosciuto",
+      "categories": "Categorie"
     },
     "menu": {
       "title": "Amministrazione",
@@ -118,7 +119,9 @@
         "image": "Immagine di anteprima",
         "pickFromLibrary": "Scegli dalla libreria media",
         "featuredImage": "Immagine per il carosello",
-        "featuredImageHelp": "Mostrata nel carosello della pagina iniziale finché l’articolo è in primo piano."
+        "featuredImageHelp": "Mostrata nel carosello della pagina iniziale finché l’articolo è in primo piano.",
+        "draft": "Bozza",
+        "draftHelp": "Una bozza è salvata ma non compare sul sito."
       },
       "text": {
         "label": "Testo",
@@ -126,7 +129,8 @@
         "source": "Sorgente",
         "sourceLabel": "Sorgente Markdown",
         "placeholder": "Scrivi il testo…"
-      }
+      },
+      "draftBadge": "Bozza"
     },
     "pages": {
       "new": "Nuova pagina",
@@ -234,9 +238,13 @@
       "general": "Generali",
       "fields": {
         "title": "Titolo del blog",
+        "url": "Indirizzo del sito",
+        "urlHelp": "L’indirizzo a cui è pubblicato il blog, per esempio https://example.org. Ogni pagina indica così il proprio indirizzo canonico.",
         "tagline": "Motto",
         "taglineHelp": "Una breve riga che accompagna il titolo.",
         "headerImage": "Immagine di testata",
+        "siteIcon": "Icona del sito",
+        "siteIconHelp": "La piccola immagine nella scheda del browser e nei segnalibri. Quadrata, meglio in SVG. Per un PNG disattiva «Limita a {size} pixel» al caricamento: altrimenti diventa un AVIF, che non tutti i browser mostrano come icona.",
         "postsPerPage": "Articoli per pagina",
         "postsPerPageHelp": "Quanti articoli mostrano la pagina iniziale e ogni pagina successiva dell’elenco.",
         "footer": "Piè di pagina",
@@ -266,6 +274,7 @@
         "required": "Questo campo è obbligatorio.",
         "postsPerPage": "Inserisci un numero intero a partire da 1.",
         "icon": "Il nome di un’icona ha la forma i-simple-icons-mastodon.",
+        "url": "L’indirizzo ha la forma https://example.org, senza percorso.",
         "summary": "Un campo richiede ancora attenzione. | {count} campi richiedono ancora attenzione."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Mese",
       "reload": "Ricarica",
       "upload": "Carica",
+      "limit": "Limita a {size} pixel",
+      "limitHelp": "Riduce le immagini grandi e le salva in AVIF. Da disattivare solo per i file da scaricare a grandezza piena, come i modelli da stampare.",
+      "recommended": "consigliato",
+      "kind": {
+        "label": "Tipo",
+        "all": "Tutti",
+        "images": "Immagini",
+        "files": "File"
+      },
       "uploading": "Caricamento ({current} di {total})",
       "uploaded": "Immagine caricata | {count} immagini caricate",
       "uploadFailed": "Caricamento non riuscito",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Senza un repository configurato (NUXT_PUBLIC_EDITOR_REPOSITORY) e senza accesso non c’è nulla da cui leggere o su cui scrivere.",
       "loadFailed": "Impossibile caricare le immagini",
       "noMatch": "Nessuna immagine corrisponde alla ricerca.",
+      "showMore": "Mostra altri",
+      "shownCount": "{shown} di {total} file mostrati",
       "empty": "Ancora nessuna immagine. Trascina qui i file per caricarli.",
       "details": "Dettagli dell’immagine",
       "url": "Indirizzo",
@@ -364,6 +384,21 @@
         "format": "{name}: la libreria media non accetta questo formato.",
         "tooLarge": "{name}: con {size} il file è troppo grande (al massimo {max}).",
         "convert": "L’immagine non può essere convertita in questo browser."
+      },
+      "cleanup": {
+        "start": "Cerca inutilizzati",
+        "title": "Un file inutilizzato | {count} file inutilizzati",
+        "none": "Nessun file inutilizzato trovato.",
+        "help": "Nessun articolo, pagina, riquadro della barra laterale o impostazione rimanda a questi file. Si controllano solo i caricamenti, al massimo {limit} alla volta. Togli la spunta a ciò che deve restare.",
+        "more": "Ce ne sono altri: i prossimi seguono quando questi sono sistemati.",
+        "pick": "Rimuovi {name}",
+        "remove": "Rimuovi il file | Rimuovi {count} file",
+        "confirm": "Rimuovere definitivamente il file? | Rimuovere definitivamente {count} file?",
+        "removed": "File rimosso | {count} file rimossi",
+        "stillUsed": "Un file nel frattempo è in uso ed è rimasto. | {count} file nel frattempo sono in uso e sono rimasti.",
+        "skip": "Tieni tutti, mostra i prossimi",
+        "close": "Termina",
+        "failed": "La ricerca dei file inutilizzati non è riuscita"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Impostazioni modificate",
       "oldFileRemoved": "Vecchio file di «{title}» rimosso",
       "imageUploaded": "Immagine {name} caricata",
-      "imageDeleted": "Immagine {name} eliminata"
+      "imageDeleted": "Immagine {name} eliminata",
+      "fileUploaded": "Caricato il file {name}",
+      "fileDeleted": "Eliminato il file {name}",
+      "categoriesChanged": "Albero delle categorie modificato",
+      "mediaCleaned": "File inutilizzati rimossi: {count}"
+    },
+    "categories": {
+      "tree": "Albero delle categorie",
+      "treeHelp": "Trascina una categoria su un’altra per metterla sotto di essa, oppure sul suo bordo per affiancarla; i pulsanti di una riga fanno lo stesso un passo alla volta. L’albero vale una volta salvato. Nel blog, la pagina di una categoria mostra anche gli articoli delle categorie sottostanti.",
+      "empty": "Ancora nessuna categoria.",
+      "loadFailed": "Impossibile caricare le categorie",
+      "posts": "Articoli: {count}",
+      "levelTop": "livello superiore",
+      "levelBelow": "livello {level}, sotto «{parent}»",
+      "shift": {
+        "up": "Su",
+        "down": "Giù",
+        "out": "Un livello più in alto",
+        "in": "Sotto la categoria precedente"
+      },
+      "shiftLabel": {
+        "up": "Sposta «{name}» in su",
+        "down": "Sposta «{name}» in giù",
+        "out": "Porta «{name}» un livello più in alto",
+        "in": "Metti «{name}» sotto la categoria precedente"
+      },
+      "movedTop": "«{name}» è ora al livello superiore, posto {position} di {total}. L’albero non è ancora salvato.",
+      "movedBelow": "«{name}» è ora sotto «{parent}», posto {position} di {total}. L’albero non è ancora salvato.",
+      "unsaved": "Albero non salvato",
+      "save": "Salva albero",
+      "reset": "Ripristina",
+      "clean": "L’albero non è cambiato",
+      "commitHint": "Scrivi l’albero nel repository come un unico commit",
+      "saved": "Categorie salvate",
+      "notSaved": "Categorie non salvate",
+      "resetDone": "L’albero è di nuovo come salvato.",
+      "new": "Nuova categoria",
+      "name": "Nome",
+      "newHelp": "Viene messa alla fine del livello superiore. Un articolo riceve le sue categorie nell’editor degli articoli.",
+      "taken": "Esiste già una categoria con questo nome.",
+      "add": "Aggiungi",
+      "added": "Categoria «{name}» aggiunta. L’albero non è ancora salvato.",
+      "remove": "Rimuovi dall’albero",
+      "removeLabel": "Rimuovi «{name}» dall’albero",
+      "removeBlocked": "Alcuni articoli hanno questa categoria ({count}). Finché è così resta nell’albero.",
+      "removed": "«{name}» rimossa. L’albero non è ancora salvato."
     }
   }
 }

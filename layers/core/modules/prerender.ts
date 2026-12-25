@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineNuxtModule } from 'nuxt/kit'
 
@@ -11,13 +11,19 @@ export default defineNuxtModule({
   setup(_options, nuxt) {
     // A static page that neither the menu nor a text links to would not be
     // found that way, although it has an address. The pages are therefore
-    // named here: one file under content/pages is one address.
+    // named here: one file under content/pages is one address, in the form
+    // the links of the site use (with the closing slash).
     nuxt.hook('prerender:routes', ({ routes }) => {
       if (!nuxt.options.nitro.static) return
       const dir = join(nuxt.options.rootDir, 'content', 'pages')
       if (!existsSync(dir)) return
       for (const file of readdirSync(dir)) {
-        if (file.endsWith('.md')) routes.add(`/${file.slice(0, -'.md'.length)}`)
+        if (!file.endsWith('.md')) continue
+        // A draft has no address: naming it here would fail the build.
+        const text = readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
+        const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
+        if (/^draft:\s*true\s*(?:#.*)?$/m.test(head)) continue
+        routes.add(`/${file.slice(0, -'.md'.length)}/`)
       }
     })
 

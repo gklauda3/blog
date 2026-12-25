@@ -37,7 +37,7 @@ watch(() => route.fullPath, () => {
         :key="item.to"
       >
         <NuxtLink
-          :to="item.to"
+          :to="sitePath(item.to)"
           class="block px-2.5 py-2.5 text-[0.9375rem] leading-4 font-bold uppercase hover:bg-white/10"
           exact-active-class="bg-white/15"
         >

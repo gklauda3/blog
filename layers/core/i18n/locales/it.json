@@ -44,5 +44,8 @@
   "term": {
     "category": "Categoria",
     "tag": "Tag"
+  },
+  "media": {
+    "download": "Scarica {name}"
   }
 }

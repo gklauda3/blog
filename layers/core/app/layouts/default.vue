@@ -1,5 +1,15 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const route = useRoute()
+const settings = await useBlogSettings()
+
+// Every public page names its own address, without query and with the
+// closing slash, as soon as the settings say where the site is published.
+const canonical = computed(() => canonicalUrl(settings.value.url, route.path))
+useHead({
+  link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
+})
+useSeoMeta({ ogUrl: () => canonical.value })
 </script>
 
 <template>

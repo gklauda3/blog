@@ -22,6 +22,7 @@ const stored = ref<StoredSettings>(loaded.value.stored)
 function problemText(problem: SettingsProblem): string {
   if (problem.kind === 'postsPerPage') return t('editor.settings.problems.postsPerPage')
   if (problem.kind === 'icon') return t('editor.settings.problems.icon')
+  if (problem.kind === 'url') return t('editor.settings.problems.url')
   return t('editor.settings.problems.required')
 }
 
@@ -126,10 +127,32 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         </UFormField>
 
         <UFormField
+          name="url"
+          :label="t('editor.settings.fields.url')"
+          :help="t('editor.settings.fields.urlHelp')"
+        >
+          <UInput
+            v-model="draft.url"
+            type="url"
+            placeholder="https://example.org"
+            spellcheck="false"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
           name="headerImage"
           :label="t('editor.settings.fields.headerImage')"
         >
           <MediaField v-model="draft.headerImage" />
+        </UFormField>
+
+        <UFormField
+          name="icon"
+          :label="t('editor.settings.fields.siteIcon')"
+          :help="t('editor.settings.fields.siteIconHelp', { size: MEDIA_MAX_EDGE })"
+        >
+          <MediaField v-model="draft.icon" />
         </UFormField>
 
         <UFormField

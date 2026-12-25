@@ -20,8 +20,10 @@ export interface ChannelEntry {
 /** The settings as the form edits them. Optional texts are empty instead of missing. */
 export interface SettingsDraft {
   title: string
+  url: string
   tagline: string
   headerImage: string
+  icon: string
   postsPerPage: number
   footer: string
   menu: MenuEntry[]
@@ -30,6 +32,9 @@ export interface SettingsDraft {
 
 // Default of the schema for `postsPerPage`.
 const DEFAULT_POSTS_PER_PAGE = 10
+
+// Scheme and host, nothing behind them: the paths come from the pages.
+export const SITE_URL_PATTERN = /^https?:\/\/[^/\s?#]+\/*$/i
 
 export const ICON_NAME_PATTERN = /^i-[a-z0-9]+(?:-[a-z0-9]+)+$/
 
@@ -42,8 +47,10 @@ function asRows(value: unknown): Array<Record<string, unknown>> {
 export function settingsDraftFromData(data: Record<string, unknown>): SettingsDraft {
   return {
     title: asText(data.title),
+    url: asText(data.url),
     tagline: asText(data.tagline),
     headerImage: asText(data.headerImage),
+    icon: asText(data.icon),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
     footer: asText(data.footer),
     menu: asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) })),
@@ -81,8 +88,10 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   }
 
   set('title', draft.title)
+  setOptional('url', draft.url.trim().replace(/\/+$/, ''))
   setOptional('tagline', draft.tagline)
   setOptional('headerImage', draft.headerImage)
+  setOptional('icon', draft.icon)
   set('postsPerPage', draft.postsPerPage)
   // Rows are compared without foreign keys of a row: only a real change
   // rewrites the list.
@@ -96,14 +105,14 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
 export interface SettingsProblem {
   // Path of the field in the form: `title`, `menu.0.label`
   field: string
-  kind: 'required' | 'postsPerPage' | 'icon'
+  kind: 'required' | 'postsPerPage' | 'icon' | 'url'
 }
 
 /**
  * The rules of the `settings` collection: the title and every field of a menu
  * entry or channel are required texts, the posts per page a number. On top of
- * the schema the number must be a whole one from 1, and an icon must look
- * like an Iconify name; anything else would build but break the site.
+ * the schema the number must be a whole one from 1, an icon must look like
+ * an Iconify name and the address of the site like `https://example.org`; anything else would build but break the site.
  */
 export function settingsProblems(draft: SettingsDraft): SettingsProblem[] {
   const problems: SettingsProblem[] = []
@@ -112,6 +121,7 @@ export function settingsProblems(draft: SettingsDraft): SettingsProblem[] {
   }
 
   required('title', draft.title)
+  if (draft.url.trim() && !SITE_URL_PATTERN.test(draft.url.trim())) problems.push({ field: 'url', kind: 'url' })
   if (!Number.isInteger(draft.postsPerPage) || draft.postsPerPage < 1) problems.push({ field: 'postsPerPage', kind: 'postsPerPage' })
   draft.menu.forEach((entry, index) => {
     required(`menu.${index}.label`, entry.label)

@@ -14,7 +14,8 @@
       "save": "Uložit",
       "delete": "Smazat",
       "cancel": "Zrušit",
-      "unknownError": "Neznámá chyba"
+      "unknownError": "Neznámá chyba",
+      "categories": "Kategorie"
     },
     "menu": {
       "title": "Administrace",
@@ -118,7 +119,9 @@
         "image": "Náhledový obrázek",
         "pickFromLibrary": "Vybrat z knihovny médií",
         "featuredImage": "Obrázek pro slider",
-        "featuredImageHelp": "Zobrazuje se ve slideru na úvodní stránce, dokud je příspěvek zvýrazněný."
+        "featuredImageHelp": "Zobrazuje se ve slideru na úvodní stránce, dokud je příspěvek zvýrazněný.",
+        "draft": "Koncept",
+        "draftHelp": "Koncept je uložen, ale na webu se nezobrazuje."
       },
       "text": {
         "label": "Text",
@@ -126,7 +129,8 @@
         "source": "Zdroj",
         "sourceLabel": "Zdrojový text v Markdownu",
         "placeholder": "Napište text …"
-      }
+      },
+      "draftBadge": "Koncept"
     },
     "pages": {
       "new": "Nová stránka",
@@ -234,9 +238,13 @@
       "general": "Obecné",
       "fields": {
         "title": "Název blogu",
+        "url": "Adresa webu",
+        "urlHelp": "Adresa, na které je blog zveřejněn, například https://example.org. Každá stránka pak uvádí svou kanonickou adresu.",
         "tagline": "Podtitul",
         "taglineHelp": "Krátký řádek, který patří k názvu.",
         "headerImage": "Obrázek v záhlaví",
+        "siteIcon": "Ikona webu",
+        "siteIconHelp": "Malý obrázek na kartě prohlížeče a v záložkách. Čtvercový, nejlépe jako SVG. U PNG při nahrávání vypněte „Omezit na {size} pixelů“: jinak z něj vznikne AVIF, který ne každý prohlížeč zobrazí jako ikonu.",
         "postsPerPage": "Příspěvků na stránku",
         "postsPerPageHelp": "Tolik příspěvků zobrazí úvodní stránka a každá další stránka seznamu.",
         "footer": "Zápatí",
@@ -266,6 +274,7 @@
         "required": "Toto pole je povinné.",
         "postsPerPage": "Zadejte celé číslo od 1 výše.",
         "icon": "Název ikony vypadá takto: i-simple-icons-mastodon.",
+        "url": "Adresa má tvar https://example.org, bez cesty.",
         "summary": "Jedno pole ještě vyžaduje pozornost. | Pole, která ještě vyžadují pozornost: {count}."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Měsíc",
       "reload": "Načíst znovu",
       "upload": "Nahrát",
+      "limit": "Omezit na {size} pixelů",
+      "limitHelp": "Zmenší velké obrázky a uloží je jako AVIF. Vypněte jen u souborů určených ke stažení v plné velikosti, například tiskových předloh.",
+      "recommended": "doporučeno",
+      "kind": {
+        "label": "Druh",
+        "all": "Vše",
+        "images": "Obrázky",
+        "files": "Soubory"
+      },
       "uploading": "Nahrávání ({current} z {total})",
       "uploaded": "Obrázek nahrán | Nahrané obrázky: {count}",
       "uploadFailed": "Nahrávání se nezdařilo",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Bez nastaveného repozitáře (NUXT_PUBLIC_EDITOR_REPOSITORY) a přihlášení není odkud číst ani kam zapisovat.",
       "loadFailed": "Obrázky se nepodařilo načíst",
       "noMatch": "Hledání neodpovídá žádný obrázek.",
+      "showMore": "Zobrazit další",
+      "shownCount": "Zobrazeno souborů: {shown} z {total}",
       "empty": "Zatím žádné obrázky. Nahrajete je přetažením souborů sem.",
       "details": "Údaje o obrázku",
       "url": "Adresa",
@@ -364,6 +384,21 @@
         "format": "{name}: tento formát knihovna médií nepřijímá.",
         "tooLarge": "{name}: soubor je příliš velký ({size}, nejvýše {max}).",
         "convert": "V tomto prohlížeči nelze obrázek převést."
+      },
+      "cleanup": {
+        "start": "Hledat nepoužité",
+        "title": "Jeden nepoužitý soubor | Nepoužité soubory: {count}",
+        "none": "Žádné nepoužité soubory nenalezeny.",
+        "help": "Na tyto soubory neodkazuje žádný příspěvek, stránka, box postranního panelu ani nastavení. Kontrolují se jen nahrané soubory, nejvýše {limit} najednou. Zrušte zaškrtnutí u toho, co má zůstat.",
+        "more": "Jsou i další: následují, jakmile budou tyto vyřízeny.",
+        "pick": "Odstranit {name}",
+        "remove": "Odstranit soubor | Odstranit soubory: {count}",
+        "confirm": "Odstranit soubor natrvalo? | Odstranit natrvalo soubory: {count}?",
+        "removed": "Soubor odstraněn | Odstraněné soubory: {count}",
+        "stillUsed": "Jeden soubor se mezitím používá a zůstal. | Soubory, které se mezitím používají a zůstaly: {count}.",
+        "skip": "Ponechat vše, zobrazit další",
+        "close": "Dokončit",
+        "failed": "Hledání nepoužitých souborů se nezdařilo"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Změněno nastavení",
       "oldFileRemoved": "Odstraněn starý soubor: „{title}“",
       "imageUploaded": "Nahrán obrázek {name}",
-      "imageDeleted": "Smazán obrázek {name}"
+      "imageDeleted": "Smazán obrázek {name}",
+      "fileUploaded": "Nahrán soubor {name}",
+      "fileDeleted": "Smazán soubor {name}",
+      "categoriesChanged": "Strom kategorií změněn",
+      "mediaCleaned": "Odstraněny nepoužité soubory: {count}"
+    },
+    "categories": {
+      "tree": "Strom kategorií",
+      "treeHelp": "Přetáhněte kategorii na jinou, aby se zařadila pod ni, nebo na její okraj, aby stála vedle ní; tlačítka v řádku dělají totéž krok za krokem. Strom platí po uložení. Na blogu stránka kategorie zobrazuje i příspěvky z kategorií pod ní.",
+      "empty": "Zatím žádné kategorie.",
+      "loadFailed": "Kategorie se nepodařilo načíst",
+      "posts": "Příspěvky: {count}",
+      "levelTop": "nejvyšší úroveň",
+      "levelBelow": "úroveň {level}, pod „{parent}“",
+      "shift": {
+        "up": "Nahoru",
+        "down": "Dolů",
+        "out": "O úroveň výš",
+        "in": "Pod kategorii nad ní"
+      },
+      "shiftLabel": {
+        "up": "Posunout „{name}“ nahoru",
+        "down": "Posunout „{name}“ dolů",
+        "out": "Přesunout „{name}“ o úroveň výš",
+        "in": "Zařadit „{name}“ pod kategorii nad ní"
+      },
+      "movedTop": "„{name}“ je nyní na nejvyšší úrovni, místo {position} z {total}. Strom ještě není uložen.",
+      "movedBelow": "„{name}“ je nyní pod „{parent}“, místo {position} z {total}. Strom ještě není uložen.",
+      "unsaved": "Strom není uložen",
+      "save": "Uložit strom",
+      "reset": "Obnovit",
+      "clean": "Strom se nezměnil",
+      "commitHint": "Zapsat strom do repozitáře jako jeden commit",
+      "saved": "Kategorie uloženy",
+      "notSaved": "Kategorie nebyly uloženy",
+      "resetDone": "Strom je opět jako uložený.",
+      "new": "Nová kategorie",
+      "name": "Název",
+      "newHelp": "Zařadí se na konec nejvyšší úrovně. Příspěvek dostává kategorie v editoru příspěvků.",
+      "taken": "Kategorie s tímto názvem už existuje.",
+      "add": "Přidat",
+      "added": "Kategorie „{name}“ přidána. Strom ještě není uložen.",
+      "remove": "Odebrat ze stromu",
+      "removeLabel": "Odebrat „{name}“ ze stromu",
+      "removeBlocked": "Tuto kategorii mají příspěvky ({count}). Dokud ji mají, zůstává ve stromu.",
+      "removed": "„{name}“ odebrána. Strom ještě není uložen."
     }
   }
 }

@@ -1,4 +1,5 @@
-// Prepares an image for uploading: downscale and convert to AVIF.
+// Prepares an image for uploading: downscale and convert to AVIF, unless the
+// upload asks to keep the file as it is.
 //
 // Photos from a camera or phone are much larger than a blog page shows them;
 // in the repository they would slow down every fetch. AVIF is considerably
@@ -32,8 +33,12 @@ export interface PrepareImageMessages {
   convert: string
 }
 
-export async function prepareImage(file: File, messages: PrepareImageMessages): Promise<PreparedImage> {
-  if (!CONVERTIBLE.includes(file.type)) {
+/**
+ * `limit: false` keeps the file untouched: a print template or a map is
+ * meant to be downloaded in its own size and format.
+ */
+export async function prepareImage(file: File, messages: PrepareImageMessages, options: { limit: boolean } = { limit: true }): Promise<PreparedImage> {
+  if (!options.limit || !CONVERTIBLE.includes(file.type)) {
     return { blob: file, type: file.type, width: 0, height: 0, converted: false }
   }
 

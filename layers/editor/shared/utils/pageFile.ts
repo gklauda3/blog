@@ -14,6 +14,7 @@ export function pageDraftFromFile(stem: string, raw: string): PageDraft {
     slug: stem,
     title: asText(data.title),
     description: asText(data.description),
+    isDraft: data.draft === true,
     markdown
   }
 }
@@ -23,6 +24,7 @@ export function serializePageFile(draft: PageDraft, existingRaw = ''): string {
   return writeContentFile(existingRaw, draft.markdown, (fields) => {
     fields.set('title', draft.title)
     fields.setOptional('description', draft.description, !draft.description)
+    fields.setOptional('draft', true, !draft.isDraft)
   })
 }
 

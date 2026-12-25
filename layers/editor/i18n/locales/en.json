@@ -14,7 +14,8 @@
       "save": "Save",
       "delete": "Delete",
       "cancel": "Cancel",
-      "unknownError": "Unknown error"
+      "unknownError": "Unknown error",
+      "categories": "Categories"
     },
     "menu": {
       "title": "Administration",
@@ -118,7 +119,9 @@
         "image": "Preview image",
         "pickFromLibrary": "Choose from the media library",
         "featuredImage": "Image for the slider",
-        "featuredImageHelp": "Shown in the slider on the home page while the post is featured."
+        "featuredImageHelp": "Shown in the slider on the home page while the post is featured.",
+        "draft": "Draft",
+        "draftHelp": "A draft is saved but does not appear on the website."
       },
       "text": {
         "label": "Text",
@@ -126,7 +129,8 @@
         "source": "Source",
         "sourceLabel": "Markdown source",
         "placeholder": "Write text …"
-      }
+      },
+      "draftBadge": "Draft"
     },
     "pages": {
       "new": "New page",
@@ -234,9 +238,13 @@
       "general": "General",
       "fields": {
         "title": "Title of the blog",
+        "url": "Address of the site",
+        "urlHelp": "Where the blog is published, for example https://example.org. Every page then names its canonical address.",
         "tagline": "Tagline",
         "taglineHelp": "A short line that goes with the title.",
         "headerImage": "Header image",
+        "siteIcon": "Icon of the site",
+        "siteIconHelp": "The small picture in the browser tab and in bookmarks. Square, best as SVG. For a PNG, switch off “Limit to {size} pixels” when uploading: otherwise it becomes an AVIF, which not every browser shows as an icon.",
         "postsPerPage": "Posts per page",
         "postsPerPageHelp": "How many posts the home page and every further list page show.",
         "footer": "Footer",
@@ -266,6 +274,7 @@
         "required": "This field is required.",
         "postsPerPage": "Enter a whole number from 1.",
         "icon": "An icon name looks like i-simple-icons-mastodon.",
+        "url": "The address looks like https://example.org, without a path.",
         "summary": "One field still needs attention. | {count} fields still need attention."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Month",
       "reload": "Reload",
       "upload": "Upload",
+      "limit": "Limit to {size} pixels",
+      "limitHelp": "Scales large images down and stores them as AVIF. Switch off only for files meant to be downloaded in full size, such as print templates.",
+      "recommended": "recommended",
+      "kind": {
+        "label": "Kind",
+        "all": "All",
+        "images": "Images",
+        "files": "Files"
+      },
       "uploading": "Uploading ({current} of {total})",
       "uploaded": "Image uploaded | {count} images uploaded",
       "uploadFailed": "Upload failed",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Without a configured repository (NUXT_PUBLIC_EDITOR_REPOSITORY) and a sign-in there is nothing it could read from or write to.",
       "loadFailed": "The images could not be loaded",
       "noMatch": "No image matches the search.",
+      "showMore": "Show more",
+      "shownCount": "{shown} of {total} files shown",
       "empty": "No images yet. Drag files here to upload.",
       "details": "Image details",
       "url": "Address",
@@ -364,6 +384,21 @@
         "format": "{name}: The media library does not accept this format.",
         "tooLarge": "{name}: At {size} the file is too large (at most {max}).",
         "convert": "The image cannot be converted in this browser."
+      },
+      "cleanup": {
+        "start": "Find unused",
+        "title": "One unused file | {count} unused files",
+        "none": "No unused files found.",
+        "help": "No post, page, sidebar box or setting refers to these files. Only uploads are checked, at most {limit} at a time. Untick what should stay.",
+        "more": "There are more: the next ones follow once these are done.",
+        "pick": "Remove {name}",
+        "remove": "Remove the file | Remove {count} files",
+        "confirm": "Remove the file permanently? | Remove {count} files permanently?",
+        "removed": "File removed | {count} files removed",
+        "stillUsed": "One file is in use by now and stayed. | {count} files are in use by now and stayed.",
+        "skip": "Keep all, show next",
+        "close": "Finish",
+        "failed": "The search for unused files failed"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Changed settings",
       "oldFileRemoved": "Removed old file of “{title}”",
       "imageUploaded": "Uploaded image {name}",
-      "imageDeleted": "Deleted image {name}"
+      "imageDeleted": "Deleted image {name}",
+      "fileUploaded": "Uploaded file {name}",
+      "fileDeleted": "Deleted file {name}",
+      "categoriesChanged": "Changed the tree of the categories",
+      "mediaCleaned": "Removed unused files: {count}"
+    },
+    "categories": {
+      "tree": "Tree of the categories",
+      "treeHelp": "Drag a category onto another one to put it below it, or to its edge to place it next to it; the buttons of a row do the same step by step. The tree applies once it is saved. On the blog, the page of a category also shows the posts of the categories below it.",
+      "empty": "No categories yet.",
+      "loadFailed": "The categories could not be loaded",
+      "posts": "Posts: {count}",
+      "levelTop": "top level",
+      "levelBelow": "level {level}, below “{parent}”",
+      "shift": {
+        "up": "Up",
+        "down": "Down",
+        "out": "One level up",
+        "in": "Below the category above"
+      },
+      "shiftLabel": {
+        "up": "Move “{name}” up",
+        "down": "Move “{name}” down",
+        "out": "Move “{name}” one level up",
+        "in": "Put “{name}” below the category above it"
+      },
+      "movedTop": "“{name}” is at the top level now, place {position} of {total}. The tree is not saved yet.",
+      "movedBelow": "“{name}” is below “{parent}” now, place {position} of {total}. The tree is not saved yet.",
+      "unsaved": "Tree not saved",
+      "save": "Save tree",
+      "reset": "Reset",
+      "clean": "The tree has not changed",
+      "commitHint": "Write the tree to the repository as one commit",
+      "saved": "Categories saved",
+      "notSaved": "Categories not saved",
+      "resetDone": "The tree is as saved again.",
+      "new": "New category",
+      "name": "Name",
+      "newHelp": "It is placed at the end of the top level. A post gets its categories in the post editor.",
+      "taken": "A category with this name already exists.",
+      "add": "Add",
+      "added": "Category “{name}” added. The tree is not saved yet.",
+      "remove": "Remove from the tree",
+      "removeLabel": "Remove “{name}” from the tree",
+      "removeBlocked": "Posts carry this category ({count}). It stays in the tree while they do.",
+      "removed": "“{name}” removed. The tree is not saved yet."
     }
   }
 }

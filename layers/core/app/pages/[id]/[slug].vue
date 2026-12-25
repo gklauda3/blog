@@ -11,9 +11,17 @@ if (!data?.value) {
   throw createError({ statusCode: 404, statusMessage: t('error.postNotFound'), fatal: true })
 }
 
+// The slug in the address is free, so the same post answers under many
+// addresses. Its canonical address is the one its links use.
+const canonical = computed(() => data?.value ? canonicalUrl(settings.value.url, postPath(data.value.post)) : undefined)
+useHead({
+  link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
+})
+
 useSeoMeta({
   title: () => `${data.value?.post.title} – ${settings.value.title}`,
-  description: () => data.value?.post.description
+  description: () => data.value?.post.description,
+  ogUrl: () => canonical.value
 })
 </script>
 

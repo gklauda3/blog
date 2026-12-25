@@ -17,6 +17,7 @@ defineProps<{
       <ContentRenderer
         :value="page"
         :prose="false"
+        :components="contentComponents"
       />
     </div>
   </article>

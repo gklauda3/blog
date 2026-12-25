@@ -14,7 +14,8 @@
       "save": "Zapisz",
       "delete": "Usuń",
       "cancel": "Anuluj",
-      "unknownError": "Nieznany błąd"
+      "unknownError": "Nieznany błąd",
+      "categories": "Kategorie"
     },
     "menu": {
       "title": "Administracja",
@@ -118,7 +119,9 @@
         "image": "Obrazek podglądu",
         "pickFromLibrary": "Wybierz z biblioteki mediów",
         "featuredImage": "Obrazek do slidera",
-        "featuredImageHelp": "Wyświetlany w sliderze na stronie głównej, dopóki wpis jest wyróżniony."
+        "featuredImageHelp": "Wyświetlany w sliderze na stronie głównej, dopóki wpis jest wyróżniony.",
+        "draft": "Szkic",
+        "draftHelp": "Szkic jest zapisany, ale nie pojawia się w witrynie."
       },
       "text": {
         "label": "Tekst",
@@ -126,7 +129,8 @@
         "source": "Źródło",
         "sourceLabel": "Źródło w formacie Markdown",
         "placeholder": "Napisz tekst …"
-      }
+      },
+      "draftBadge": "Szkic"
     },
     "pages": {
       "new": "Nowa strona",
@@ -234,9 +238,13 @@
       "general": "Ogólne",
       "fields": {
         "title": "Tytuł bloga",
+        "url": "Adres witryny",
+        "urlHelp": "Adres, pod którym blog jest opublikowany, na przykład https://example.org. Każda strona podaje wtedy swój adres kanoniczny.",
         "tagline": "Podtytuł",
         "taglineHelp": "Krótki wiersz towarzyszący tytułowi.",
         "headerImage": "Obrazek nagłówka",
+        "siteIcon": "Ikona witryny",
+        "siteIconHelp": "Mały obrazek na karcie przeglądarki i w zakładkach. Kwadratowy, najlepiej SVG. Dla PNG wyłącz przy przesyłaniu „Ogranicz do {size} pikseli”: w przeciwnym razie powstanie AVIF, którego nie każda przeglądarka pokazuje jako ikonę.",
         "postsPerPage": "Wpisy na stronę",
         "postsPerPageHelp": "Tyle wpisów pokazuje strona główna i każda kolejna strona listy.",
         "footer": "Stopka",
@@ -266,6 +274,7 @@
         "required": "To pole jest wymagane.",
         "postsPerPage": "Wpisz liczbę całkowitą nie mniejszą niż 1.",
         "icon": "Nazwa ikony wygląda tak: i-simple-icons-mastodon.",
+        "url": "Adres ma postać https://example.org, bez ścieżki.",
         "summary": "Jedno pole wymaga jeszcze uwagi. | Pola, które wymagają jeszcze uwagi: {count}."
       }
     },
@@ -333,6 +342,15 @@
       "month": "Miesiąc",
       "reload": "Wczytaj ponownie",
       "upload": "Prześlij",
+      "limit": "Ogranicz do {size} pikseli",
+      "limitHelp": "Zmniejsza duże obrazy i zapisuje je jako AVIF. Wyłącz tylko dla plików pobieranych w pełnym rozmiarze, na przykład szablonów do druku.",
+      "recommended": "zalecane",
+      "kind": {
+        "label": "Rodzaj",
+        "all": "Wszystkie",
+        "images": "Obrazy",
+        "files": "Pliki"
+      },
       "uploading": "Przesyłanie ({current} z {total})",
       "uploaded": "Przesłano obrazek | Przesłane obrazki: {count}",
       "uploadFailed": "Przesyłanie nie powiodło się",
@@ -341,6 +359,8 @@
       "needsRepositoryDescription": "Bez skonfigurowanego repozytorium (NUXT_PUBLIC_EDITOR_REPOSITORY) i zalogowania nie ma skąd czytać ani dokąd zapisywać.",
       "loadFailed": "Nie udało się wczytać obrazków",
       "noMatch": "Żaden obrazek nie pasuje do wyszukiwania.",
+      "showMore": "Pokaż więcej",
+      "shownCount": "Wyświetlono plików: {shown} z {total}",
       "empty": "Nie ma jeszcze obrazków. Przeciągnij tutaj pliki, aby je przesłać.",
       "details": "Szczegóły obrazka",
       "url": "Adres",
@@ -364,6 +384,21 @@
         "format": "{name}: biblioteka mediów nie przyjmuje tego formatu.",
         "tooLarge": "{name}: plik jest za duży ({size}, maksymalnie {max}).",
         "convert": "W tej przeglądarce nie można przekonwertować obrazka."
+      },
+      "cleanup": {
+        "start": "Szukaj nieużywanych",
+        "title": "Jeden nieużywany plik | Nieużywane pliki: {count}",
+        "none": "Nie znaleziono nieużywanych plików.",
+        "help": "Żaden wpis, strona, pole paska bocznego ani ustawienie nie odwołuje się do tych plików. Sprawdzane są tylko przesłane pliki, najwyżej {limit} naraz. Odznacz to, co ma zostać.",
+        "more": "Jest ich więcej: kolejne pojawią się po załatwieniu tych.",
+        "pick": "Usuń {name}",
+        "remove": "Usuń plik | Usuń pliki: {count}",
+        "confirm": "Usunąć plik na stałe? | Usunąć na stałe pliki: {count}?",
+        "removed": "Plik usunięty | Usunięte pliki: {count}",
+        "stillUsed": "Jeden plik jest już używany i został. | Pliki, które są już używane i zostały: {count}.",
+        "skip": "Zachowaj wszystkie, pokaż następne",
+        "close": "Zakończ",
+        "failed": "Wyszukiwanie nieużywanych plików nie powiodło się"
       }
     },
     "imageAlt": {
@@ -395,7 +430,52 @@
       "settingsChanged": "Zmieniono ustawienia",
       "oldFileRemoved": "Usunięto stary plik: „{title}”",
       "imageUploaded": "Przesłano obrazek {name}",
-      "imageDeleted": "Usunięto obrazek {name}"
+      "imageDeleted": "Usunięto obrazek {name}",
+      "fileUploaded": "Przesłano plik {name}",
+      "fileDeleted": "Usunięto plik {name}",
+      "categoriesChanged": "Zmieniono drzewo kategorii",
+      "mediaCleaned": "Usunięto nieużywane pliki: {count}"
+    },
+    "categories": {
+      "tree": "Drzewo kategorii",
+      "treeHelp": "Przeciągnij kategorię na inną, aby umieścić ją pod nią, albo na jej krawędź, aby ustawić ją obok; przyciski w wierszu robią to samo krok po kroku. Drzewo obowiązuje po zapisaniu. Na blogu strona kategorii pokazuje także wpisy z kategorii podrzędnych.",
+      "empty": "Nie ma jeszcze kategorii.",
+      "loadFailed": "Nie udało się wczytać kategorii",
+      "posts": "Wpisy: {count}",
+      "levelTop": "najwyższy poziom",
+      "levelBelow": "poziom {level}, pod „{parent}”",
+      "shift": {
+        "up": "W górę",
+        "down": "W dół",
+        "out": "Poziom wyżej",
+        "in": "Pod kategorię powyżej"
+      },
+      "shiftLabel": {
+        "up": "Przesuń „{name}” w górę",
+        "down": "Przesuń „{name}” w dół",
+        "out": "Przenieś „{name}” poziom wyżej",
+        "in": "Umieść „{name}” pod kategorią powyżej"
+      },
+      "movedTop": "„{name}” jest teraz na najwyższym poziomie, miejsce {position} z {total}. Drzewo nie jest jeszcze zapisane.",
+      "movedBelow": "„{name}” jest teraz pod „{parent}”, miejsce {position} z {total}. Drzewo nie jest jeszcze zapisane.",
+      "unsaved": "Drzewo niezapisane",
+      "save": "Zapisz drzewo",
+      "reset": "Przywróć",
+      "clean": "Drzewo się nie zmieniło",
+      "commitHint": "Zapisz drzewo w repozytorium jako jeden commit",
+      "saved": "Kategorie zapisane",
+      "notSaved": "Kategorie niezapisane",
+      "resetDone": "Drzewo jest znów takie jak zapisane.",
+      "new": "Nowa kategoria",
+      "name": "Nazwa",
+      "newHelp": "Trafia na koniec najwyższego poziomu. Wpis otrzymuje kategorie w edytorze wpisów.",
+      "taken": "Kategoria o tej nazwie już istnieje.",
+      "add": "Dodaj",
+      "added": "Dodano kategorię „{name}”. Drzewo nie jest jeszcze zapisane.",
+      "remove": "Usuń z drzewa",
+      "removeLabel": "Usuń „{name}” z drzewa",
+      "removeBlocked": "Wpisy mają tę kategorię ({count}). Dopóki tak jest, pozostaje w drzewie.",
+      "removed": "Usunięto „{name}”. Drzewo nie jest jeszcze zapisane."
     }
   }
 }

@@ -71,6 +71,14 @@ const slugError = computed(() => {
           class="w-full"
         />
       </UFormField>
+
+      <UFormField
+        :label="t('editor.post.fields.draft')"
+        :help="t('editor.post.fields.draftHelp')"
+        class="sm:col-span-2"
+      >
+        <USwitch v-model="draft.isDraft" />
+      </UFormField>
     </div>
 
     <MarkdownField v-model="draft.markdown" />

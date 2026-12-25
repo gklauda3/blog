@@ -1,6 +1,8 @@
 title: Example Blog
+url: https://example.org
 tagline: Placeholder content to try things out
 headerImage: /images/header.svg
+icon: /images/icon.svg
 postsPerPage: 4
 menu:
   - label: Home

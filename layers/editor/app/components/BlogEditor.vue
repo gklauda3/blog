@@ -33,6 +33,17 @@ function describeImage(item: MediaItem) {
   altOpen.value = true
 }
 
+// What was picked decides how it gets into the text: an image is asked for
+// its description, an audio file becomes a player (the notation of an image
+// with the name as title), any other file a link.
+function insertPicked(item: MediaItem) {
+  if (item.kind === 'image') return describeImage(item)
+  const title = item.name.replace(/\.[a-z0-9]+$/i, '')
+  const chain = pickerEditor.value?.chain().focus()
+  if (item.kind === 'audio') chain?.setImage({ src: item.url, alt: title }).run()
+  else chain?.insertContent({ type: 'text', text: item.name, marks: [{ type: 'link', attrs: { href: item.url } }] }).run()
+}
+
 function insertImage(item: MediaItem, alt: string) {
   pickerEditor.value?.chain().focus().setImage({ src: item.url, alt }).run()
 }
@@ -206,7 +217,7 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
 
   <MediaPicker
     v-model:open="pickerOpen"
-    @select="describeImage"
+    @select="insertPicked"
   />
   <ImageAltModal
     v-model:open="altOpen"
