@@ -1,0 +1,192 @@
+<script setup lang="ts">
+import type { EditorToolbarItem } from '@nuxt/ui'
+import type { Editor } from '@tiptap/vue-3'
+import type { MediaItem } from '../composables/useMediaStore'
+
+// Markdown text of the post. The editor reads and writes Markdown directly.
+const model = defineModel<string>({ required: true })
+
+const { t } = useI18n()
+const { extensions, starterKit } = useBlogEditorExtensions()
+
+// Insert an image from the media library at the cursor.
+const pickerOpen = ref(false)
+const pickerEditor = shallowRef<Editor>()
+
+function pickImage(editor: Editor) {
+  pickerEditor.value = editor
+  pickerOpen.value = true
+}
+
+function insertImage(item: MediaItem) {
+  pickerEditor.value?.chain().focus().setImage({ src: item.url, alt: '' }).run()
+}
+
+const toolbarItems = computed(() => [
+  [{
+    kind: 'undo',
+    icon: 'i-lucide-undo',
+    tooltip: { text: t('editor.toolbar.undo') }
+  }, {
+    kind: 'redo',
+    icon: 'i-lucide-redo',
+    tooltip: { text: t('editor.toolbar.redo') }
+  }],
+  [{
+    icon: 'i-lucide-heading',
+    tooltip: { text: t('editor.toolbar.blockFormat') },
+    content: { align: 'start' },
+    items: [{
+      kind: 'paragraph',
+      label: t('editor.toolbar.paragraph'),
+      icon: 'i-lucide-type'
+    }, {
+      kind: 'heading',
+      level: 2,
+      label: t('editor.toolbar.heading'),
+      icon: 'i-lucide-heading-2'
+    }, {
+      kind: 'heading',
+      level: 3,
+      label: t('editor.toolbar.subheading'),
+      icon: 'i-lucide-heading-3'
+    }]
+  }],
+  [{
+    kind: 'mark',
+    mark: 'bold',
+    icon: 'i-lucide-bold',
+    tooltip: { text: t('editor.toolbar.bold') }
+  }, {
+    kind: 'mark',
+    mark: 'italic',
+    icon: 'i-lucide-italic',
+    tooltip: { text: t('editor.toolbar.italic') }
+  }, {
+    kind: 'mark',
+    mark: 'strike',
+    icon: 'i-lucide-strikethrough',
+    tooltip: { text: t('editor.toolbar.strike') }
+  }],
+  [{
+    kind: 'bulletList',
+    icon: 'i-lucide-list',
+    tooltip: { text: t('editor.toolbar.bulletList') }
+  }, {
+    kind: 'orderedList',
+    icon: 'i-lucide-list-ordered',
+    tooltip: { text: t('editor.toolbar.orderedList') }
+  }, {
+    kind: 'blockquote',
+    icon: 'i-lucide-text-quote',
+    tooltip: { text: t('editor.toolbar.blockquote') }
+  }, {
+    kind: 'horizontalRule',
+    icon: 'i-lucide-minus',
+    tooltip: { text: t('editor.toolbar.horizontalRule') }
+  }],
+  [{
+    slot: 'link' as const,
+    icon: 'i-lucide-link'
+  }, {
+    slot: 'image' as const,
+    icon: 'i-lucide-image'
+  }, {
+    slot: 'readMore' as const,
+    icon: 'i-lucide-scissors'
+  }]
+] satisfies EditorToolbarItem[][])
+
+// Floating menu on selected text: only what needs a selection.
+// Everything else (blocks, inserting) stays in the fixed bar, because it has
+// to be reachable without a selection.
+const bubbleItems = computed(() => [
+  [{
+    kind: 'mark',
+    mark: 'bold',
+    icon: 'i-lucide-bold',
+    tooltip: { text: t('editor.toolbar.bold') }
+  }, {
+    kind: 'mark',
+    mark: 'italic',
+    icon: 'i-lucide-italic',
+    tooltip: { text: t('editor.toolbar.italic') }
+  }, {
+    slot: 'link' as const,
+    icon: 'i-lucide-link'
+  }]
+] satisfies EditorToolbarItem[][])
+
+// Only on selected text, not on a selected image or the excerpt boundary
+// (there the selection carries a node instead of text).
+function showBubble({ editor, state }: { editor: { isEditable: boolean }, state: { selection: object & { empty: boolean } } }) {
+  const { selection } = state
+  return editor.isEditable && !selection.empty && !('node' in selection)
+}
+</script>
+
+<template>
+  <UEditor
+    v-slot="{ editor }"
+    v-model="model"
+    content-type="markdown"
+    :extensions="extensions"
+    :starter-kit="starterKit"
+    :image="false"
+    :mention="false"
+    :placeholder="t('editor.post.text.placeholder')"
+    :ui="{ base: 'min-h-80 px-4 py-3' }"
+  >
+    <UEditorToolbar
+      :editor="editor"
+      :items="toolbarItems"
+      layout="fixed"
+      class="sticky top-0 z-10 overflow-x-auto border-b border-default bg-default px-2 py-1"
+    >
+      <template #link>
+        <EditorLinkPopover :editor="editor" />
+      </template>
+
+      <template #image>
+        <UTooltip :text="t('editor.toolbar.image')">
+          <UButton
+            icon="i-lucide-image"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            @click="pickImage(editor)"
+          />
+        </UTooltip>
+      </template>
+
+      <template #readMore>
+        <UTooltip :text="t('editor.toolbar.readMore')">
+          <UButton
+            icon="i-lucide-scissors"
+            color="neutral"
+            variant="ghost"
+            size="sm"
+            :disabled="editor.isActive('readMore')"
+            @click="editor.chain().focus().insertReadMore().run()"
+          />
+        </UTooltip>
+      </template>
+    </UEditorToolbar>
+
+    <UEditorToolbar
+      :editor="editor"
+      :items="bubbleItems"
+      layout="bubble"
+      :should-show="showBubble"
+    >
+      <template #link>
+        <EditorLinkPopover :editor="editor" />
+      </template>
+    </UEditorToolbar>
+  </UEditor>
+
+  <MediaPicker
+    v-model:open="pickerOpen"
+    @select="insertImage"
+  />
+</template>

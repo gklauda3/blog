@@ -1,0 +1,42 @@
+{
+  "embed": {
+    "playerTitle": "{provider} player",
+    "load": "Load {provider}",
+    "privacyNote": "Data is only sent to {provider} once you do.",
+    "openAt": "Open on {provider}"
+  },
+  "error": {
+    "pageNotFound": "Page not found",
+    "postNotFound": "Post not found"
+  },
+  "list": {
+    "empty": "No posts found.",
+    "pageTitle": "Page {page}"
+  },
+  "nav": {
+    "label": "Main menu",
+    "menu": "Menu"
+  },
+  "pager": {
+    "label": "Adjacent posts"
+  },
+  "post": {
+    "readMore": "Read more »",
+    "categories": "Categories:",
+    "tags": "Tags:"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search term",
+    "placeholder": "Search",
+    "submit": "Search"
+  },
+  "sidebar": {
+    "label": "Sidebar",
+    "showMore": "Show more"
+  },
+  "term": {
+    "category": "Category",
+    "tag": "Tag"
+  }
+}

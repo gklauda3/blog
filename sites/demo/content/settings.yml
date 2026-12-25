@@ -1,0 +1,30 @@
+title: Example Blog
+tagline: Placeholder content to try things out
+headerImage: /images/header.svg
+postsPerPage: 4
+menu:
+  - label: Home
+    to: /
+  - label: About
+    to: /about
+  - label: Links
+    to: /links
+  - label: Contact
+    to: /contact
+channels:
+  - label: Mastodon
+    icon: i-simple-icons-mastodon
+    to: https://example.org/mastodon
+  - label: Instagram
+    icon: i-simple-icons-instagram
+    to: https://example.org/instagram
+  - label: YouTube
+    icon: i-simple-icons-youtube
+    to: https://example.org/youtube
+  - label: Telegram
+    icon: i-simple-icons-telegram
+    to: https://example.org/telegram
+  - label: RSS feed
+    icon: i-lucide-rss
+    to: https://example.org/feed
+footer: Example Blog

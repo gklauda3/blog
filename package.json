@@ -1,0 +1,38 @@
+{
+  "name": "blog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/site.mjs dev --admin",
+    "dev:public": "node scripts/site.mjs dev",
+    "generate": "node scripts/site.mjs generate",
+    "build:admin": "node scripts/site.mjs build --admin",
+    "typecheck": "node scripts/site.mjs typecheck --admin"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.51",
+    "@iconify-json/simple-icons": "^1.2.0",
+    "@jsquash/avif": "^2.1.1",
+    "@nuxt/content": "^3.12.0",
+    "@nuxt/ui": "^4.11.3",
+    "@nuxtjs/i18n": "^10.8.0",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-list": "^3.35.3",
+    "@tiptap/extension-typography": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/vue-3": "^3.35.3",
+    "@vueuse/core": "^14.4.0",
+    "nuxt": "^4.7.0",
+    "nuxt-auth-utils": "^0.6.5",
+    "tailwindcss": "^4.1.10",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.3",
+    "vue-tsc": "^2.2.10"
+  }
+}

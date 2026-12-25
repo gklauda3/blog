@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient></defs>
+  <rect width="960" height="420" fill="url(#g)"/>
+  <text x="50%" y="50%" fill="#ffffff" fill-opacity="0.9" font-family="Arial, sans-serif" font-weight="700" font-size="44" text-anchor="middle" dominant-baseline="middle">HEADER IMAGE 960 × 420</text>
+</svg>

@@ -1,0 +1,79 @@
+// Rules of the media library: which files it shows, what they are called and where they live.
+
+export const UPLOADS_DIR = 'uploads'
+
+const IMAGE_TYPES: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  avif: 'image/avif',
+  gif: 'image/gif',
+  svg: 'image/svg+xml'
+}
+
+const EXTENSION_BY_TYPE: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'image/avif': 'avif',
+  'image/gif': 'gif',
+  'image/svg+xml': 'svg'
+}
+
+export const MEDIA_ACCEPT = Object.keys(EXTENSION_BY_TYPE).join(',')
+
+/** Largest file the media library accepts (after downscaling). */
+export const MEDIA_MAX_BYTES = 2 * 1024 * 1024
+
+export function fileExtension(name: string): string {
+  return /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? ''
+}
+
+/** MIME type by extension; empty if the media library does not know the file as an image. */
+export function imageType(name: string): string {
+  return IMAGE_TYPES[fileExtension(name)] ?? ''
+}
+
+export function extensionForType(type: string): string {
+  return EXTENSION_BY_TYPE[type] ?? ''
+}
+
+/** `My Photo (1).JPG` → `my-photo-1`: file name without extension, fit for addresses. */
+export function mediaBaseName(original: string): string {
+  return termSlug(original.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'image'
+}
+
+/** Storage as in WordPress: `uploads/2026/08` */
+export function uploadDir(date: Date): string {
+  return `${UPLOADS_DIR}/${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}`
+}
+
+/** `2026-08` for files under `uploads/2026/08/…`, otherwise empty. */
+export function mediaMonth(path: string): string {
+  const match = /^uploads\/(\d{4})\/(\d{2})\//.exec(path)
+  return match ? `${match[1]}-${match[2]}` : ''
+}
+
+/** First free name: `photo.jpg`, then `photo-2.jpg`, `photo-3.jpg` … */
+export function freeMediaName(base: string, extension: string, taken: (name: string) => boolean): string {
+  let name = `${base}.${extension}`
+  for (let count = 2; taken(name); count++) name = `${base}-${count}.${extension}`
+  return name
+}
+
+/** File size in the number format of `locale` (`en-US`, `de-DE`). */
+export function formatBytes(bytes: number, locale: string): string {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
+  const megabytes = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(bytes / 1024 / 1024)
+  return `${megabytes} MB`
+}
+
+/** `2026-08` → `August 2026`, in the language of `locale` (`en-US`, `de-DE`). */
+export function monthLabel(month: string, locale: string): string {
+  const [year, index] = month.split('-')
+  const date = new Date(Date.UTC(Number(year), Number(index) - 1, 1))
+  if (Number.isNaN(date.getTime())) return month
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(date)
+}

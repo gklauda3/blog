@@ -1,0 +1,184 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Posts",
+      "newPost": "New post",
+      "mediaLibrary": "Media library",
+      "edit": "Edit",
+      "preview": "Preview",
+      "save": "Save",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "pinned": "Pinned",
+      "featured": "Featured",
+      "unknownError": "Unknown error"
+    },
+    "account": {
+      "readOnly": "View only",
+      "readOnlyHint": "No repository configured (NUXT_PUBLIC_EDITOR_REPOSITORY): changes cannot be saved.",
+      "signOut": "Sign out"
+    },
+    "login": {
+      "title": "Sign in",
+      "intro": "The editor saves posts and images to the GitHub repository {repository}. Whoever can write there may sign in.",
+      "signIn": "Sign in with GitHub",
+      "note": "The sign-in stays on this editor's server; the browser never receives an access token.",
+      "errors": {
+        "account": "This GitHub account is not allowed to use the editor.",
+        "permission": "This GitHub account may not write to {repository}, or the GitHub App is not installed for the repository.",
+        "setup": "Sign-in is not set up yet: the client ID and secret of the GitHub App are missing on the server.",
+        "login": "Signing in with GitHub failed. Please try again."
+      }
+    },
+    "posts": {
+      "viewBlog": "View blog",
+      "loadFailed": "The posts could not be loaded",
+      "empty": "No posts yet."
+    },
+    "post": {
+      "notLoadable": "Post could not be loaded",
+      "notFound": "Post not found",
+      "unsaved": "unsaved",
+      "saved": "Saved",
+      "savedDescription": "The site is now being rebuilt.",
+      "notSaved": "Not saved",
+      "confirmLeave": "There are unsaved changes. Leave anyway?",
+      "saveHints": {
+        "noRepository": "No repository configured: the editor is view only.",
+        "clean": "No unsaved changes",
+        "commit": "Write to the repository as a commit"
+      },
+      "problems": {
+        "title": "The title is missing.",
+        "date": "The date is missing.",
+        "slug": "The slug may only contain lowercase letters, digits and hyphens.",
+        "postId": "The post number is missing."
+      },
+      "errors": {
+        "exists": "A post with this date and slug already exists.",
+        "oldFileNotRemoved": "The post is saved, but the old file {file} could not be removed. It is now in the repository twice.",
+        "sessionExpired": "The session has expired. Please sign in again; until then the text stays in this window.",
+        "conflict": "The post has been changed elsewhere in the meantime. Reload to see the current version.",
+        "forbidden": "This GitHub account may not write to the repository.",
+        "github": "GitHub reports an error ({status}): {message}"
+      },
+      "fields": {
+        "section": "Post details",
+        "title": "Title",
+        "date": "Date",
+        "slug": "Slug",
+        "description": "Short description",
+        "categories": "Categories",
+        "tags": "Tags",
+        "termsPlaceholder": "Type, then press Enter",
+        "image": "Preview image",
+        "pickFromLibrary": "Choose from the media library",
+        "pinnedDescription": "Stays at the top of the list",
+        "featuredDescription": "Appears in the slider",
+        "featuredImage": "Image for the slider"
+      },
+      "text": {
+        "label": "Text",
+        "visual": "Visual",
+        "source": "Source",
+        "sourceLabel": "Markdown source",
+        "placeholder": "Write text …"
+      }
+    },
+    "toolbar": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "blockFormat": "Paragraph format",
+      "paragraph": "Paragraph",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "strike": "Strikethrough",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "blockquote": "Quote",
+      "horizontalRule": "Divider",
+      "image": "Image from the media library",
+      "readMore": "Excerpt boundary: the home page shows the post up to here",
+      "link": "Link",
+      "linkPlaceholder": "Paste address …",
+      "setLink": "Set link",
+      "removeLink": "Remove link"
+    },
+    "readMore": {
+      "marker": "Read more from here"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "—"
+    },
+    "preview": {
+      "postPage": "Post page",
+      "inList": "In the list",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Preview of the post",
+      "untitled": "Untitled",
+      "waiting": "The preview is waiting for the editor.",
+      "devices": {
+        "phone": "Phone",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      }
+    },
+    "media": {
+      "allMonths": "All months",
+      "search": "Search …",
+      "month": "Month",
+      "reload": "Reload",
+      "upload": "Upload",
+      "uploading": "Uploading ({current} of {total})",
+      "uploaded": "Image uploaded | {count} images uploaded",
+      "uploadFailed": "Upload failed",
+      "dropHere": "Drop here to upload",
+      "needsRepository": "The media library needs a repository",
+      "needsRepositoryDescription": "Without a configured repository (NUXT_PUBLIC_EDITOR_REPOSITORY) and a sign-in there is nothing it could read from or write to.",
+      "loadFailed": "The images could not be loaded",
+      "noMatch": "No image matches the search.",
+      "empty": "No images yet. Drag files here to upload.",
+      "details": "Image details",
+      "url": "Address",
+      "copyUrl": "Copy address",
+      "urlCopied": "Address copied",
+      "select": "Use",
+      "whereUsed": "Where is it used?",
+      "usedIn": "Used in",
+      "unused": "Not used anywhere",
+      "usageFailed": "Usage could not be determined",
+      "askDelete": "Delete …",
+      "confirmDelete": "Delete the image permanently?",
+      "confirmDeleteUsed": "The image is still used in one place. It will be missing there after deletion. | The image is still used in {count} places. It will be missing there after deletion.",
+      "deleted": "Image deleted",
+      "deleteFailed": "Deletion failed",
+      "picker": {
+        "title": "Choose an image",
+        "description": "Click an image and use it, or upload a new one."
+      },
+      "errors": {
+        "format": "{name}: The media library does not accept this format.",
+        "tooLarge": "{name}: At {size} the file is too large (at most {max}).",
+        "convert": "The image cannot be converted in this browser."
+      }
+    },
+    "github": {
+      "unreachable": "GitHub cannot be reached.",
+      "queryFailed": "Query failed"
+    },
+    "commit": {
+      "postCreated": "Created post “{title}”",
+      "postChanged": "Changed post “{title}”",
+      "oldFileRemoved": "[internal] Removed old file of “{title}”",
+      "imageUploaded": "Uploaded image {name}",
+      "imageDeleted": "Deleted image {name}"
+    }
+  }
+}

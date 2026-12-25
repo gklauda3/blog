@@ -1,0 +1,70 @@
+import { createResolver } from 'nuxt/kit'
+
+const { resolve } = createResolver(import.meta.url)
+
+// Editor under /admin, with a small server part for the sign-in via GitHub.
+// The public site is built without this layer; the administration is an
+// instance of its own (see `extends` in the project).
+export default defineNuxtConfig({
+  modules: ['nuxt-auth-utils'],
+
+  // Texts of the editor, merged with those of the core layer.
+  i18n: {
+    locales: [
+      { code: 'en', file: 'en.json' },
+      { code: 'de', file: 'de.json' }
+    ]
+  },
+
+  css: [resolve('./app/assets/css/editor.css')],
+
+  runtimeConfig: {
+    editor: {
+      // GitHub accounts that may sign in, separated by commas. Empty: every
+      // account with write permission on the repository. NUXT_EDITOR_ALLOWED_USERS
+      allowedUsers: ''
+    },
+    // The GitHub App of the sign-in: NUXT_OAUTH_GITHUB_CLIENT_ID and
+    // NUXT_OAUTH_GITHUB_CLIENT_SECRET. Only a test changes the addresses.
+    oauth: {
+      github: {
+        clientId: '',
+        clientSecret: '',
+        authorizationURL: 'https://github.com/login/oauth/authorize',
+        tokenURL: 'https://github.com/login/oauth/access_token',
+        apiURL: 'https://api.github.com'
+      }
+    },
+    public: {
+      editor: {
+        // GitHub repository as `owner/name`. Empty means: the editor shows
+        // the posts from the build and cannot save.
+        // Can be overridden with NUXT_PUBLIC_EDITOR_REPOSITORY.
+        repository: '',
+        branch: 'main',
+        // Content folder of the project, seen from the root of the repository.
+        contentPath: 'content',
+        // Folder of the public files; the media library stores images in it
+        // under uploads/<year>/<month>/.
+        publicPath: 'public'
+      }
+    }
+  },
+
+  // The AVIF encoder ships a WebAssembly file; Vite's dependency pre-bundling
+  // in dev mode would lose its path.
+  vite: {
+    optimizeDeps: {
+      exclude: ['@jsquash/avif']
+    }
+  },
+
+  // The administration belongs in no search engine, not even with the blog
+  // pages that this instance also serves for viewing.
+  routeRules: {
+    '/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/admin/**': { ssr: false }
+  },
+
+  compatibilityDate: '2026-01-01'
+})

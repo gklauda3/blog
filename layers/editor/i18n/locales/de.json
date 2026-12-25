@@ -1,0 +1,184 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Beiträge",
+      "newPost": "Neuer Beitrag",
+      "mediaLibrary": "Mediathek",
+      "edit": "Bearbeiten",
+      "preview": "Vorschau",
+      "save": "Speichern",
+      "delete": "Löschen",
+      "cancel": "Abbrechen",
+      "pinned": "Angeheftet",
+      "featured": "Hervorgehoben",
+      "unknownError": "Unbekannter Fehler"
+    },
+    "account": {
+      "readOnly": "Nur Ansicht",
+      "readOnlyHint": "Kein Repository eingestellt (NUXT_PUBLIC_EDITOR_REPOSITORY): Änderungen lassen sich nicht speichern.",
+      "signOut": "Abmelden"
+    },
+    "login": {
+      "title": "Anmelden",
+      "intro": "Der Editor speichert Beiträge und Bilder in das GitHub-Repository {repository}. Hinein darf, wer dort schreiben kann.",
+      "signIn": "Mit GitHub anmelden",
+      "note": "Die Anmeldung bleibt auf dem Server dieses Editors; der Browser bekommt kein Zugriffstoken.",
+      "errors": {
+        "account": "Dieses GitHub-Konto ist für den Editor nicht freigegeben.",
+        "permission": "Dieses GitHub-Konto darf nicht in {repository} schreiben, oder die GitHub App ist für das Repository nicht installiert.",
+        "setup": "Die Anmeldung ist noch nicht eingerichtet: Client-ID und Secret der GitHub App fehlen auf dem Server.",
+        "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen."
+      }
+    },
+    "posts": {
+      "viewBlog": "Blog ansehen",
+      "loadFailed": "Die Beiträge ließen sich nicht laden",
+      "empty": "Noch keine Beiträge."
+    },
+    "post": {
+      "notLoadable": "Beitrag nicht ladbar",
+      "notFound": "Beitrag nicht gefunden",
+      "unsaved": "ungespeichert",
+      "saved": "Gespeichert",
+      "savedDescription": "Die Seite wird jetzt neu gebaut.",
+      "notSaved": "Nicht gespeichert",
+      "confirmLeave": "Es gibt ungespeicherte Änderungen. Trotzdem verlassen?",
+      "saveHints": {
+        "noRepository": "Kein Repository eingestellt: Der Editor zeigt nur an.",
+        "clean": "Keine ungespeicherten Änderungen",
+        "commit": "Als Commit ins Repository schreiben"
+      },
+      "problems": {
+        "title": "Der Titel fehlt.",
+        "date": "Das Datum fehlt.",
+        "slug": "Der Adress-Teil darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten.",
+        "postId": "Die Beitragsnummer fehlt."
+      },
+      "errors": {
+        "exists": "Unter diesem Datum und Adress-Teil gibt es schon einen Beitrag.",
+        "oldFileNotRemoved": "Der Beitrag ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Er steht jetzt doppelt im Repository.",
+        "sessionExpired": "Die Anmeldung ist abgelaufen. Bitte neu anmelden; der Text bleibt bis dahin in diesem Fenster stehen.",
+        "conflict": "Der Beitrag wurde inzwischen an anderer Stelle geändert. Neu laden, um die aktuelle Fassung zu sehen.",
+        "forbidden": "Dieses GitHub-Konto darf in das Repository nicht schreiben.",
+        "github": "GitHub meldet einen Fehler ({status}): {message}"
+      },
+      "fields": {
+        "section": "Angaben zum Beitrag",
+        "title": "Titel",
+        "date": "Datum",
+        "slug": "Adress-Teil",
+        "description": "Kurzbeschreibung",
+        "categories": "Kategorien",
+        "tags": "Schlagwörter",
+        "termsPlaceholder": "Eingabe, dann Enter",
+        "image": "Vorschaubild",
+        "pickFromLibrary": "Aus der Mediathek wählen",
+        "pinnedDescription": "Steht oben in der Liste",
+        "featuredDescription": "Erscheint im Schieberegler",
+        "featuredImage": "Bild für den Schieberegler"
+      },
+      "text": {
+        "label": "Text",
+        "visual": "Visuell",
+        "source": "Quelltext",
+        "sourceLabel": "Markdown-Quelltext",
+        "placeholder": "Text schreiben …"
+      }
+    },
+    "toolbar": {
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "blockFormat": "Absatzformat",
+      "paragraph": "Absatz",
+      "heading": "Überschrift",
+      "subheading": "Unterüberschrift",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "strike": "Durchgestrichen",
+      "bulletList": "Aufzählung",
+      "orderedList": "Nummerierte Liste",
+      "blockquote": "Zitat",
+      "horizontalRule": "Trennlinie",
+      "image": "Bild aus der Mediathek",
+      "readMore": "Anriss-Grenze: Die Startseite zeigt den Beitrag bis hier",
+      "link": "Link",
+      "linkPlaceholder": "Adresse einfügen …",
+      "setLink": "Link setzen",
+      "removeLink": "Link entfernen"
+    },
+    "readMore": {
+      "marker": "Weiterlesen ab hier"
+    },
+    "typography": {
+      "openDoubleQuote": "„",
+      "closeDoubleQuote": "“",
+      "openSingleQuote": "‚",
+      "closeSingleQuote": "‘",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Beitragsseite",
+      "inList": "In der Liste",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Vorschau des Beitrags",
+      "untitled": "Ohne Titel",
+      "waiting": "Die Vorschau wartet auf den Editor.",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Tablet",
+        "desktop": "Desktop"
+      }
+    },
+    "media": {
+      "allMonths": "Alle Monate",
+      "search": "Suchen …",
+      "month": "Monat",
+      "reload": "Neu laden",
+      "upload": "Hochladen",
+      "uploading": "Lädt hoch ({current} von {total})",
+      "uploaded": "Bild hochgeladen | {count} Bilder hochgeladen",
+      "uploadFailed": "Hochladen fehlgeschlagen",
+      "dropHere": "Zum Hochladen hier ablegen",
+      "needsRepository": "Die Mediathek braucht ein Repository",
+      "needsRepositoryDescription": "Ohne eingestelltes Repository (NUXT_PUBLIC_EDITOR_REPOSITORY) und Anmeldung gibt es nichts, woraus sie lesen oder wohin sie schreiben könnte.",
+      "loadFailed": "Die Bilder ließen sich nicht laden",
+      "noMatch": "Kein Bild passt zur Suche.",
+      "empty": "Noch keine Bilder. Zum Hochladen Dateien hierher ziehen.",
+      "details": "Angaben zum Bild",
+      "url": "Adresse",
+      "copyUrl": "Adresse kopieren",
+      "urlCopied": "Adresse kopiert",
+      "select": "Übernehmen",
+      "whereUsed": "Wo verwendet?",
+      "usedIn": "Verwendet in",
+      "unused": "Nirgends verwendet",
+      "usageFailed": "Verwendung nicht ermittelbar",
+      "askDelete": "Löschen …",
+      "confirmDelete": "Das Bild endgültig löschen?",
+      "confirmDeleteUsed": "Das Bild steht noch an einer Stelle. Dort fehlt es nach dem Löschen. | Das Bild steht noch an {count} Stellen. Dort fehlt es nach dem Löschen.",
+      "deleted": "Bild gelöscht",
+      "deleteFailed": "Löschen fehlgeschlagen",
+      "picker": {
+        "title": "Bild auswählen",
+        "description": "Ein Bild anklicken und übernehmen, oder ein neues hochladen."
+      },
+      "errors": {
+        "format": "{name}: Dieses Format nimmt die Mediathek nicht an.",
+        "tooLarge": "{name}: Die Datei ist mit {size} zu groß (höchstens {max}).",
+        "convert": "Das Bild lässt sich in diesem Browser nicht umwandeln."
+      }
+    },
+    "github": {
+      "unreachable": "GitHub ist nicht erreichbar.",
+      "queryFailed": "Abfrage fehlgeschlagen"
+    },
+    "commit": {
+      "postCreated": "Beitrag „{title}“ angelegt",
+      "postChanged": "Beitrag „{title}“ geändert",
+      "oldFileRemoved": "[intern] Alte Datei von „{title}“ entfernt",
+      "imageUploaded": "Bild {name} hochgeladen",
+      "imageDeleted": "Bild {name} gelöscht"
+    }
+  }
+}

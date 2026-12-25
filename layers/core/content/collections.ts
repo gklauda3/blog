@@ -1,0 +1,78 @@
+import { defineCollection } from '@nuxt/content'
+import { z } from 'zod'
+
+export const SIDEBAR_KINDS = ['content', 'embed', 'channels', 'search', 'recent', 'categories'] as const
+
+/**
+ * The collections of a blog site. Every site calls this in its
+ * `content.config.ts`; the content itself lives with the site.
+ */
+export function defineBlogCollections() {
+  return {
+    posts: defineCollection({
+      type: 'page',
+      source: 'posts/*.md',
+      schema: z.object({
+        // Running number, part of the address (/<postId>/<slug>).
+        postId: z.number(),
+        // ISO date as text (YYYY-MM-DD), in quotation marks in the front matter.
+        date: z.string(),
+        // Thumbnail, with the text flowing around it.
+        image: z.string().optional(),
+        categories: z.array(z.string()).default([]),
+        tags: z.array(z.string()).default([]),
+        // Appears in the slider on the home page.
+        featured: z.boolean().default(false),
+        featuredImage: z.string().optional(),
+        // Stays at the top of the list and has a coloured background.
+        pinned: z.boolean().default(false),
+        // Text up to the excerpt marker (<!--more-->); Nuxt Content fills the field
+        // but stores it only if the schema knows it.
+        excerpt: z.object({ type: z.string(), children: z.any() }).optional(),
+        // Raw text of the file for the editor. The public pages do not query the
+        // field (see usePosts), so it does not end up in their data.
+        rawbody: z.string().optional()
+      })
+    }),
+
+    pages: defineCollection({
+      type: 'page',
+      source: 'pages/*.md'
+    }),
+
+    sidebar: defineCollection({
+      type: 'page',
+      source: 'sidebar/*.md',
+      schema: z.object({
+        kind: z.enum(SIDEBAR_KINDS).default('content'),
+        order: z.number().default(0),
+        visible: z.boolean().default(true),
+        // Title bar of the box; without it the box has none.
+        heading: z.string().optional(),
+        // Only for kind: embed.
+        url: z.string().optional()
+      })
+    }),
+
+    settings: defineCollection({
+      type: 'data',
+      source: 'settings.yml',
+      schema: z.object({
+        title: z.string(),
+        tagline: z.string().optional(),
+        headerImage: z.string().optional(),
+        postsPerPage: z.number().default(10),
+        menu: z.array(z.object({
+          label: z.string(),
+          to: z.string()
+        })).default([]),
+        channels: z.array(z.object({
+          label: z.string(),
+          icon: z.string(),
+          to: z.string()
+        })).default([]),
+        footer: z.string().optional()
+      })
+    })
+  }
+}
