@@ -37,5 +37,10 @@ useSeoMeta({ ogUrl: () => canonical.value })
 
       <SiteFooter />
     </div>
+
+    <!-- The search window; the button in the sidebar and the shortcut open it. -->
+    <ClientOnly>
+      <SiteSearch />
+    </ClientOnly>
   </div>
 </template>

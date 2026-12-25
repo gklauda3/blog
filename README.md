@@ -105,7 +105,7 @@ categories:
 - Two names are the same category when their slugs are. A category posts name but the file does not stands at the top; a parent that does not exist is ignored. Without the file all categories stand next to each other.
 - Tags have no tree.
 
-The search runs in the browser and covers titles, descriptions, categories and tags, not the full text of the posts. Its results show title, date and description.
+The search runs in the browser and covers titles, descriptions, categories and tags, not the full text of the posts. The box `search` of the sidebar is a button (`UContentSearchButton`) that opens a search window, as does Ctrl+K; the window fetches its index (`/search-index.json`) when it is first opened. The page `/search?q=…` still answers such an address and shows title, date and description.
 
 ### Sidebar
 
@@ -116,7 +116,7 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 | `content` | free-form box: the Markdown text of the file |
 | `embed` | video or recording from `url`, with the text of the file below it. The player loads only after a click. |
 | `channels` | icon bar of the channels from `settings.yml` |
-| `search` | search field |
+| `search` | button that opens the search window |
 | `recent` | the most recent posts |
 | `categories` | categories with their post count |
 

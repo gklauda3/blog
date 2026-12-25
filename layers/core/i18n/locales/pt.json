@@ -30,7 +30,7 @@
     "title": "Pesquisa",
     "label": "Termo de pesquisa",
     "placeholder": "Pesquisar",
-    "submit": "Pesquisar"
+    "posts": "Artigos"
   },
   "sidebar": {
     "label": "Barra lateral",

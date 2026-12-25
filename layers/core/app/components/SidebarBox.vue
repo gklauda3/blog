@@ -26,7 +26,12 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
         :channels="settings.channels"
       />
 
-      <SearchForm v-else-if="box.kind === 'search'" />
+      <UContentSearchButton
+        v-else-if="box.kind === 'search'"
+        :collapsed="false"
+        :label="$t('search.placeholder')"
+        class="w-full"
+      />
 
       <!-- The boxes that list posts load their own data, so a sidebar
            without them loads nothing about posts. -->

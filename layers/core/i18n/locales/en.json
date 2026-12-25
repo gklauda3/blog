@@ -30,7 +30,7 @@
     "title": "Search",
     "label": "Search term",
     "placeholder": "Search",
-    "submit": "Search"
+    "posts": "Posts"
   },
   "sidebar": {
     "label": "Sidebar",

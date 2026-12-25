@@ -30,7 +30,7 @@
     "title": "Suche",
     "label": "Suchbegriff",
     "placeholder": "Suche",
-    "submit": "Suche"
+    "posts": "Beiträge"
   },
   "sidebar": {
     "label": "Seitenleiste",

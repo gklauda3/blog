@@ -30,7 +30,7 @@
     "title": "Sök",
     "label": "Sökord",
     "placeholder": "Sök",
-    "submit": "Sök"
+    "posts": "Inlägg"
   },
   "sidebar": {
     "label": "Sidofält",

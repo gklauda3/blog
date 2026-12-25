@@ -15,6 +15,8 @@ export default defineNuxtModule({
     // the links of the site use (with the closing slash).
     nuxt.hook('prerender:routes', ({ routes }) => {
       if (!nuxt.options.nitro.static) return
+      // The index of the search window; no page links to it.
+      routes.add('/search-index.json')
       const dir = join(nuxt.options.rootDir, 'content', 'pages')
       if (!existsSync(dir)) return
       for (const file of readdirSync(dir)) {
