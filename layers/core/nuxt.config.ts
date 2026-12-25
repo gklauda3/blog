@@ -41,5 +41,11 @@ export default defineNuxtConfig({
   // What the static build writes, and what it does about dead links, is in
   // `modules/prerender.ts`.
 
+  // `nuxi generate` leaves a link `dist` to its output in the site folder.
+  // Nuxt keeps `.output` out of its file watching but not that link, and
+  // with the thousands of pages of a large site behind it the dev server
+  // stops answering during start-up.
+  ignore: ['dist', 'dist/**'],
+
   compatibilityDate: '2026-01-01'
 })
