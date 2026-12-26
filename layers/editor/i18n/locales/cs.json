@@ -438,7 +438,8 @@
       "fileUploaded": "Nahrán soubor {name}",
       "fileDeleted": "Smazán soubor {name}",
       "categoriesChanged": "Strom kategorií změněn",
-      "mediaCleaned": "Odstraněny nepoužité soubory: {count}"
+      "mediaCleaned": "Odstraněny nepoužité soubory: {count}",
+      "softwareUpdated": "Software administrace aktualizován"
     },
     "categories": {
       "tree": "Strom kategorií",
@@ -480,6 +481,15 @@
       "removeLabel": "Odebrat „{name}“ ze stromu",
       "removeBlocked": "Tuto kategorii mají příspěvky ({count}). Dokud ji mají, zůstává ve stromu.",
       "removed": "„{name}“ odebrána. Strom ještě není uložen."
+    },
+    "update": {
+      "title": "Je k dispozici nová verze softwaru",
+      "description": "Administrace zatím běží na předchozí. Aktualizace se uloží jako commit a znovu ji sestaví; trvá to několik minut a do té doby můžeš pracovat dál.",
+      "action": "Aktualizovat administraci",
+      "started": "Administrace se znovu sestavuje",
+      "startedHint": "Za několik minut tuto stránku načti znovu. Předtím si ulož práci.",
+      "failed": "Nové sestavení se nepodařilo spustit",
+      "failedHint": "Zkus to znovu nebo spusť u svého hostingu nové nasazení administrace."
     }
   }
 }

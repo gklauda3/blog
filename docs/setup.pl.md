@@ -192,7 +192,7 @@ Drugi projekt na Vercelu, z tego samego repozytorium.
 5. „Settings” → „Git” → „Ignored Build Step” → „Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    Panel administracyjny czyta i zapisuje teksty bezpośrednio na GitHubie i nie musi być budowany ponownie, gdy zapisujesz.
@@ -224,7 +224,7 @@ Panel administracyjny może zachować swój adres `.vercel.app`. Jeśli go zmien
 
 ## Utrzymywanie aktualności
 
-- **Nowa wersja oprogramowania:** publiczna witryna pobiera ją przy następnym budowaniu. Panel administracyjny nie buduje się ponownie sam: w jego projekcie Vercela otwórz najnowsze wdrożenie → „Redeploy”.
+- **Nowa wersja oprogramowania:** publiczna witryna pobiera ją przy następnym budowaniu. Panel administracyjny nie buduje się ponownie sam: w jego projekcie Vercela otwórz najnowsze wdrożenie → „Redeploy”. Panel administracyjny sam zauważa nową wersję: zalogowana osoba widzi powiadomienie z przyciskiem. Przycisk zapisuje nowy stan w pliku `software.json` twojego bloga, a ten commit buduje panel od nowa; plik musi więc znajdować się na liście jego „Ignored Build Step” (część 7).
 - **Praca lokalna:** zachowaj klon oprogramowania i swojego bloga w `sites/`. `git pull` w obu. Żeby logować się lokalnie, skopiuj `.env.example` swojego bloga do `.env` i wypełnij go.
 - **Własny wygląd:** skopiuj `themes/default` oprogramowania do swojego bloga jako `theme/` i wskaż go w `nuxt.config.ts` (komentarz w tym pliku mówi jak). Sekcja README „Creating a theme” wymienia, co motyw dostarcza.
 

@@ -438,7 +438,8 @@
       "fileUploaded": "Uploaded file {name}",
       "fileDeleted": "Deleted file {name}",
       "categoriesChanged": "Changed the tree of the categories",
-      "mediaCleaned": "Removed unused files: {count}"
+      "mediaCleaned": "Removed unused files: {count}",
+      "softwareUpdated": "Updated the software of the administration"
     },
     "categories": {
       "tree": "Tree of the categories",
@@ -480,6 +481,15 @@
       "removeLabel": "Remove “{name}” from the tree",
       "removeBlocked": "Posts carry this category ({count}). It stays in the tree while they do.",
       "removed": "“{name}” removed. The tree is not saved yet."
+    },
+    "update": {
+      "title": "A new version of the software is available",
+      "description": "The administration still runs the previous one. The update is saved as a commit and rebuilds it; that takes a few minutes, and until then you can keep working.",
+      "action": "Update the administration",
+      "started": "The administration is being rebuilt",
+      "startedHint": "Reload this page in a few minutes. Save your work before you do.",
+      "failed": "The rebuild could not be started",
+      "failedHint": "Try again, or redeploy the administration at your host."
     }
   }
 }

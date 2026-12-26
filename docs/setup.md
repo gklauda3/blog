@@ -192,7 +192,7 @@ A second project at Vercel, from the same repository.
 5. "Settings" → "Git" → "Ignored Build Step" → "Custom":
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    The administration reads and writes the texts at GitHub directly and does not have to be rebuilt when you save.
@@ -224,7 +224,7 @@ The administration can keep its `.vercel.app` address. If you change it, change 
 
 ## Keeping it up to date
 
-- **New version of the software:** the public site picks it up with its next build. The administration does not rebuild on its own: in its Vercel project, open the latest deployment → "Redeploy".
+- **New version of the software:** the public site picks it up with its next build. The administration does not rebuild on its own: in its Vercel project, open the latest deployment → "Redeploy". The administration notices a new version itself: whoever is signed in sees a notice with a button. The button writes the new state into `software.json` of your blog, and that commit rebuilds the administration; the file therefore belongs in the list of its "Ignored Build Step" (part 7).
 - **Working locally:** keep the clone of the software, and your blog under `sites/`. `git pull` in both. For signing in locally, copy `.env.example` of your blog to `.env` and fill it in.
 - **A look of your own:** copy `themes/default` of the software into your blog as `theme/` and name it in `nuxt.config.ts` (the comment there says how). The README section "Creating a theme" lists what a theme provides.
 

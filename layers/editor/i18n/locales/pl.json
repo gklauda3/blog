@@ -438,7 +438,8 @@
       "fileUploaded": "Przesłano plik {name}",
       "fileDeleted": "Usunięto plik {name}",
       "categoriesChanged": "Zmieniono drzewo kategorii",
-      "mediaCleaned": "Usunięto nieużywane pliki: {count}"
+      "mediaCleaned": "Usunięto nieużywane pliki: {count}",
+      "softwareUpdated": "Zaktualizowano oprogramowanie panelu administracyjnego"
     },
     "categories": {
       "tree": "Drzewo kategorii",
@@ -480,6 +481,15 @@
       "removeLabel": "Usuń „{name}” z drzewa",
       "removeBlocked": "Wpisy mają tę kategorię ({count}). Dopóki tak jest, pozostaje w drzewie.",
       "removed": "Usunięto „{name}”. Drzewo nie jest jeszcze zapisane."
+    },
+    "update": {
+      "title": "Dostępna jest nowa wersja oprogramowania",
+      "description": "Panel administracyjny działa jeszcze na poprzedniej. Aktualizacja zostanie zapisana jako commit i zbuduje go od nowa; trwa to kilka minut, a do tego czasu możesz dalej pracować.",
+      "action": "Zaktualizuj panel administracyjny",
+      "started": "Panel administracyjny jest budowany od nowa",
+      "startedHint": "Odśwież tę stronę za kilka minut. Wcześniej zapisz swoją pracę.",
+      "failed": "Nie udało się uruchomić ponownego budowania",
+      "failedHint": "Spróbuj ponownie albo uruchom ponowne wdrożenie panelu administracyjnego u swojego hostingodawcy."
     }
   }
 }

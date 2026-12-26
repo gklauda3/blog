@@ -438,7 +438,8 @@
       "fileUploaded": "Datei {name} hochgeladen",
       "fileDeleted": "Datei {name} gelöscht",
       "categoriesChanged": "Kategorienbaum geändert",
-      "mediaCleaned": "Unverwendete Dateien entfernt: {count}"
+      "mediaCleaned": "Unverwendete Dateien entfernt: {count}",
+      "softwareUpdated": "Software der Verwaltung aktualisiert"
     },
     "categories": {
       "tree": "Kategorienbaum",
@@ -480,6 +481,15 @@
       "removeLabel": "„{name}“ aus dem Baum entfernen",
       "removeBlocked": "Beiträge tragen diese Kategorie ({count}). Solange bleibt sie im Baum.",
       "removed": "„{name}“ entfernt. Der Baum ist noch nicht gespeichert."
+    },
+    "update": {
+      "title": "Eine neue Version der Software ist verfügbar",
+      "description": "Die Verwaltung läuft noch mit der vorigen. Die Aktualisierung wird als Commit gespeichert und baut sie neu; das dauert einige Minuten, bis dahin kannst du weiterarbeiten.",
+      "action": "Verwaltung aktualisieren",
+      "started": "Die Verwaltung wird neu gebaut",
+      "startedHint": "Lade diese Seite in einigen Minuten neu. Speichere vorher deine Arbeit.",
+      "failed": "Der Neubau ließ sich nicht starten",
+      "failedHint": "Versuche es noch einmal oder stoße beim Hoster eine neue Auslieferung der Verwaltung an."
     }
   }
 }

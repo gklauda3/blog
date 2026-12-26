@@ -438,7 +438,8 @@
       "fileUploaded": "Fichier {name} téléversé",
       "fileDeleted": "Fichier {name} supprimé",
       "categoriesChanged": "Arborescence des catégories modifiée",
-      "mediaCleaned": "Fichiers inutilisés supprimés : {count}"
+      "mediaCleaned": "Fichiers inutilisés supprimés : {count}",
+      "softwareUpdated": "Logiciel de l’administration mis à jour"
     },
     "categories": {
       "tree": "Arborescence des catégories",
@@ -480,6 +481,15 @@
       "removeLabel": "Retirer « {name} » de l’arborescence",
       "removeBlocked": "Des articles portent cette catégorie ({count}). Elle reste dans l’arborescence tant que c’est le cas.",
       "removed": "« {name} » retirée. L’arborescence n’est pas encore enregistrée."
+    },
+    "update": {
+      "title": "Une nouvelle version du logiciel est disponible",
+      "description": "L’administration utilise encore la précédente. La mise à jour est enregistrée comme un commit et la reconstruit ; cela prend quelques minutes, et d’ici là vous pouvez continuer à travailler.",
+      "action": "Mettre à jour l’administration",
+      "started": "L’administration est en cours de reconstruction",
+      "startedHint": "Rechargez cette page dans quelques minutes. Enregistrez votre travail avant.",
+      "failed": "La reconstruction n’a pas pu être lancée",
+      "failedHint": "Réessayez, ou relancez le déploiement de l’administration chez votre hébergeur."
     }
   }
 }

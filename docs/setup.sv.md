@@ -192,7 +192,7 @@ Ett andra projekt hos Vercel, från samma repo.
 5. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.
@@ -224,7 +224,7 @@ Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändr
 
 ## Hålla den uppdaterad
 
-- **Ny version av programvaran:** den publika webbplatsen får med den vid sitt nästa bygge. Administrationen byggs inte om av sig själv: öppna den senaste driftsättningen i dess Vercel-projekt → ”Redeploy”.
+- **Ny version av programvaran:** den publika webbplatsen får med den vid sitt nästa bygge. Administrationen byggs inte om av sig själv: öppna den senaste driftsättningen i dess Vercel-projekt → ”Redeploy”. Administrationen märker själv en ny version: den som är inloggad ser ett meddelande med en knapp. Knappen skriver det nya läget till `software.json` i din blogg, och den commiten bygger om administrationen; filen ska därför stå i listan för dess ”Ignored Build Step” (del 7).
 - **Arbeta lokalt:** behåll klonen av programvaran, med din blogg under `sites/`. `git pull` i båda. För att logga in lokalt kopierar du `.env.example` i din blogg till `.env` och fyller i den.
 - **Ett eget utseende:** kopiera `themes/default` från programvaran till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
 

@@ -192,7 +192,7 @@ Een tweede project bij Vercel, uit dezelfde repository.
 5. “Settings” → “Git” → “Ignored Build Step” → “Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.
@@ -224,7 +224,7 @@ De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan
 
 ## Up-to-date blijven
 
-- **Nieuwe versie van de software:** de openbare site neemt die mee bij haar volgende build. De beheeromgeving wordt niet vanzelf opnieuw gebouwd: open in haar Vercel-project de laatste deployment → “Redeploy”.
+- **Nieuwe versie van de software:** de openbare site neemt die mee bij haar volgende build. De beheeromgeving wordt niet vanzelf opnieuw gebouwd: open in haar Vercel-project de laatste deployment → “Redeploy”. De beheeromgeving merkt een nieuwe versie zelf op: wie is aangemeld, ziet een melding met een knop. De knop schrijft de nieuwe stand naar `software.json` van je blog, en die commit bouwt de beheeromgeving opnieuw; het bestand hoort daarom in de lijst van haar “Ignored Build Step” (deel 7).
 - **Lokaal werken:** bewaar de kloon van de software, met je blog onder `sites/`. `git pull` in allebei. Om je lokaal aan te melden kopieer je `.env.example` van je blog naar `.env` en vul je het in.
 - **Een eigen uiterlijk:** kopieer `themes/default` van de software als `theme/` naar je blog en noem het in `nuxt.config.ts` (de opmerking daar zegt hoe). Het README-gedeelte “Creating a theme” somt op wat een thema levert.
 

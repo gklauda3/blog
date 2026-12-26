@@ -438,7 +438,8 @@
       "fileUploaded": "Caricato il file {name}",
       "fileDeleted": "Eliminato il file {name}",
       "categoriesChanged": "Albero delle categorie modificato",
-      "mediaCleaned": "File inutilizzati rimossi: {count}"
+      "mediaCleaned": "File inutilizzati rimossi: {count}",
+      "softwareUpdated": "Software dell’amministrazione aggiornato"
     },
     "categories": {
       "tree": "Albero delle categorie",
@@ -480,6 +481,15 @@
       "removeLabel": "Rimuovi «{name}» dall’albero",
       "removeBlocked": "Alcuni articoli hanno questa categoria ({count}). Finché è così resta nell’albero.",
       "removed": "«{name}» rimossa. L’albero non è ancora salvato."
+    },
+    "update": {
+      "title": "È disponibile una nuova versione del software",
+      "description": "L’amministrazione usa ancora la precedente. L’aggiornamento viene salvato come commit e la ricostruisce; richiede alcuni minuti e nel frattempo puoi continuare a lavorare.",
+      "action": "Aggiorna l’amministrazione",
+      "started": "L’amministrazione è in fase di ricostruzione",
+      "startedHint": "Ricarica questa pagina tra qualche minuto. Prima salva il tuo lavoro.",
+      "failed": "Non è stato possibile avviare la ricostruzione",
+      "failedHint": "Riprova, oppure avvia un nuovo deploy dell’amministrazione presso il tuo host."
     }
   }
 }

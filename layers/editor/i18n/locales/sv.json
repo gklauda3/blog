@@ -438,7 +438,8 @@
       "fileUploaded": "Laddade upp filen {name}",
       "fileDeleted": "Tog bort filen {name}",
       "categoriesChanged": "Ändrade kategoriträdet",
-      "mediaCleaned": "Oanvända filer borttagna: {count}"
+      "mediaCleaned": "Oanvända filer borttagna: {count}",
+      "softwareUpdated": "Administrationens programvara uppdaterad"
     },
     "categories": {
       "tree": "Kategoriträd",
@@ -480,6 +481,15 @@
       "removeLabel": "Ta bort ”{name}” ur trädet",
       "removeBlocked": "Inlägg har den här kategorin ({count}). Så länge stannar den i trädet.",
       "removed": "”{name}” har tagits bort. Trädet är inte sparat ännu."
+    },
+    "update": {
+      "title": "En ny version av programvaran finns tillgänglig",
+      "description": "Administrationen kör fortfarande den förra. Uppdateringen sparas som en commit och bygger om den; det tar några minuter och under tiden kan du fortsätta arbeta.",
+      "action": "Uppdatera administrationen",
+      "started": "Administrationen byggs om",
+      "startedHint": "Ladda om sidan om några minuter. Spara ditt arbete först.",
+      "failed": "Det gick inte att starta ombyggnaden",
+      "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd."
     }
   }
 }

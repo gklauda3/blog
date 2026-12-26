@@ -8,7 +8,10 @@
 // No build is needed as long as nothing changes on the public site:
 // - a draft is created, saved or deleted (`draft: true`),
 // - a file is newly uploaded to the media library. It goes online with the
-//   next build, that is as soon as something published uses it.
+//   next build, that is as soon as something published uses it,
+// - `software.json` changes: the signal that rebuilds the administration
+//   for a new version of the software. The public site takes the latest
+//   state of the software with every build anyway.
 //
 // Everything else builds, also in doubt: rather one build too many than a
 // change that does not appear.
@@ -16,6 +19,7 @@ import { execFileSync } from 'node:child_process'
 
 const DRAFTABLE = /^content\/(posts|pages)\/[^/]+\.md$/
 const UPLOAD = /^public\/uploads\//
+const SOFTWARE = 'software.json'
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -67,6 +71,7 @@ const parts = listing.split('\0').filter(Boolean)
 for (let index = 0; index < parts.length; index += 2) {
   const status = parts[index]
   const path = parts[index + 1]
+  if (path === SOFTWARE) continue
   if (UPLOAD.test(path)) {
     if (status === 'A') continue
     build(`${path} (media library, changed or deleted)`)
@@ -80,5 +85,5 @@ for (let index = 0; index < parts.length; index += 2) {
   build(path)
 }
 
-console.log('No build needed: only drafts and new files of the media library.')
+console.log('No build needed: only drafts, new files of the media library or the signal for the administration.')
 process.exit(0)

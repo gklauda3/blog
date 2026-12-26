@@ -305,6 +305,8 @@ The areas added with the side menu (post list with its toggles, pages, sidebar b
 
 Not built yet: a trash for deleted posts and pages.
 
+**New version of the software:** the host builds the administration from the repository of the blog and does not notice when the software moves on. The administration does (`useSoftwareUpdate`): its build notes the commit of the software it used, and the browser of a signed-in editor asks GitHub for the newest one, at most every half hour and only where the software comes from a public repository at GitHub. If they differ, a notice appears with a button. The button writes the newest commit into `software.json` at the root of the blog, a commit like any other save. The host has to rebuild the administration for that file (it belongs in the list of its "Ignored Build Step", see [docs/setup.md](docs/setup.md)) and must not rebuild the public site for it (`ignore-build.mjs` of the template skips it). The file is only that signal: every build takes the latest state of the software anyway. So far untested against a real host.
+
 Taken over from the wiki project are the list rule (`tiptap-extensions/orderedList.ts`: only digits open a numbered list, otherwise an abbreviation such as "e.g." at the start of a paragraph would become a list) and the link dialog.
 
 ### Images and audio in a text

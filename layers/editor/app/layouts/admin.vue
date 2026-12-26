@@ -20,6 +20,17 @@ provide(localeContextInjectionKey, computed(() => UI_LOCALES[locale.value] ?? en
 // The sign-in page stands alone; everything else gets the menu.
 const hasMenu = computed(() => route.path.replace(/\/$/, '') !== '/admin/login')
 
+// Whoever is signed in learns when the software has moved on.
+const { signedIn } = useEditorSession()
+const { check: checkSoftware } = useSoftwareUpdate()
+if (import.meta.client) {
+  const stop = watch(signedIn, (value) => {
+    if (!value) return
+    void checkSoftware()
+    nextTick(() => stop())
+  }, { immediate: true })
+}
+
 // The screens for a post or a page need the width for their two columns: the
 // menu starts collapsed to icons there, every time one is opened. Everywhere
 // else it is as the browser last left it.

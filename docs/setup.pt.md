@@ -192,7 +192,7 @@ Um segundo projeto na Vercel, a partir do mesmo repositório.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    A administração lê e escreve os textos diretamente no GitHub e não precisa de ser compilada de novo quando guardas.
@@ -224,7 +224,7 @@ A administração pode manter o seu endereço `.vercel.app`. Se o mudares, muda 
 
 ## Mantê-lo atualizado
 
-- **Nova versão do software:** o site público recebe-a na sua próxima compilação. A administração não é compilada de novo por si só: no seu projeto da Vercel, abre a implementação mais recente → «Redeploy».
+- **Nova versão do software:** o site público recebe-a na sua próxima compilação. A administração não é compilada de novo por si só: no seu projeto da Vercel, abre a implementação mais recente → «Redeploy». A administração dá por uma nova versão sozinha: quem tiver sessão iniciada vê um aviso com um botão. O botão escreve o novo estado em `software.json` do teu blogue, e esse commit volta a compilar a administração; por isso o ficheiro tem de constar da lista do seu «Ignored Build Step» (parte 7).
 - **Trabalhar localmente:** mantém o clone do software e o teu blogue dentro de `sites/`. `git pull` em ambos. Para iniciar sessão localmente, copia `.env.example` do teu blogue para `.env` e preenche-o.
 - **Um aspeto próprio:** copia `themes/default` do software para o teu blogue como `theme/` e indica-o em `nuxt.config.ts` (o comentário que lá está explica como). A secção «Creating a theme» do README lista o que um tema fornece.
 

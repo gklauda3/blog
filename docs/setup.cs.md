@@ -192,7 +192,7 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
    ```
 
    Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.
@@ -224,7 +224,7 @@ Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň
 
 ## Udržování v aktuálním stavu
 
-- **Nová verze softwaru:** veřejný web ji převezme při příštím sestavení. Administrace se sama znovu nesestavuje: v jejím projektu na Vercelu otevři poslední nasazení → „Redeploy“.
+- **Nová verze softwaru:** veřejný web ji převezme při příštím sestavení. Administrace se sama znovu nesestavuje: v jejím projektu na Vercelu otevři poslední nasazení → „Redeploy“. Administrace si nové verze všimne sama: kdo je přihlášen, uvidí upozornění s tlačítkem. Tlačítko zapíše nový stav do souboru `software.json` tvého blogu a tento commit administraci znovu sestaví; soubor proto patří do seznamu jejího „Ignored Build Step“ (část 7).
 - **Práce na vlastním počítači:** ponech si klon softwaru a svůj blog pod `sites/`. `git pull` v obou. Pro místní přihlašování zkopíruj `.env.example` svého blogu do `.env` a vyplň ho.
 - **Vlastní vzhled:** zkopíruj `themes/default` softwaru do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 
