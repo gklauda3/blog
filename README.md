@@ -72,6 +72,7 @@ The interface texts (labels, "Read more", search, date format and so on) come fr
 - A blog has one language. Set it with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default.
 - Shipped languages: English (`en`), German (`de`), French (`fr`), Italian (`it`), Spanish (`es`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), Swedish (`sv`) and Czech (`cs`). English and German are maintained by the author. The others are machine translations that no native speaker has reviewed yet; corrections are welcome. A text missing in a language falls back to English.
 - The public pages are built in that language, regardless of the language of the browser. Addresses carry no language prefix.
+- The app fetches the texts when it starts, from an address that changes whenever a text changes. A page opened before such a build went online would not find them any more and show keys (`embed.load`) instead of labels. `app/plugins/locale-guard.client.ts` therefore reloads the page once when the texts are missing; if they still are, a page that came complete from the server is left as it is, with its texts and plain links, and the app does not start.
 - The editor follows the language of the browser.
 - Each layer keeps its texts in `i18n/locales/<code>.json`. A site or a theme can add a language or override single texts by shipping its own files there.
 
