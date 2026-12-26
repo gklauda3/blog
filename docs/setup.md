@@ -1,6 +1,10 @@
 # Setting up a blog, step by step
 
-From nothing to a running blog with its own administration. At the end you have:
+From nothing to a running blog with its own administration.
+
+In other languages: [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md). English and German are maintained by the author; the others are machine translations that no native speaker has reviewed yet. Where they differ, this file counts.
+
+At the end you have:
 
 - a **repository** on GitHub that holds your texts, images and settings,
 - a **public site**, served as static files,

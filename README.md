@@ -31,7 +31,7 @@ node scripts/site.mjs import myblog export.xml --uploads <folder>   # take over 
 
 Without an argument the example site is used. Another site under `sites/` is appended: `npm run dev -- myblog`.
 
-**Setting up a blog from scratch**, from the GitHub account to the running site and administration, is described step by step in [docs/setup.md](docs/setup.md).
+**Setting up a blog from scratch**, from the GitHub account to the running site and administration, is described step by step in [docs/setup.md](docs/setup.md). The guide exists in all ten languages of the interface ([Deutsch](docs/setup.de.md) · [Français](docs/setup.fr.md) · [Italiano](docs/setup.it.md) · [Español](docs/setup.es.md) · [Nederlands](docs/setup.nl.md) · [Polski](docs/setup.pl.md) · [Português](docs/setup.pt.md) · [Svenska](docs/setup.sv.md) · [Čeština](docs/setup.cs.md)).
 
 ## Your own blog
 
