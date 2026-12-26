@@ -9,7 +9,13 @@ defineProps<{
 </script>
 
 <template>
-  <article class="border border-line bg-surface px-2.5 pt-4 pb-2.5 sm:px-5">
+  <!-- Read by the search index, like the single view of a post. -->
+  <article
+    data-pagefind-body
+    data-pagefind-meta="kind[data-kind]"
+    data-kind="page"
+    class="border border-line bg-surface px-2.5 pt-4 pb-2.5 sm:px-5"
+  >
     <h1 class="font-heading text-title text-link">
       {{ page.title }}
     </h1>

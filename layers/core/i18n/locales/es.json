@@ -30,7 +30,8 @@
     "title": "Búsqueda",
     "label": "Término de búsqueda",
     "placeholder": "Buscar",
-    "posts": "Entradas"
+    "posts": "Entradas",
+    "unavailable": "La búsqueda solo está disponible en el sitio generado."
   },
   "sidebar": {
     "label": "Barra lateral",

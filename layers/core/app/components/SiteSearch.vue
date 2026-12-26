@@ -1,46 +1,44 @@
 <script setup lang="ts">
-import type { SearchEntry } from '../composables/usePosts'
-
 // The search window of the site. `UContentSearchButton` opens it, and so does
-// the keyboard shortcut. The index of the posts is fetched when the window is
-// first opened, so a visitor who never searches loads nothing for it.
+// the keyboard shortcut. It searches the whole text of the posts and pages
+// (usePagefind); the index is loaded in pieces with the first search, so a
+// visitor who never searches loads nothing for it.
 const { t } = useI18n()
-const { open } = useContentSearch()
+const { search, unavailable } = usePagefind()
 
-const entries = ref<SearchEntry[]>([])
+const term = ref('')
+const hits = shallowRef<SearchHit[]>([])
 const loading = ref(false)
-let requested = false
 
-watch(open, async (isOpen) => {
-  if (!isOpen || requested) return
-  requested = true
-  loading.value = true
-  try {
-    entries.value = await $fetch<SearchEntry[]>('/search-index.json')
-  } catch {
-    // Without the index the window stays empty; the next opening tries again.
-    requested = false
-  } finally {
+watch(term, async (value) => {
+  const wanted = value.trim()
+  if (!wanted) {
+    hits.value = []
     loading.value = false
+    return
   }
-}, { immediate: true })
+  loading.value = true
+  const found = await search(wanted)
+  // A newer search is under way: it will fill the list.
+  if (found === null) return
+  hits.value = found
+  loading.value = false
+})
 
-// Title and description are searched; categories and tags follow the
-// description so that a post is also found by them.
+// The hits are final as they come: the window must not filter them again.
 const groups = computed(() => [{
-  id: 'posts',
+  id: 'pages',
   label: t('search.posts'),
-  items: entries.value.map(post => ({
-    id: String(post.postId),
-    label: post.title,
-    suffix: [post.description, ...(post.categories ?? []), ...(post.tags ?? [])].filter(Boolean).join(' · '),
-    to: postPath(post)
-  }))
+  ignoreFilter: true,
+  items: unavailable.value
+    ? [{ id: 'unavailable', label: t('search.unavailable'), disabled: true }]
+    : hits.value.map(hit => ({ id: hit.url, label: hit.title, suffix: hit.excerpt, to: hit.url }))
 }])
 </script>
 
 <template>
   <LazyUContentSearch
+    v-model:search-term="term"
     :groups="groups"
     :loading="loading"
     :color-mode="false"

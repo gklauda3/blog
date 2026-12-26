@@ -30,7 +30,8 @@
     "title": "Szukaj",
     "label": "Szukana fraza",
     "placeholder": "Szukaj",
-    "posts": "Wpisy"
+    "posts": "Wpisy",
+    "unavailable": "Wyszukiwanie działa tylko w zbudowanej witrynie."
   },
   "sidebar": {
     "label": "Panel boczny",

@@ -105,7 +105,9 @@ categories:
 - Two names are the same category when their slugs are. A category posts name but the file does not stands at the top; a parent that does not exist is ignored. Without the file all categories stand next to each other.
 - Tags have no tree.
 
-The search runs in the browser and covers titles, descriptions, categories and tags, not the full text of the posts. The box `search` of the sidebar is a button (`UContentSearchButton`) that opens a search window, as does Ctrl+K; the window fetches its index (`/search-index.json`) when it is first opened. The page `/search?q=…` still answers such an address and shows title, date and description.
+The search runs in the browser and covers the whole text of posts and pages. The static build ends with [Pagefind](https://pagefind.app) (`modules/prerender.ts`): it reads the written pages and puts an index under `/pagefind/`, cut into small files, so a search loads only the few that belong to the word, however large the archive grows. Read is what is marked `data-pagefind-body`, the single view of a post and a static page; list pages are not. The box `search` of the sidebar is a button (`UContentSearchButton`) that opens a search window, as does Ctrl+K; nothing of the index is loaded before the first search (`usePagefind`). The development server has no index and the window says so.
+
+The administration searches the same index from its own address. For that the host of the public site has to allow other addresses to read the folder: the header `Access-Control-Allow-Origin: *` on `/pagefind/*` (on Vercel a `headers` entry in `vercel.json`). The index holds nothing that the pages do not show. The page `/search?q=…` still answers such an address and shows title, date and description.
 
 ### Sidebar
 
@@ -149,7 +151,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 | Address | Area |
 |---|---|
-| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search is a window of its own (`AdminSearch.vue`, opened by the button above the table or the keyboard shortcut on every screen): it looks through the whole text of all posts, drafts included, cut into sections, and a hit opens the post for editing. The text is the one this instance was built with; posts added since are found by title and categories, and a text changed since by its old wording until the next build. |
+| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search is a window of its own (`AdminSearch.vue`, opened by the button above the table or the keyboard shortcut on every screen): it looks through the whole text and a hit opens the post or page for editing. What is published is searched in the index of the public site (the address `url` of the settings), which every publication rewrites; drafts have no page there and are searched in the text this instance was built with, posts added since by title and categories. Without that index (no address, the host does not allow reading it) the second way covers all posts. |
 | `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
 | `/admin/categories` | the tree of the categories |
 | `/admin/media` | media library |

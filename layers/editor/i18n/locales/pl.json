@@ -73,6 +73,8 @@
       "caption": "Wszystkie wpisy, od najnowszych",
       "search": "Szukaj wpisów",
       "searchHint": "Przeszukuje cały tekst wszystkich wpisów, także szkiców.",
+      "searchPublished": "Opublikowane",
+      "searchDrafts": "Szkice i nowe wpisy",
       "columns": {
         "flags": "Wyróżnione i przypięte"
       },

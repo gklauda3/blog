@@ -30,7 +30,8 @@
     "title": "Hledání",
     "label": "Hledaný výraz",
     "placeholder": "Hledat",
-    "posts": "Příspěvky"
+    "posts": "Příspěvky",
+    "unavailable": "Vyhledávání je dostupné jen na sestaveném webu."
   },
   "sidebar": {
     "label": "Postranní panel",

@@ -23,7 +23,14 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
 </script>
 
 <template>
+  <!-- The single view is what the search index reads (modules/prerender.ts);
+       the file name goes along so that the editor can open the post a hit
+       belongs to. -->
   <article
+    :data-pagefind-body="full ? '' : undefined"
+    :data-pagefind-meta="full ? 'kind[data-kind], stem[data-stem]' : undefined"
+    :data-kind="full ? 'post' : undefined"
+    :data-stem="full ? post.stem : undefined"
     class="mb-2.5 border border-line px-2.5 pt-4 pb-2.5 sm:px-5"
     :class="post.pinned && !full ? 'bg-surface-pinned' : 'bg-surface'"
   >

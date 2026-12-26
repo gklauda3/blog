@@ -1,6 +1,7 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineNuxtModule } from 'nuxt/kit'
+import { createIndex, close as closePagefind } from 'pagefind'
 
 // What the static build of the public site writes. It starts at the home
 // page and follows every link: the list pages lead to all posts, the posts to
@@ -15,8 +16,6 @@ export default defineNuxtModule({
     // the links of the site use (with the closing slash).
     nuxt.hook('prerender:routes', ({ routes }) => {
       if (!nuxt.options.nitro.static) return
-      // The index of the search window; no page links to it.
-      routes.add('/search-index.json')
       const dir = join(nuxt.options.rootDir, 'content', 'pages')
       if (!existsSync(dir)) return
       for (const file of readdirSync(dir)) {
@@ -44,6 +43,28 @@ export default defineNuxtModule({
         deadLinks.push(route.route)
         route.error = undefined
         route.skip = true
+      })
+
+      // The search index. Pagefind reads the written pages and puts its index
+      // next to them, cut into small files: a search loads the few that
+      // belong to the word, however large the archive grows. Only what is
+      // marked `data-pagefind-body` is read (the single view of a post, a
+      // static page), so no post is found a second time on a list page.
+      nitro.hooks.hook('prerender:done', async () => {
+        if (!nitro.options.static) return
+        const publicDir = nitro.options.output.publicDir
+        const { index, errors } = await createIndex()
+        if (!index) throw new Error(`The search index could not be created: ${errors.join(', ')}`)
+        const added = await index.addDirectory({ path: publicDir })
+        const written = await index.writeFiles({ outputPath: join(publicDir, 'pagefind') })
+        await closePagefind()
+        // Pagefind also writes its own search windows; the site has one.
+        for (const file of readdirSync(join(publicDir, 'pagefind'))) {
+          if (/-ui\.(js|css)$|^pagefind-highlight\.js$/.test(file)) rmSync(join(publicDir, 'pagefind', file))
+        }
+        const failed = [...added.errors, ...written.errors]
+        if (failed.length) throw new Error(`The search index could not be written: ${failed.join(', ')}`)
+        nitro.logger.success(`Search index over ${added.page_count} pages`)
       })
 
       nitro.hooks.hook('prerender:done', () => {

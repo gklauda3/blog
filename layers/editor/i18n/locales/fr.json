@@ -73,6 +73,8 @@
       "caption": "Tous les articles, les plus récents en premier",
       "search": "Rechercher des articles",
       "searchHint": "Recherche dans tout le texte de tous les articles, brouillons compris.",
+      "searchPublished": "Publié",
+      "searchDrafts": "Brouillons et nouveaux articles",
       "columns": {
         "flags": "À la une et épinglé"
       },

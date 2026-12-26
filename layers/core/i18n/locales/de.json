@@ -30,7 +30,8 @@
     "title": "Suche",
     "label": "Suchbegriff",
     "placeholder": "Suche",
-    "posts": "Beiträge"
+    "posts": "Beiträge",
+    "unavailable": "Die Suche gibt es nur auf der gebauten Website."
   },
   "sidebar": {
     "label": "Seitenleiste",

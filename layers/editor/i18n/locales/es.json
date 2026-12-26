@@ -73,6 +73,8 @@
       "caption": "Todas las entradas, las más recientes primero",
       "search": "Buscar entradas",
       "searchHint": "Busca en todo el texto de todas las entradas, incluidos los borradores.",
+      "searchPublished": "Publicado",
+      "searchDrafts": "Borradores y entradas nuevas",
       "columns": {
         "flags": "Destacada y fija"
       },

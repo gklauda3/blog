@@ -73,6 +73,8 @@
       "caption": "Alle berichten, nieuwste eerst",
       "search": "Berichten zoeken",
       "searchHint": "Doorzoekt de volledige tekst van alle berichten, ook van concepten.",
+      "searchPublished": "Gepubliceerd",
+      "searchDrafts": "Concepten en nieuwe berichten",
       "columns": {
         "flags": "Uitgelicht en vastgezet"
       },

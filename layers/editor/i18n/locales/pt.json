@@ -73,6 +73,8 @@
       "caption": "Todos os artigos, os mais recentes primeiro",
       "search": "Pesquisar artigos",
       "searchHint": "Pesquisa em todo o texto de todos os artigos, incluindo rascunhos.",
+      "searchPublished": "Publicado",
+      "searchDrafts": "Rascunhos e novos artigos",
       "columns": {
         "flags": "Em destaque e fixo"
       },

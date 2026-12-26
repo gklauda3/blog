@@ -124,17 +124,21 @@ export function usePostStore() {
   }
 
   /**
-   * What the search window looks through: the text of every post, cut into
-   * its sections. The build of this instance holds it for every post it was
-   * built with, drafts included, without a request to the repository. Posts
-   * added since are found by title and categories only, and a text changed
-   * since is found by its old wording, until the next build.
+   * What the search window looks through itself: the text of posts, cut into
+   * sections, as the build of this instance holds it. The published posts
+   * are searched in the index of the public site (usePagefind), which is
+   * rewritten with every publication; that leaves the drafts, which have no
+   * page there (`draftsOnly`). Without that index it is every post.
+   *
+   * Posts added since the build are found by title and categories only, and
+   * a draft changed since by its old wording, until the next build.
    */
-  async function searchSections(): Promise<PostSearchSection[]> {
-    const [built, sections] = await Promise.all([
-      queryCollection('posts').select('path', 'stem', 'title').all(),
+  async function searchSections(draftsOnly: boolean): Promise<PostSearchSection[]> {
+    const [all, sections] = await Promise.all([
+      queryCollection('posts').select('path', 'stem', 'title', 'draft').all(),
       queryCollectionSearchSections('posts')
     ])
+    const built = draftsOnly ? all.filter(post => post.draft) : all
     const byPath = new Map(built.map(post => [post.path, post]))
     const result: PostSearchSection[] = sections.flatMap((section) => {
       const post = byPath.get(section.id.split('#')[0] ?? '')
@@ -149,7 +153,7 @@ export function usePostStore() {
       }]
     })
     if (files.canSave.value) {
-      const known = new Set(built.map(post => stemOf(post.stem)))
+      const known = new Set(all.map(post => stemOf(post.stem)))
       const added = (await files.names()).filter(entry => !known.has(entry.stem))
       for (const post of await loadSummaries(added)) {
         result.push({ id: post.stem, stem: post.stem, title: post.title, text: post.categories.join(' · ') })

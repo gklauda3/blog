@@ -30,7 +30,8 @@
     "title": "Recherche",
     "label": "Terme de recherche",
     "placeholder": "Rechercher",
-    "posts": "Articles"
+    "posts": "Articles",
+    "unavailable": "La recherche n’est disponible que sur le site généré."
   },
   "sidebar": {
     "label": "Barre latérale",

@@ -30,7 +30,8 @@
     "title": "Pesquisa",
     "label": "Termo de pesquisa",
     "placeholder": "Pesquisar",
-    "posts": "Artigos"
+    "posts": "Artigos",
+    "unavailable": "A pesquisa só está disponível no site gerado."
   },
   "sidebar": {
     "label": "Barra lateral",

@@ -30,7 +30,8 @@
     "title": "Sök",
     "label": "Sökord",
     "placeholder": "Sök",
-    "posts": "Inlägg"
+    "posts": "Inlägg",
+    "unavailable": "Sökningen finns bara på den byggda webbplatsen."
   },
   "sidebar": {
     "label": "Sidofält",

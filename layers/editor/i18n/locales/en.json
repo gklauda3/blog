@@ -73,6 +73,8 @@
       "caption": "All posts, newest first",
       "search": "Search posts",
       "searchHint": "Searches the whole text of all posts, drafts included.",
+      "searchPublished": "Published",
+      "searchDrafts": "Drafts and new posts",
       "columns": {
         "flags": "Featured and pinned"
       },

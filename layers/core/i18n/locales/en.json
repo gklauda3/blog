@@ -30,7 +30,8 @@
     "title": "Search",
     "label": "Search term",
     "placeholder": "Search",
-    "posts": "Posts"
+    "posts": "Posts",
+    "unavailable": "The search is only available on the built site."
   },
   "sidebar": {
     "label": "Sidebar",

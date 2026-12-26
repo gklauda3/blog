@@ -73,6 +73,8 @@
       "caption": "Alla inlägg, nyast först",
       "search": "Sök inlägg",
       "searchHint": "Söker i hela texten i alla inlägg, även utkast.",
+      "searchPublished": "Publicerat",
+      "searchDrafts": "Utkast och nya inlägg",
       "columns": {
         "flags": "Utvalda och klistrade"
       },

@@ -30,7 +30,8 @@
     "title": "Zoeken",
     "label": "Zoekterm",
     "placeholder": "Zoeken",
-    "posts": "Berichten"
+    "posts": "Berichten",
+    "unavailable": "Zoeken is alleen beschikbaar op de gebouwde site."
   },
   "sidebar": {
     "label": "Zijbalk",

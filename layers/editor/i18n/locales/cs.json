@@ -73,6 +73,8 @@
       "caption": "Všechny příspěvky, od nejnovějších",
       "search": "Hledat příspěvky",
       "searchHint": "Prohledává celý text všech příspěvků včetně konceptů.",
+      "searchPublished": "Zveřejněno",
+      "searchDrafts": "Koncepty a nové příspěvky",
       "columns": {
         "flags": "Zvýrazněné a připnuté"
       },

@@ -73,6 +73,8 @@
       "caption": "Alle Beiträge, die neuesten zuerst",
       "search": "Beiträge durchsuchen",
       "searchHint": "Durchsucht den ganzen Text aller Beiträge, auch der Entwürfe.",
+      "searchPublished": "Veröffentlicht",
+      "searchDrafts": "Entwürfe und neue Beiträge",
       "columns": {
         "flags": "Hervorgehoben und angeheftet"
       },

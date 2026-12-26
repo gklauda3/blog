@@ -73,6 +73,8 @@
       "caption": "Tutti gli articoli, dal più recente",
       "search": "Cerca articoli",
       "searchHint": "Cerca nell’intero testo di tutti gli articoli, bozze comprese.",
+      "searchPublished": "Pubblicati",
+      "searchDrafts": "Bozze e nuovi articoli",
       "columns": {
         "flags": "In primo piano e fissato in alto"
       },
