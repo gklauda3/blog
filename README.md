@@ -24,9 +24,14 @@ npm run dev:public   # the public site only
 npm run generate     # public site, static, into sites/demo/.output/public
 npm run build:admin  # admin instance with server, into sites/demo/.output
 npm run typecheck
+
+node scripts/site.mjs new myblog                      # start a blog of your own under sites/myblog
+node scripts/site.mjs import myblog export.xml --uploads <folder>   # take over a WordPress blog
 ```
 
 Without an argument the example site is used. Another site under `sites/` is appended: `npm run dev -- myblog`.
+
+**Setting up a blog from scratch**, from the GitHub account to the running site and administration, is described step by step in [docs/setup.md](docs/setup.md).
 
 ## Your own blog
 
@@ -40,12 +45,25 @@ A blog is a repository of its own with this content:
 | `content.config.ts`, `tsconfig.json` | as in the example |
 | `theme/` | optional: your own theme instead of `themes/default` |
 
-`sites/demo` is the template for this. The layers are referenced with relative paths (`../../layers/core`), so for development and for building a blog always sits as a folder under `sites/` of this software:
+`node scripts/site.mjs new <name>` creates such a blog under `sites/<name>`: the files from `template/` (configuration, the build script `build.mjs`, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The layers are referenced with relative paths (`../../layers/core`), so for development and for building a blog always sits as a folder under `sites/` of this software:
 
 - **Development:** clone the repository of the blog into `sites/<name>`. `sites/*` is excluded from version control here; only the example belongs to the software.
 - **Building at the host:** the blog brings a small script that fetches this software, copies itself into `sites/` and builds. It therefore always uses the latest state of the software.
 
 The editor of an admin instance writes only to the repository of the blog; it cannot reach the software.
+
+### Importing from WordPress
+
+`node scripts/site.mjs import <site> <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]` (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
+
+- **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number, so its address is `/<number>/<slug>/`. Drafts, private and scheduled entries become drafts, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export, so the permalink scheme does not matter.
+- **Categories:** their tree is added to `categories.yml`; what the file holds stays.
+- **Media library:** every file goes to `public/uploads/<year>/<month>/` under a name fit for addresses. JPEG, PNG and WebP are converted to AVIF with the narrower versions (`sharp`; the same widths and quality as the upload in the administration, which converts in the browser). `--keep-originals` leaves the files in their format and only adds the narrower versions. The scaled copies WordPress made are not taken over: a reference to one leads to its original, and where the original is gone the widest copy stands in. Without `--uploads` the texts keep the addresses of the old blog for their images.
+- **Again and again:** nothing that exists is overwritten, so an interrupted run is simply started again. `--dry-run` writes nothing.
+- **Report:** `sites/<site>/.data/import-report.txt` lists missing files, images that could not be converted, texts with leftover shortcodes and what was skipped.
+- **Not taken over:** comments, users, menus, widgets, theme settings. Shortcodes of plugins stay in the text, except `[caption]` and `[gallery]`; embedded players become a link.
+
+Tested with a small export made for the purpose, not yet with the export of a large real blog.
 
 ## Language
 

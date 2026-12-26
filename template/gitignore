@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+.data
+.software
+.vercel
+dist
+*.log
+.env

@@ -1,0 +1,15 @@
+# Text files lie in the repository and in the working tree with LF on every system.
+* text=auto eol=lf
+
+# Never treated as text: no conversion of line ends, no text diff.
+*.avif binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.webp binary
+*.pdf  binary
+*.mp3  binary
+
+# Key files are text.
+*.asc  text eol=lf

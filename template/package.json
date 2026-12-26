@@ -1,0 +1,9 @@
+{
+  "name": "my-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:admin": "node build.mjs --admin"
+  }
+}
