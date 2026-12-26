@@ -26,6 +26,9 @@ export default defineNuxtConfig({
 
   css: [resolve('./app/assets/css/editor.css')],
 
+  // Nobody shares a link into the administration: no pictures for sharing.
+  shareImages: { enabled: false },
+
   runtimeConfig: {
     editor: {
       // GitHub accounts that may sign in, separated by commas. Empty: every

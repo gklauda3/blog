@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { sharePosts } from '#build/share-images.mjs'
+
 const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
@@ -21,7 +23,14 @@ useHead({
 useSeoMeta({
   title: () => `${data.value?.post.title} – ${settings.value.title}`,
   description: () => data.value?.post.description,
-  ogUrl: () => canonical.value
+  ogUrl: () => canonical.value,
+  ogType: 'article',
+  ogTitle: () => data.value?.post.title,
+  ogDescription: () => data.value?.post.description,
+  // A post without a picture of its own keeps the one of the site.
+  ...(data.value && sharePosts.has(data.value.post.postId)
+    ? { ogImage: shareImageUrl(settings.value.url, data.value.post.postId), twitterCard: 'summary_large_image' as const }
+    : {})
 })
 </script>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { shareSite } from '#build/share-images.mjs'
+
 const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
@@ -9,7 +11,15 @@ const canonical = computed(() => canonicalUrl(settings.value.url, route.path))
 useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
-useSeoMeta({ ogUrl: () => canonical.value })
+// What a messenger or a social network shows for a shared link. A post
+// replaces title, description and picture with its own.
+useSeoMeta({
+  ogUrl: () => canonical.value,
+  ogSiteName: () => settings.value.title,
+  ogType: 'website',
+  ogImage: () => shareSite ? shareImageUrl(settings.value.url, 'site') : undefined,
+  twitterCard: 'summary'
+})
 </script>
 
 <template>

@@ -15,7 +15,9 @@ if (!page.value) {
 
 useSeoMeta({
   title: () => `${page.value?.title} – ${settings.value.title}`,
-  description: () => page.value?.description
+  description: () => page.value?.description,
+  ogTitle: () => page.value?.title,
+  ogDescription: () => page.value?.description
 })
 </script>
 

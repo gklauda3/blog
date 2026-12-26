@@ -43,6 +43,17 @@ export function canonicalUrl(siteUrl: string | undefined, path: string): string 
   return `${base}${sitePath(path.startsWith('/') ? path : `/${path}`)}`
 }
 
+/**
+ * Address of a picture for sharing (see `modules/share-images.ts`). Services
+ * that show a shared link fetch it from outside: without a usable site
+ * address there is none.
+ */
+export function shareImageUrl(siteUrl: string | undefined, name: string | number): string | undefined {
+  const base = siteUrl?.trim().replace(/\/+$/, '')
+  if (!base || !/^https?:\/\/[^/\s]+/i.test(base)) return undefined
+  return `${base}/share/${name}.jpg`
+}
+
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 
 /** Address part for categories and tags. */
