@@ -22,6 +22,9 @@ export function defineBlogCollections() {
         // Narrow version of the thumbnail, if one lies next to it; filled while
         // the file is read (modules/media-steps.ts), not written by hand.
         imageThumb: z.string().optional(),
+        // Size of the thumbnail in pixels, filled the same way.
+        imageWidth: z.number().optional(),
+        imageHeight: z.number().optional(),
         categories: z.array(z.string()).default([]),
         tags: z.array(z.string()).default([]),
         // Appears in the slider on the home page.
@@ -93,6 +96,10 @@ export function defineBlogCollections() {
         url: z.string().optional(),
         tagline: z.string().optional(),
         headerImage: z.string().optional(),
+        // Size of the header image in pixels; filled while the file is read
+        // (modules/media-steps.ts), not written by hand.
+        headerImageWidth: z.number().optional(),
+        headerImageHeight: z.number().optional(),
         // Address of the icon the browser shows in the tab (favicon).
         icon: z.string().optional(),
         postsPerPage: z.number().default(10),

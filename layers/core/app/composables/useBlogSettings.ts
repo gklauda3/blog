@@ -7,6 +7,8 @@ export async function useBlogSettings() {
     url: data.value?.url,
     tagline: data.value?.tagline,
     headerImage: data.value?.headerImage,
+    headerImageWidth: data.value?.headerImageWidth,
+    headerImageHeight: data.value?.headerImageHeight,
     icon: data.value?.icon,
     postsPerPage: data.value?.postsPerPage ?? 10,
     menu: data.value?.menu ?? [],

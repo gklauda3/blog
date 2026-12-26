@@ -59,5 +59,19 @@ export default defineNuxtConfig({
     }
   },
 
+  // A page names its scripts as preloads by default. The browser then fetches
+  // them with the same urgency as the stylesheet and the first image, and on
+  // a slow connection the text and that image appear later for it. A blog
+  // page is readable without its scripts: they are fetched when the browser
+  // reaches them at the end of the page, after what the reader sees first.
+  hooks: {
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        file.preload = false
+        file.prefetch = false
+      }
+    }
+  },
+
   compatibilityDate: '2026-01-01'
 })

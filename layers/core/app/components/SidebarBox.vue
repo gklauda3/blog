@@ -13,12 +13,12 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
 
 <template>
   <section class="mb-5 bg-surface shadow-box">
-    <h3
+    <h2
       v-if="box.heading"
       class="bg-bar bg-bar-gradient px-3 py-0.5 text-[0.9375rem] leading-5 text-bar-ink"
     >
       {{ box.heading }}
-    </h3>
+    </h2>
 
     <div class="px-3 py-2.5">
       <ChannelLinks

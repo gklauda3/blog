@@ -13,7 +13,15 @@ import { defineNuxtModule } from 'nuxt/kit'
 //   image around it unless it already stands inside a link,
 // - an image whose full version is an original in another format is shown
 //   through its widest step; only the link leads to the original,
-// - the thumbnail of a post (`image`) gets its narrowest step as `imageThumb`.
+// - the thumbnail of a post (`image`) gets its narrowest step as `imageThumb`,
+// - every image gets `width` and `height`, also one without steps, the
+//   thumbnail and the header image: the page then keeps the room free and
+//   does not jump while the images load.
+//
+// How wide an image is shown depends on the theme: the text column, the
+// sidebar and the thumbnail have their widths from its CSS. A theme with
+// other widths names them in its `nuxt.config.ts` (`mediaSteps`), so that
+// the browser is told the truth and does not load a wider file than needed.
 //
 // Nothing has to be loaded in the browser for that: the result is part of
 // the parsed content. A text that is edited in the browser (the preview of
@@ -24,6 +32,10 @@ export interface MediaStepsOptions {
   widths: number[]
   // Widest the text column of the theme gets, as a CSS length.
   column: string
+  // Width of the sidebar next to the text, as a CSS length.
+  sidebar: string
+  // Width of the thumbnail of a post, as a CSS length.
+  thumb: string
   // From this viewport width on the column no longer fills the screen.
   breakpoint: string
 }
@@ -39,6 +51,8 @@ export default defineNuxtModule<MediaStepsOptions>({
   defaults: {
     widths: [480, 960, 1600],
     column: '46rem',
+    sidebar: '16rem',
+    thumb: '9rem',
     breakpoint: '48rem'
   },
 
@@ -68,6 +82,26 @@ export default defineNuxtModule<MediaStepsOptions>({
       full: string
       width?: number
       height?: number
+    }
+
+    const measured = new Map<string, { width: number, height: number } | undefined>()
+
+    /** Width and height of an image of the site; nothing for a file that is no image. */
+    function measure(address: string): { width: number, height: number } | undefined {
+      if (measured.has(address)) return measured.get(address)
+      let result: { width: number, height: number } | undefined
+      const file = fileOf(address)
+      if (file && /\.(avif|jpe?g|png|webp|gif|svg)$/i.test(address) && existsSync(file)) {
+        try {
+          const { width, height } = imageSize(readFileSync(file))
+          if (width && height) result = { width, height }
+        }
+        catch {
+          // A file that cannot be measured stays without its size.
+        }
+      }
+      measured.set(address, result)
+      return result
     }
 
     const known = new Map<string, Steps | undefined>()
@@ -117,23 +151,32 @@ export default defineNuxtModule<MediaStepsOptions>({
       return result
     }
 
-    function sizesFor(steps: Steps): string {
+    /** `column` is the width the image has next to the sidebar; below the breakpoint it fills the screen. */
+    function sizesFor(steps: Steps, column: string): string {
       const widest = steps.versions[steps.versions.length - 1]!.width
-      return `(min-width: ${options.breakpoint}) min(${widest}px, ${options.column}), min(${widest}px, 100vw)`
+      return `(min-width: ${options.breakpoint}) min(${widest}px, ${column}), min(${widest}px, 100vw)`
     }
 
     /** Adds the steps to every image below `nodes`; returns whether anything changed. */
-    function walk(nodes: Node[], insideLink: boolean): boolean {
+    function walk(nodes: Node[], insideLink: boolean, column: string): boolean {
       let changed = false
       for (const [index, node] of nodes.entries()) {
         if (!isElement(node)) continue
         const [tag, props] = node
         if (tag === 'img' && typeof props.src === 'string') {
           const steps = stepsOf(props.src)
-          if (!steps) continue
+          if (!steps) {
+            const size = measure(props.src)
+            if (size) {
+              props.width = size.width
+              props.height = size.height
+              changed = true
+            }
+            continue
+          }
           props.src = steps.shown
           props.srcset = steps.versions.map(version => `${version.address} ${version.width}w`).join(', ')
-          props.sizes = sizesFor(steps)
+          props.sizes = sizesFor(steps, column)
           if (steps.width && steps.height) {
             props.width = steps.width
             props.height = steps.height
@@ -148,7 +191,7 @@ export default defineNuxtModule<MediaStepsOptions>({
           continue
         }
         const children = node.slice(2) as Node[]
-        if (walk(children, insideLink || tag === 'a')) {
+        if (walk(children, insideLink || tag === 'a', column)) {
           node.splice(2, node.length - 2, ...children)
           changed = true
         }
@@ -165,15 +208,28 @@ export default defineNuxtModule<MediaStepsOptions>({
     }
 
     // The hook comes from Nuxt Content.
-    nuxt.hook('content:file:afterParse' as never, ((context: { content: Record<string, unknown> }) => {
+    nuxt.hook('content:file:afterParse' as never, ((context: { content: Record<string, unknown>, collection?: { name?: string } }) => {
       const content = context.content
+      const column = context.collection?.name === 'sidebar' ? options.sidebar : options.column
       for (const field of ['body', 'excerpt']) {
         const tree = treeOf(content[field])
-        if (tree) walk(tree, false)
+        if (tree) walk(tree, false, column)
       }
       if (typeof content.image === 'string') {
         const steps = stepsOf(content.image)
         if (steps) content.imageThumb = steps.versions[0]!.address
+        const size = measure(content.image)
+        if (size) {
+          content.imageWidth = size.width
+          content.imageHeight = size.height
+        }
+      }
+      if (typeof content.headerImage === 'string') {
+        const size = measure(content.headerImage)
+        if (size) {
+          content.headerImageWidth = size.width
+          content.headerImageHeight = size.height
+        }
       }
     }) as never)
   }

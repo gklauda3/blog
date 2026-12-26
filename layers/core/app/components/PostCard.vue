@@ -7,7 +7,14 @@ const props = defineProps<{
   post: PostCardItem
   // Single view: full text, categories and tags, no link in the title.
   full?: boolean
+  // First post on the screen: its images are what a visitor sees first.
+  lead?: boolean
 }>()
+
+// The first image of the first post is usually the largest thing on the
+// screen. Loaded lazily like the others, it would start late and hold the
+// page back: it is loaded at once and before the rest (see ContentMedia).
+if (props.lead || props.full) provide(LEAD_IMAGE, { claimed: false })
 
 const language = useBlogLanguage()
 
@@ -48,8 +55,10 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
         v-if="post.image"
         :src="post.imageThumb ?? post.image"
         alt=""
-        loading="lazy"
-        class="mx-auto mb-3 block w-thumb bg-frame p-1.5 sm:float-left sm:mr-4 sm:mb-2"
+        :width="post.imageWidth"
+        :height="post.imageHeight"
+        :loading="lead || full ? 'eager' : 'lazy'"
+        class="mx-auto mb-3 block h-auto w-thumb bg-frame p-1.5 sm:float-left sm:mr-4 sm:mb-2"
       >
       <ContentRenderer
         :value="post"

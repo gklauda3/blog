@@ -13,6 +13,12 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
+// Images load when they come near the screen, except the first one of the
+// first post: see PostCard.
+const leadImage = inject(LEAD_IMAGE, undefined)
+const isLead = !!leadImage && !leadImage.claimed && !isAudioAddress(props.src ?? '')
+if (isLead && leadImage) leadImage.claimed = true
+
 const isAudio = computed(() => isAudioAddress(props.src ?? ''))
 const fileName = computed(() => {
   const name = (props.src ?? '').split(/[?#]/)[0]?.split('/').pop() ?? ''
@@ -52,6 +58,7 @@ const fileName = computed(() => {
     v-else
     :src="src"
     :alt="alt ?? ''"
-    loading="lazy"
+    :loading="isLead ? 'eager' : 'lazy'"
+    :fetchpriority="isLead ? 'high' : undefined"
   >
 </template>

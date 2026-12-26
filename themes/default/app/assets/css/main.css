@@ -90,12 +90,16 @@
   margin: 0 0 0.9em;
 }
 
+/* Links in a text are underlined: colour alone is not seen by everyone. */
 .prose-body a {
   color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .prose-body a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .prose-body h2,

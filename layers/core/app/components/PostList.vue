@@ -16,9 +16,10 @@ defineProps<{
 <template>
   <div>
     <PostCard
-      v-for="post in posts"
+      v-for="(post, index) in posts"
       :key="post.postId"
       :post="post"
+      :lead="index === 0"
     />
 
     <p

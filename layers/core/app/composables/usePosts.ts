@@ -22,14 +22,14 @@ import type { PostIndexEntry, TermKind } from '../../shared/utils/postIndex'
 // post that is not in it has no page.
 
 const INDEX_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'pinned', 'featured', 'categories', 'tags'] as const
-const LIST_FIELDS = ['postId', 'stem', 'title', 'date', 'image', 'imageThumb', 'pinned', 'body', 'excerpt'] as const
-const POST_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'image', 'imageThumb', 'pinned', 'categories', 'tags', 'body'] as const
+const LIST_FIELDS = ['postId', 'stem', 'title', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'body', 'excerpt'] as const
+const POST_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'categories', 'tags', 'body'] as const
 const SLIDE_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'image', 'featuredImage'] as const
 
 /** What `PostCard` renders: an entry of a list (excerpt, or the text if there is none) or a whole post. */
 export type PostCardItem
   = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'date'>
-    & Partial<Pick<PostsCollectionItem, 'image' | 'imageThumb' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
+    & Partial<Pick<PostsCollectionItem, 'image' | 'imageThumb' | 'imageWidth' | 'imageHeight' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
 
 /** What a slide of the slider renders. */
 export type FeaturedSlide = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'description' | 'image' | 'featuredImage'>
