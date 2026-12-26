@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Všechny příspěvky, od nejnovějších",
       "search": "Hledat příspěvky",
+      "searchHint": "Prohledává celý text všech příspěvků včetně konceptů.",
       "columns": {
         "flags": "Zvýrazněné a připnuté"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Stránka příspěvku",
       "inList": "V seznamu",
+      "noExcerptMarker": "Bez značky „Číst dál“ zobrazí seznam celý text. Vloží ji nůžky na panelu nástrojů.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Náhled příspěvku",
       "pageFrameTitle": "Náhled stránky",

@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Wszystkie wpisy, od najnowszych",
       "search": "Szukaj wpisów",
+      "searchHint": "Przeszukuje cały tekst wszystkich wpisów, także szkiców.",
       "columns": {
         "flags": "Wyróżnione i przypięte"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Strona wpisu",
       "inList": "Na liście",
+      "noExcerptMarker": "Bez znacznika „Czytaj dalej” lista pokazuje cały tekst. Wstawiają go nożyczki na pasku narzędzi.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Podgląd wpisu",
       "pageFrameTitle": "Podgląd strony",

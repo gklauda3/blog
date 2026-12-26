@@ -18,6 +18,16 @@ export interface PostSummary {
 /** A post as the list of all posts names it: without its content. */
 export type PostEntry = FileName
 
+/** One section of a post, as the search window shows it. */
+export interface PostSearchSection {
+  id: string
+  stem: string
+  title: string
+  /** Heading of the section, if it is not the beginning of the post. */
+  heading?: string
+  text: string
+}
+
 /** A loaded post together with what saving needs to know about the file. */
 export type StoredPost = StoredFile
 
@@ -114,21 +124,38 @@ export function usePostStore() {
   }
 
   /**
-   * What the search of the list looks through, by file name: title and
-   * categories. The build of this instance knows them for every post it was
-   * built with, without a request; only posts added since are read from the
-   * repository. A title changed since the build is found by its old wording
-   * until the next build.
+   * What the search window looks through: the text of every post, cut into
+   * its sections. The build of this instance holds it for every post it was
+   * built with, drafts included, without a request to the repository. Posts
+   * added since are found by title and categories only, and a text changed
+   * since is found by its old wording, until the next build.
    */
-  async function searchTexts(entries: PostEntry[]): Promise<Map<string, string>> {
-    const built = await queryCollection('posts').select('stem', 'title', 'categories').all()
-    const texts = new Map(built.map(post => [stemOf(post.stem), [post.title ?? '', ...post.categories].join('\n')]))
+  async function searchSections(): Promise<PostSearchSection[]> {
+    const [built, sections] = await Promise.all([
+      queryCollection('posts').select('path', 'stem', 'title').all(),
+      queryCollectionSearchSections('posts')
+    ])
+    const byPath = new Map(built.map(post => [post.path, post]))
+    const result: PostSearchSection[] = sections.flatMap((section) => {
+      const post = byPath.get(section.id.split('#')[0] ?? '')
+      if (!post) return []
+      const title = post.title ?? ''
+      return [{
+        id: section.id,
+        stem: stemOf(post.stem),
+        title,
+        heading: section.level > 1 && section.title !== title ? section.title : undefined,
+        text: section.content
+      }]
+    })
     if (files.canSave.value) {
-      for (const post of await loadSummaries(entries.filter(entry => !texts.has(entry.stem)))) {
-        texts.set(post.stem, [post.title, ...post.categories].join('\n'))
+      const known = new Set(built.map(post => stemOf(post.stem)))
+      const added = (await files.names()).filter(entry => !known.has(entry.stem))
+      for (const post of await loadSummaries(added)) {
+        result.push({ id: post.stem, stem: post.stem, title: post.title, text: post.categories.join(' · ') })
       }
     }
-    return texts
+    return result
   }
 
   /**
@@ -211,5 +238,5 @@ export function usePostStore() {
     await files.remove(stored, blogText('editor.commit.postDeleted', { title }))
   }
 
-  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchTexts, nextPostId, loadPost, savePost, setFlag, deletePost }
+  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, savePost, setFlag, deletePost }
 }

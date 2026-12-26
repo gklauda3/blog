@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Todas las entradas, las más recientes primero",
       "search": "Buscar entradas",
+      "searchHint": "Busca en todo el texto de todas las entradas, incluidos los borradores.",
       "columns": {
         "flags": "Destacada y fija"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Página de la entrada",
       "inList": "En la lista",
+      "noExcerptMarker": "Sin el separador «Leer más», la lista muestra todo el texto. Las tijeras de la barra de herramientas lo insertan.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Vista previa de la entrada",
       "pageFrameTitle": "Vista previa de la página",

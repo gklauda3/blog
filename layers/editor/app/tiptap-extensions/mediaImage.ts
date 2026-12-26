@@ -1,6 +1,8 @@
 import Image from '@tiptap/extension-image'
 
 export interface MediaImageOptions {
+  /** Whether the image stands inside a line of text (the option of the standard extension). */
+  inline: boolean
   /** Replacement address for an image that does not load under its address. */
   resolveUrl: (url: string) => Promise<string | undefined>
 }
@@ -16,6 +18,7 @@ export const mediaImage = Image.extend<MediaImageOptions>({
   addOptions() {
     return {
       ...this.parent?.(),
+      inline: true,
       resolveUrl: async () => undefined
     } as ReturnType<NonNullable<typeof this.parent>> & MediaImageOptions
   },

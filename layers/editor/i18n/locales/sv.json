@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Alla inlägg, nyast först",
       "search": "Sök inlägg",
+      "searchHint": "Söker i hela texten i alla inlägg, även utkast.",
       "columns": {
         "flags": "Utvalda och klistrade"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Inläggssida",
       "inList": "I listan",
+      "noExcerptMarker": "Utan läs-mer-markering visar listan hela texten. Saxen i verktygsfältet infogar den.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Förhandsgranskning av inlägget",
       "pageFrameTitle": "Förhandsgranskning av sidan",

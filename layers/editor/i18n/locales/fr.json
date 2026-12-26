@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Tous les articles, les plus récents en premier",
       "search": "Rechercher des articles",
+      "searchHint": "Recherche dans tout le texte de tous les articles, brouillons compris.",
       "columns": {
         "flags": "À la une et épinglé"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Page de l’article",
       "inList": "Dans la liste",
+      "noExcerptMarker": "Sans séparateur « Lire la suite », la liste affiche le texte entier. Les ciseaux de la barre d’outils l’insèrent.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Aperçu de l’article",
       "pageFrameTitle": "Aperçu de la page",

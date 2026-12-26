@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Tutti gli articoli, dal più recente",
       "search": "Cerca articoli",
+      "searchHint": "Cerca nell’intero testo di tutti gli articoli, bozze comprese.",
       "columns": {
         "flags": "In primo piano e fissato in alto"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Pagina dell’articolo",
       "inList": "Nell’elenco",
+      "noExcerptMarker": "Senza il separatore «Continua a leggere» l’elenco mostra tutto il testo. Le forbici nella barra degli strumenti lo inseriscono.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Anteprima dell’articolo",
       "pageFrameTitle": "Anteprima della pagina",

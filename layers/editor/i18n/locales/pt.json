@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Todos os artigos, os mais recentes primeiro",
       "search": "Pesquisar artigos",
+      "searchHint": "Pesquisa em todo o texto de todos os artigos, incluindo rascunhos.",
       "columns": {
         "flags": "Em destaque e fixo"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Página do artigo",
       "inList": "Na lista",
+      "noExcerptMarker": "Sem o separador «Ler mais», a lista mostra o texto inteiro. A tesoura na barra de ferramentas insere-o.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Pré-visualização do artigo",
       "pageFrameTitle": "Pré-visualização da página",

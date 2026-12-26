@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Alle Beiträge, die neuesten zuerst",
       "search": "Beiträge durchsuchen",
+      "searchHint": "Durchsucht den ganzen Text aller Beiträge, auch der Entwürfe.",
       "columns": {
         "flags": "Hervorgehoben und angeheftet"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Beitragsseite",
       "inList": "In der Liste",
+      "noExcerptMarker": "Ohne Weiterlesen-Trenner zeigt die Liste den ganzen Text. Die Schere in der Werkzeugleiste setzt ihn.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Vorschau des Beitrags",
       "pageFrameTitle": "Vorschau der Seite",

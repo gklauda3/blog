@@ -18,34 +18,8 @@ const { data: entries, error: listError, status } = useLazyAsyncData('admin-post
 // What has been read so far, by file name: the star, the pin and deleting change it in place.
 const posts = reactive(new Map<string, PostSummary>())
 
-const search = ref('')
 const page = ref(1)
-const term = computed(() => search.value.trim().toLocaleLowerCase(language.value))
-
-// Titles and categories of all posts, fetched with the first search.
-const searchTexts = shallowRef<Map<string, string>>()
-const searchError = ref<Error>()
-watch(term, async (value) => {
-  page.value = 1
-  if (!value || searchTexts.value) return
-  try {
-    searchTexts.value = await store.searchTexts(entries.value)
-  } catch (error) {
-    searchError.value = error instanceof Error ? error : new Error(String(error))
-  }
-})
-
-const matching = computed(() => {
-  if (!term.value) return entries.value
-  const texts = searchTexts.value
-  if (!texts) return []
-  const matches = (text: string) => text.toLocaleLowerCase(language.value).includes(term.value)
-  return entries.value.filter((entry) => {
-    const read = posts.get(entry.stem)
-    return matches(read ? [read.title, ...read.categories].join('\n') : texts.get(entry.stem) ?? '') || entry.stem.includes(term.value)
-  })
-})
-const pageEntries = computed(() => matching.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
+const pageEntries = computed(() => entries.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 
 const reading = ref(false)
 const readError = ref<Error>()
@@ -68,8 +42,8 @@ watch(pageEntries, async (shown) => {
   }
 }, { immediate: true })
 
-const error = computed(() => listError.value ?? readError.value ?? searchError.value)
-const loading = computed(() => status.value === 'pending' || reading.value || (!!term.value && !searchTexts.value && !searchError.value))
+const error = computed(() => listError.value ?? readError.value)
+const loading = computed(() => status.value === 'pending' || reading.value)
 
 // Newest first, as "All posts" in WordPress; a pinned post keeps its place by date here.
 const visible = computed(() => sortByDate(pageEntries.value.flatMap(entry => posts.get(entry.stem) ?? [])))
@@ -188,17 +162,13 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
     />
 
     <template v-else>
-      <UFormField
+      <!-- Opens the search window of the administration (AdminSearch.vue):
+           it looks through the whole text of the posts, not only this page. -->
+      <UContentSearchButton
+        :collapsed="false"
         :label="t('editor.posts.search')"
-        class="max-w-sm"
-      >
-        <UInput
-          v-model="search"
-          type="search"
-          icon="i-lucide-search"
-          class="w-full"
-        />
-      </UFormField>
+        class="w-full max-w-sm"
+      />
 
       <div ref="table">
         <UTable
@@ -206,7 +176,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           :columns="columns"
           :caption="t('editor.posts.caption')"
           :loading="loading"
-          :empty="loading ? t('editor.posts.loading') : search ? t('editor.posts.noMatch') : t('editor.posts.empty')"
+          :empty="loading ? t('editor.posts.loading') : t('editor.posts.empty')"
           class="rounded-md border border-default"
         >
           <template #flags-cell="{ row }">
@@ -272,9 +242,9 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
       </div>
 
       <UPagination
-        v-if="matching.length > PAGE_SIZE"
+        v-if="entries.length > PAGE_SIZE"
         v-model:page="page"
-        :total="matching.length"
+        :total="entries.length"
         :items-per-page="PAGE_SIZE"
         class="flex justify-center"
       />

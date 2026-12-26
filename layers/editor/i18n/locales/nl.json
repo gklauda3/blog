@@ -72,6 +72,7 @@
     "posts": {
       "caption": "Alle berichten, nieuwste eerst",
       "search": "Berichten zoeken",
+      "searchHint": "Doorzoekt de volledige tekst van alle berichten, ook van concepten.",
       "columns": {
         "flags": "Uitgelicht en vastgezet"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Berichtpagina",
       "inList": "In de lijst",
+      "noExcerptMarker": "Zonder lees-verder-scheiding toont de lijst de hele tekst. De schaar in de werkbalk voegt die in.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Voorbeeld van het bericht",
       "pageFrameTitle": "Voorbeeld van de pagina",

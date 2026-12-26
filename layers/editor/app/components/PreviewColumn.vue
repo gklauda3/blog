@@ -16,6 +16,10 @@ const content = computed<PreviewContent>(() => props.subject.kind === 'post'
   ? { kind: 'post', view: view.value, draft: props.subject.draft }
   : { kind: 'page', draft: props.subject.draft })
 
+// The list shows a post up to its excerpt marker. Without one it shows the
+// whole text, and the two views then differ only in categories and tags.
+const listShowsAll = computed(() => props.subject.kind === 'post' && view.value === 'list' && !/<!--\s*more\s*-->/.test(props.subject.draft.markdown))
+
 const DEVICES = [
   { key: 'phone', icon: 'i-lucide-smartphone', width: 375 },
   { key: 'tablet', icon: 'i-lucide-tablet', width: 768 },
@@ -80,6 +84,18 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
         </UTooltip>
       </UFieldGroup>
     </div>
+
+    <p
+      v-if="listShowsAll"
+      role="status"
+      class="flex items-start gap-2 border-b border-default px-3 py-2 text-muted"
+    >
+      <UIcon
+        name="i-lucide-scissors"
+        class="mt-0.5 size-4 shrink-0"
+      />
+      {{ t('editor.preview.noExcerptMarker') }}
+    </p>
 
     <div class="min-h-0 flex-1 p-3">
       <PreviewFrame

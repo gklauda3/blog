@@ -72,6 +72,7 @@
     "posts": {
       "caption": "All posts, newest first",
       "search": "Search posts",
+      "searchHint": "Searches the whole text of all posts, drafts included.",
       "columns": {
         "flags": "Featured and pinned"
       },
@@ -325,6 +326,7 @@
     "preview": {
       "postPage": "Post page",
       "inList": "In the list",
+      "noExcerptMarker": "Without a read-more marker the list shows the whole text. The scissors in the toolbar set it.",
       "deviceWidth": "{label} ({width} px)",
       "frameTitle": "Preview of the post",
       "pageFrameTitle": "Preview of the page",

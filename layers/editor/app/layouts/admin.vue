@@ -60,6 +60,7 @@ if (import.meta.client) {
   >
     <AdminMenu v-model:collapsed="collapsed" />
     <slot />
+    <AdminSearch />
     <!-- The live region for what `useAnnouncer` says: where a moved box or
          row landed, that an entry was added or removed. Toasts announce
          themselves. -->

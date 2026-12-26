@@ -150,3 +150,10 @@
 .prose-compact p {
   margin-bottom: 0.4em;
 }
+
+/* A link on a line of its own needs room around it: lines of links that
+   stand close together are hard to hit with a finger. */
+.prose-compact a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}

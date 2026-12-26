@@ -149,7 +149,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 | Address | Area |
 |---|---|
-| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search looks through titles and categories as this instance was built with them, plus the posts added since. |
+| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search is a window of its own (`AdminSearch.vue`, opened by the button above the table or the keyboard shortcut on every screen): it looks through the whole text of all posts, drafts included, cut into sections, and a hit opens the post for editing. The text is the one this instance was built with; posts added since are found by title and categories, and a text changed since by its old wording until the next build. |
 | `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
 | `/admin/categories` | the tree of the categories |
 | `/admin/media` | media library |
@@ -166,7 +166,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 ### Posts
 
-`/admin` shows the posts as a table (title, categories, date), newest first, with a search over titles and categories.
+`/admin` shows the posts as a table (title, categories, date), newest first; the search window looks through the whole text of the posts.
 
 - **Star and pin:** two toggle buttons per row. The star marks a post as featured (it appears in the slider at the top of the home page), the pin keeps it at the top of the list. A click saves at once as one commit; the row shows the new state immediately and falls back if the save fails.
 - **Row actions:** Edit, View (the public address in a new tab), Delete. Deleting asks first and is a commit; there is no trash.
@@ -297,6 +297,7 @@ Taken over from the wiki project are the list rule (`tiptap-extensions/orderedLi
 - **Thumbnail:** the thumbnail of a post uses its narrowest version (`imageThumb`, filled while reading, not written by hand).
 - **Layout:** `sizes` tells the browser how wide an image is shown, and that depends on the theme: an image in a text is as wide as the text column, one in a sidebar box as wide as the sidebar. A theme with other widths sets them in its `nuxt.config.ts`: `mediaSteps: { column: '46rem', sidebar: '16rem', thumb: '9rem', breakpoint: '48rem' }`. With wrong values the browser loads wider files than it shows.
 - **Size:** every image of the site gets `width` and `height`, also one without narrower versions, the thumbnail and the header image (`headerImageWidth`, `imageWidth` and so on, filled while reading). The page keeps the room free and does not jump while images load.
+- **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
 - **First image:** the first image of the first post on a page is loaded at once and before the others (`fetchpriority="high"`); all other images load when they come near the screen.
 - **Scripts start late:** a page of the static build is complete without its scripts. `server/plugins/late-scripts.ts` takes the script of the app out of the written HTML and starts it when the page has loaded and the browser is idle, or at the first touch, key or click. Until then links work the plain way; a click on the search in that first moment only starts the scripts. Pages rendered on request (development server, administration) are left alone. The plugin rewrites what Nuxt writes into the page (`<script type="module" src>` and the preload of the page data): after a larger update of Nuxt, check that a built page still contains the loader instead of the script tag. The script files are also not announced as preloads (`build:manifest` in `layers/core/nuxt.config.ts`).
 - The preview of the editor parses the text in the browser and shows the full images.
