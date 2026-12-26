@@ -16,6 +16,8 @@
 const CHECK_KEY = 'blog:software-check'
 const STARTED_KEY = 'blog:software-rebuild'
 const CHECK_EVERY_MS = 30 * 60 * 1000
+// A commit, in either of Git's formats: 40 characters (SHA-1) or 64 (SHA-256).
+const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
 
 export const SOFTWARE_FILE = 'software.json'
 
@@ -52,7 +54,7 @@ async function latestCommit(repository: string): Promise<string | undefined> {
     })
     if (!response.ok) return undefined
     const sha = (await response.text()).trim()
-    if (!/^[0-9a-f]{40}$/.test(sha)) return undefined
+    if (!COMMIT.test(sha)) return undefined
     store(CHECK_KEY, { sha, at: Date.now() })
     return sha
   }
@@ -99,7 +101,7 @@ export function useSoftwareUpdate() {
     if (!configured.value || !signedIn.value) return
     const current = String(config.softwareCommit ?? '')
     const repository = String(config.softwareRepository ?? '')
-    if (!/^[0-9a-f]{40}$/.test(current) || !/^[\w.-]+\/[\w.-]+$/.test(repository)) return
+    if (!COMMIT.test(current) || !/^[\w.-]+\/[\w.-]+$/.test(repository)) return
 
     const latest = await latestCommit(repository)
     // A rebuild that was started here is on its way: no second notice for it.
